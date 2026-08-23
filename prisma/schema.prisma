@@ -1,0 +1,46 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Admin {
+  id           String   @id @default(cuid())
+  username     String   @unique
+  passwordHash String
+  nama         String
+  role         String   @default("perangkat_desa")
+  createdAt    DateTime @default(now())
+}
+
+model Pengajuan {
+  id             String          @id @default(cuid())
+  nomorPengajuan String          @unique // WGL-YYYY-XXXX
+  nama           String
+  nik            String
+  noHp           String
+  alamat         String?
+  jenisSurat     String
+  keperluan      String
+  lampiranUrl    String?
+  status         String          @default("diajukan")
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  riwayat        RiwayatStatus[]
+
+  @@index([nomorPengajuan])
+  @@index([status])
+}
+
+model RiwayatStatus {
+  id           String    @id @default(cuid())
+  pengajuanId  String
+  pengajuan    Pengajuan @relation(fields: [pengajuanId], references: [id], onDelete: Cascade)
+  status       String
+  catatan      String?
+  diprosesOleh String?
+  createdAt    DateTime  @default(now())
+}

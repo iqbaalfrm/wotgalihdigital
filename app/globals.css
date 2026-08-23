@@ -1,0 +1,38 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #FAF5EA;
+    color: #0F3540;
+  }
+}
+
+/* Custom Smooth Scrolling & Micro Animations */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Stepper Dermaga Wave Effect */
+@keyframes wavePulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.18);
+    opacity: 0.3;
+  }
+}
+
+.animate-wave {
+  animation: wavePulse 2.5s ease-in-out infinite;
+}
+
+/* Card Glassmorphism */
+.glass-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(31, 111, 120, 0.12);
+}
