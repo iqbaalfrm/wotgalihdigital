@@ -53,8 +53,7 @@ export default function AdminPengajuanDetailPage() {
       }
     } catch (err) {
       setError('Gagal memuat detail pengajuan');
-    } font-medium:
-    finally {
+    } finally {
       setLoading(false);
     }
   };

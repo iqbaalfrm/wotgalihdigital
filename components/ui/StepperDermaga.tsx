@@ -1,5 +1,5 @@
 import React from 'react';
-import { Anchor, SearchCircle, FileCheck, CheckCircle2, XCircle } from 'lucide-react';
+import { Anchor, Search, FileCheck, CheckCircle2, XCircle } from 'lucide-react';
 
 interface StepperDermagaProps {
   currentStatus: 'diajukan' | 'diproses' | 'disetujui' | 'ditolak' | 'selesai' | string;
@@ -25,7 +25,7 @@ export const StepperDermaga: React.FC<StepperDermagaProps> = ({ currentStatus, r
       id: 'diproses',
       title: 'Verifikasi Berkas',
       subtitle: 'Ditinjau Perangkat Desa Wotgalih',
-      icon: SearchCircle,
+      icon: Search,
     },
     {
       id: 'disetujui',
