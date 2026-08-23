@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Fraunces, Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
+import { PublicWrapper } from '@/components/layout/PublicWrapper';
 
 const fraunces = Fraunces({
   subsets: ['latin'],
@@ -44,7 +45,7 @@ export default function RootLayout({
       className={`${fraunces.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
     >
       <body className="font-sans bg-sand-light text-ocean-dark antialiased min-h-screen flex flex-col selection:bg-ochre selection:text-white">
-        {children}
+        <PublicWrapper>{children}</PublicWrapper>
       </body>
     </html>
   );

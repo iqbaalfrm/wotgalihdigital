@@ -10,7 +10,6 @@ import {
   CreditCard,
   Phone,
   MapPin,
-  HelpCircle,
   Send,
   AlertCircle,
 } from 'lucide-react';
@@ -65,7 +64,6 @@ function FormLayananSuratContent() {
         return;
       }
 
-      // Redirect ke halaman sukses dengan membawa nomor pengajuan
       router.push(
         `/layanan-surat/berhasil?nomor=${result.nomorPengajuan}&nama=${encodeURIComponent(
           data.nama
@@ -188,7 +186,7 @@ function FormLayananSuratContent() {
               </label>
               <textarea
                 rows={4}
-                placeholder="Tuliskan secara jelas keperluan permohonan surat ini (minimal 10 karakter). Contoh: Persyaratan pendaftaran pekerjaan atau permohonan kredit KUR Bank..."
+                placeholder="Tuliskan secara jelas keperluan permohonan surat ini (minimal 10 karakter)..."
                 className={`w-full rounded-xl border bg-white/90 p-4 text-sm text-ocean-dark placeholder:text-ocean-mid/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-ocean-mid focus:border-transparent transition-all ${
                   errors.keperluan
                     ? 'border-coral focus:ring-coral'
