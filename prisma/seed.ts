@@ -23,7 +23,7 @@ async function main() {
       username: 'admin',
       passwordHash: passwordHash,
       nama: 'Bambang Haryono, S.IP',
-      role: 'perangkat_desa',
+      role: 'super_admin',
     },
   });
 

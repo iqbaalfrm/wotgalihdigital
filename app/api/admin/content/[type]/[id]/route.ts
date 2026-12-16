@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
-import { getServerSession } from 'next-auth';
-import { authOptions } from '@/lib/auth';
 import { isContentType } from '@/lib/content-config';
+import { getAdminSession } from '@/lib/admin-auth';
+import { canManageKonten } from '@/lib/roles';
 import {
   ensureUniqueSlug,
   getContentModel,
@@ -24,8 +24,14 @@ export async function GET(
   { params }: { params: { type: string; id: string } }
 ) {
   try {
-    const session = await getServerSession(authOptions);
-    if (!session) return unauthorized();
+    const auth = await getAdminSession();
+    if (!auth) return unauthorized();
+    if (!canManageKonten(auth.role)) {
+      return NextResponse.json(
+        { success: false, error: 'Konten hanya dapat dikelola Administrator atau Editor Konten.' },
+        { status: 403 }
+      );
+    }
 
     if (!isContentType(params.type)) {
       return NextResponse.json(
@@ -60,8 +66,14 @@ export async function PATCH(
   { params }: { params: { type: string; id: string } }
 ) {
   try {
-    const session = await getServerSession(authOptions);
-    if (!session) return unauthorized();
+    const auth = await getAdminSession();
+    if (!auth) return unauthorized();
+    if (!canManageKonten(auth.role)) {
+      return NextResponse.json(
+        { success: false, error: 'Konten hanya dapat dikelola Administrator atau Editor Konten.' },
+        { status: 403 }
+      );
+    }
 
     if (!isContentType(params.type)) {
       return NextResponse.json(
@@ -128,8 +140,14 @@ export async function DELETE(
   { params }: { params: { type: string; id: string } }
 ) {
   try {
-    const session = await getServerSession(authOptions);
-    if (!session) return unauthorized();
+    const auth = await getAdminSession();
+    if (!auth) return unauthorized();
+    if (!canManageKonten(auth.role)) {
+      return NextResponse.json(
+        { success: false, error: 'Konten hanya dapat dikelola Administrator atau Editor Konten.' },
+        { status: 403 }
+      );
+    }
 
     if (!isContentType(params.type)) {
       return NextResponse.json(

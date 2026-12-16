@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
-import { getServerSession } from 'next-auth';
-import { authOptions } from '@/lib/auth';
 import { getContentConfig, isContentType } from '@/lib/content-config';
+import { getAdminSession } from '@/lib/admin-auth';
+import { canManageKonten } from '@/lib/roles';
 import {
   ensureUniqueSlug,
   getContentModel,
@@ -24,11 +24,17 @@ export async function GET(
   { params }: { params: { type: string } }
 ) {
   try {
-    const session = await getServerSession(authOptions);
-    if (!session) {
+    const auth = await getAdminSession();
+    if (!auth) {
       return NextResponse.json(
         { success: false, error: 'Akses ditolak.' },
         { status: 401 }
+      );
+    }
+    if (!canManageKonten(auth.role)) {
+      return NextResponse.json(
+        { success: false, error: 'Konten hanya dapat dikelola Administrator atau Editor Konten.' },
+        { status: 403 }
       );
     }
 
@@ -74,11 +80,17 @@ export async function POST(
   { params }: { params: { type: string } }
 ) {
   try {
-    const session = await getServerSession(authOptions);
-    if (!session) {
+    const auth = await getAdminSession();
+    if (!auth) {
       return NextResponse.json(
         { success: false, error: 'Akses ditolak.' },
         { status: 401 }
+      );
+    }
+    if (!canManageKonten(auth.role)) {
+      return NextResponse.json(
+        { success: false, error: 'Konten hanya dapat dikelola Administrator atau Editor Konten.' },
+        { status: 403 }
       );
     }
 

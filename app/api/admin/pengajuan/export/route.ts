@@ -3,7 +3,8 @@ import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
 import { buildPengajuanWhere } from '@/lib/pengajuan-query';
-import { JENIS_SURAT_OPTIONS } from '@/lib/validations';
+import { getJenisSuratLabel } from '@/lib/surat-label';
+import { canManagePengajuan, normalizeAdminRole } from '@/lib/roles';
 import { escapeCsvValue } from '@/lib/csv';
 
 export const dynamic = 'force-dynamic';
@@ -16,6 +17,12 @@ export async function GET(req: Request) {
       return NextResponse.json(
         { success: false, error: 'Akses ditolak. Silakan login sebagai perangkat desa.' },
         { status: 401 }
+      );
+    }
+    if (!canManagePengajuan(normalizeAdminRole((session.user as any)?.role))) {
+      return NextResponse.json(
+        { success: false, error: 'Export hanya dapat dilakukan Administrator atau Operator Pelayanan.' },
+        { status: 403 }
       );
     }
 
@@ -44,9 +51,7 @@ export async function GET(req: Request) {
     const lines = [header.map(escapeCsvValue).join(',')];
 
     for (const row of rows) {
-      const jenisLabel =
-        JENIS_SURAT_OPTIONS.find((option) => option.id === row.jenisSurat)?.label ??
-        row.jenisSurat;
+      const jenisLabel = getJenisSuratLabel(row.jenisSurat);
 
       lines.push(
         [

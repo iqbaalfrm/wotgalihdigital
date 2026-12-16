@@ -206,3 +206,28 @@ export const wargaRegisterSchema = z
   });
 
 export type WargaRegisterInput = z.infer<typeof wargaRegisterSchema>;
+
+export const adminUserCreateSchema = z.object({
+  nama: z.string().min(3, { message: 'Nama minimal 3 karakter' }),
+  username: z
+    .string()
+    .min(3, { message: 'Username minimal 3 karakter' })
+    .max(40, { message: 'Username maksimal 40 karakter' })
+    .regex(/^[a-zA-Z0-9._-]+$/, {
+      message: 'Username hanya boleh huruf, angka, titik, garis bawah, dan tanda hubung',
+    }),
+  role: z.enum(['super_admin', 'operator', 'editor'], {
+    required_error: 'Role wajib dipilih',
+  }),
+  password: z.string().min(6, { message: 'Password minimal 6 karakter' }),
+});
+
+export const adminUserUpdateSchema = z.object({
+  nama: z.string().min(3, { message: 'Nama minimal 3 karakter' }).optional(),
+  role: z.enum(['super_admin', 'operator', 'editor']).optional(),
+  password: z
+    .string()
+    .min(6, { message: 'Password minimal 6 karakter' })
+    .optional()
+    .or(z.literal('')),
+});

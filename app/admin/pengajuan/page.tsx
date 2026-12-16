@@ -14,7 +14,7 @@ import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { ButtonLink } from '@/components/ui/ButtonLink';
 import { Input } from '@/components/ui/Input';
-import { JENIS_SURAT_OPTIONS } from '@/lib/validations';
+import { getJenisSuratFilterOptions, getJenisSuratLabel } from '@/lib/surat-label';
 
 interface PaginationMeta {
   page: number;
@@ -181,7 +181,7 @@ export default function AdminPengajuanPage() {
             className="h-11 w-full rounded-md border border-input bg-background px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
             <option value="all">Semua Jenis Surat</option>
-            {JENIS_SURAT_OPTIONS.map((opt) => (
+            {getJenisSuratFilterOptions().map((opt) => (
               <option key={opt.id} value={opt.id}>
                 {opt.label}
               </option>
@@ -240,7 +240,7 @@ export default function AdminPengajuanPage() {
                     </td>
                     <td className="py-4 px-4 font-mono text-ocean-mid">{item.noHp}</td>
                     <td className="py-4 px-4 text-ocean-dark font-medium capitalize">
-                      {item.jenisSurat.replace('_', ' ')}
+                      {getJenisSuratLabel(item.jenisSurat)}
                     </td>
                     <td className="py-4 px-4">
                       <Badge status={item.status} size="sm" />

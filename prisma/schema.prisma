@@ -12,7 +12,7 @@ model Admin {
   username     String   @unique
   passwordHash String
   nama         String
-  role         String   @default("perangkat_desa")
+  role         String   @default("operator")
   createdAt    DateTime @default(now())
 }
 

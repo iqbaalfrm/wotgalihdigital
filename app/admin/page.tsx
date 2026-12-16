@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ArrowRight, Inbox, TrendingUp } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
 import { ButtonLink } from '@/components/ui/ButtonLink';
+import { getJenisSuratLabel } from '@/lib/surat-label';
 
 export default function AdminDashboardPage() {
   const [stats, setStats] = useState({
@@ -204,7 +205,7 @@ export default function AdminDashboardPage() {
                       </p>
                     </td>
                     <td className="px-5 py-3 capitalize text-ocean-mid">
-                      {item.jenisSurat.replace('_', ' ')}
+                      {getJenisSuratLabel(item.jenisSurat)}
                     </td>
                     <td className="px-5 py-3">
                       <Badge status={item.status} size="sm" />

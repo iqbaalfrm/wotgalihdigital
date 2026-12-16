@@ -4,7 +4,7 @@ import { getServerSession } from 'next-auth';
 import { ArrowLeft } from 'lucide-react';
 import { authOptions } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
-import { JENIS_SURAT_OPTIONS } from '@/lib/validations';
+import { getJenisSuratLabel } from '@/lib/surat-label';
 import { PrintButton } from '@/components/admin/PrintButton';
 
 export const dynamic = 'force-dynamic';
@@ -28,9 +28,7 @@ export default async function CetakSuratPage({
     notFound();
   }
 
-  const jenisLabel =
-    JENIS_SURAT_OPTIONS.find((option) => option.id === pengajuan.jenisSurat)
-      ?.label ?? pengajuan.jenisSurat;
+  const jenisLabel = getJenisSuratLabel(pengajuan.jenisSurat);
 
   const isFinal = ['disetujui', 'selesai'].includes(pengajuan.status);
   const tanggalCetak = new Date().toLocaleDateString('id-ID', {

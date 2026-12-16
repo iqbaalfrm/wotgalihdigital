@@ -22,7 +22,8 @@ import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { ButtonLink } from '@/components/ui/ButtonLink';
 import { StepperDermaga } from '@/components/ui/StepperDermaga';
-import { STATUS_LIST, JENIS_SURAT_OPTIONS } from '@/lib/validations';
+import { STATUS_LIST } from '@/lib/validations';
+import { getJenisSuratLabel } from '@/lib/surat-label';
 
 export default function AdminPengajuanDetailPage() {
   const params = useParams();
@@ -96,10 +97,7 @@ export default function AdminPengajuanDetailPage() {
     }
   };
 
-  const getJenisLabel = (code: string) => {
-    const item = JENIS_SURAT_OPTIONS.find((o) => o.id === code);
-    return item ? item.label : code;
-  };
+  const getJenisLabel = (code: string) => getJenisSuratLabel(code);
 
   if (loading) {
     return (

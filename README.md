@@ -10,6 +10,21 @@ Portal resmi dan layanan persuratan online Desa Wotgalih, Kecamatan Jatinegara, 
 - Panel admin: dashboard, tabel pengajuan (filter, sorting, pagination), detail, ubah status, lampiran, cetak surat, export CSV, dan ganti password.
 - Keamanan dasar: rate limit, security headers, verifikasi akses publik, dan sesi NextAuth.
 
+## Role Admin
+
+Panel admin (`/admin`) memakai 3 role:
+
+| Role | Akses |
+|---|---|
+| `super_admin` (Administrator / Kepala Desa) | Semua menu: pengajuan surat, konten web, pengaturan, dan **Pengguna & Role** |
+| `operator` (Operator Pelayanan) | Dashboard dan pengelolaan pengajuan surat (verifikasi, ubah status, cetak, export CSV) |
+| `editor` (Editor Konten) | Pengelolaan konten publik: berita, agenda, produk hukum, informasi publik |
+
+- Akun admin lama dengan role `perangkat_desa` otomatis dianggap `super_admin`.
+- Administrator dapat menambah/mengubah pengguna dan role di menu **Pengguna & Role** (`/admin/pengguna`).
+- Form pengajuan surat publik (tanpa login) tersimpan ke database dan tampil di menu **Kelola Pengajuan Surat**.
+- Konten yang dikelola di admin (berita, agenda, produk hukum, informasi publik) tampil di halaman publik; bila database belum berisi, halaman memakai konten statis bawaan.
+
 ## Stack
 
 - Next.js 14 (App Router) + React 18

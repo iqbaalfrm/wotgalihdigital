@@ -16,8 +16,16 @@ import {
   CalendarDays,
   Scale,
   FolderOpen,
+  Users,
 } from 'lucide-react';
 import { Providers } from '@/components/Providers';
+import {
+  ROLE_META,
+  canManageKonten,
+  canManagePengajuan,
+  canManageUsers,
+  normalizeAdminRole,
+} from '@/lib/roles';
 
 function AdminLayoutInner({ children }: { children: React.ReactNode }) {
   const { data: session } = useSession();
@@ -28,19 +36,32 @@ function AdminLayoutInner({ children }: { children: React.ReactNode }) {
     return <>{children}</>;
   }
 
+  const role = normalizeAdminRole((session?.user as any)?.role);
+  const roleLabel = ROLE_META[role].label;
+
   const adminNav = [
     { href: '/admin', label: 'Ringkasan Dashboard', icon: LayoutDashboard },
-    { href: '/admin/pengajuan', label: 'Kelola Pengajuan Surat', icon: FileText },
-    { href: '/admin/konten/berita', label: 'Berita', icon: Newspaper },
-    { href: '/admin/konten/agenda', label: 'Agenda', icon: CalendarDays },
-    { href: '/admin/konten/produk-hukum', label: 'Produk Hukum', icon: Scale },
-    {
-      href: '/admin/konten/informasi-publik',
-      label: 'Informasi Publik',
-      icon: FolderOpen,
-    },
+    ...(canManagePengajuan(role)
+      ? [{ href: '/admin/pengajuan', label: 'Kelola Pengajuan Surat', icon: FileText }]
+      : []),
+    ...(canManageKonten(role)
+      ? [
+          { href: '/admin/konten/berita', label: 'Berita', icon: Newspaper },
+          { href: '/admin/konten/agenda', label: 'Agenda', icon: CalendarDays },
+          { href: '/admin/konten/produk-hukum', label: 'Produk Hukum', icon: Scale },
+          {
+            href: '/admin/konten/informasi-publik',
+            label: 'Informasi Publik',
+            icon: FolderOpen,
+          },
+        ]
+      : []),
+    ...(canManageUsers(role)
+      ? [{ href: '/admin/pengguna', label: 'Pengguna & Role', icon: Users }]
+      : []),
     { href: '/admin/pengaturan', label: 'Pengaturan Akun', icon: Settings },
   ];
+
 
   return (
     <div className="min-h-screen bg-sand-light flex flex-col md:flex-row font-sans">
@@ -95,7 +116,7 @@ function AdminLayoutInner({ children }: { children: React.ReactNode }) {
             </div>
             <div className="flex-1 min-w-0">
               <p className="text-xs font-bold text-sand truncate">{session?.user?.name || 'Perangkat Desa'}</p>
-              <p className="text-[10px] text-ochre-bright font-mono truncate">Role: Administrator</p>
+              <p className="text-[10px] text-ochre-bright font-mono truncate">{roleLabel}</p>
             </div>
           </div>
 

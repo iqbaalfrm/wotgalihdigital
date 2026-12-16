@@ -5,6 +5,7 @@ import { prisma } from '@/lib/prisma';
 import { updateStatusSchema } from '@/lib/validations';
 import { canTransitionStatus, getStatusLabel } from '@/lib/status';
 import { createSignedLampiranUrls } from '@/lib/supabase-storage';
+import { canManagePengajuan, normalizeAdminRole } from '@/lib/roles';
 
 export async function GET(
   req: Request,
@@ -65,6 +66,12 @@ export async function PATCH(
       return NextResponse.json(
         { success: false, error: 'Akses ditolak. Sesi telah berakhir.' },
         { status: 401 }
+      );
+    }
+    if (!canManagePengajuan(normalizeAdminRole((session.user as any)?.role))) {
+      return NextResponse.json(
+        { success: false, error: 'Pengajuan surat hanya dapat dikelola Administrator atau Operator Pelayanan.' },
+        { status: 403 }
       );
     }
 
