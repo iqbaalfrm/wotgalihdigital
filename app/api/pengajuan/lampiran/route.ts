@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import {
+  ensureBucketExists,
   getBucketName,
   getStorageClient,
   isStorageConfigured,
@@ -89,6 +90,7 @@ export async function POST(req: Request) {
       }
     }
 
+    await ensureBucketExists();
     const supabase = getStorageClient();
     const bucket = getBucketName();
     const now = new Date();

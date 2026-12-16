@@ -62,6 +62,14 @@ export function NegFooter() {
                 <span className="ng-num">{CONTACT.hours}</span>
               </li>
             </ul>
+            <div className="ng-footer-cta-row">
+              <Link href="/cek-status" className="ng-footer-cta">
+                Cek Status Pengajuan
+              </Link>
+              <Link href="/layanan-surat" className="ng-footer-cta">
+                Ajukan Surat Online
+              </Link>
+            </div>
             <div className="ng-footer-social">
               <a
                 href="https://www.facebook.com/desa wotgalih"

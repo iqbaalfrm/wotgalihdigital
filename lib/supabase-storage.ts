@@ -4,9 +4,7 @@ let storageClient: SupabaseClient | null = null;
 
 export function isStorageConfigured(): boolean {
   return Boolean(
-    process.env.SUPABASE_URL &&
-      process.env.SUPABASE_SERVICE_ROLE_KEY &&
-      process.env.SUPABASE_BUCKET
+    process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY
   );
 }
 
@@ -32,11 +30,21 @@ export function getStorageClient(): SupabaseClient {
 }
 
 export function getBucketName(): string {
-  const bucket = process.env.SUPABASE_BUCKET;
-  if (!bucket) {
-    throw new Error('SUPABASE_BUCKET belum dikonfigurasi.');
+  return process.env.SUPABASE_BUCKET || 'lampiran';
+}
+
+/** Pastikan bucket lampiran ada; buat otomatis (private) bila belum tersedia. */
+export async function ensureBucketExists(): Promise<void> {
+  const supabase = getStorageClient();
+  const bucket = getBucketName();
+  const { error: getError } = await supabase.storage.getBucket(bucket);
+  if (!getError) return;
+  const { error: createError } = await supabase.storage.createBucket(bucket, {
+    public: false,
+  });
+  if (createError && !/already exists|duplicate/i.test(createError.message)) {
+    throw new Error('Gagal menyiapkan bucket lampiran: ' + createError.message);
   }
-  return bucket;
 }
 
 export interface SignedLampiran {
@@ -75,4 +83,3 @@ export async function createSignedLampiranUrls(
     return paths.map((path) => ({ path, url: null }));
   }
 }
-
