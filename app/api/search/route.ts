@@ -53,7 +53,7 @@ export async function GET(req: Request) {
               { ringkasan: { contains: q, mode: 'insensitive' } },
             ],
           },
-          select: { slug: true, judul: true, jenis: true },
+          select: { id: true, slug: true, judul: true, jenis: true },
           take: 5,
         }),
         prisma.informasiPublik.findMany({
@@ -85,7 +85,7 @@ export async function GET(req: Request) {
         items: layanan.map((item) => ({
           title: item.nama,
           subtitle: item.kategori,
-          href: `/layanan-surat?jenis=${encodeURIComponent(item.kode)}`,
+          href: '/layanan-surat?jenis=' + encodeURIComponent(item.kode),
         })),
       },
       {

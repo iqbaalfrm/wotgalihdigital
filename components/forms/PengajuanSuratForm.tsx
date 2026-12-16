@@ -259,7 +259,13 @@ export function PengajuanSuratForm({
           Wotgalih atau menghubungi perangkat desa.
         </p>
         <div className="ps-success-actions">
-          <Link href="/layanan-surat" className="ps-btn ps-btn-primary">
+          <Link
+            href={`/cek-status?nomor=${encodeURIComponent(result.nomorPengajuan)}`}
+            className="ps-btn ps-btn-primary"
+          >
+            Cek Status Pengajuan
+          </Link>
+          <Link href="/layanan-surat" className="ps-btn ps-btn-outline">
             Ajukan Surat Lain
           </Link>
           <Link href="/" className="ps-btn ps-btn-outline">

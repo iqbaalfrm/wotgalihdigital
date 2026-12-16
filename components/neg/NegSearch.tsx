@@ -35,6 +35,7 @@ export function NegSearch() {
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>('Semua');
   const [activeIndex, setActiveIndex] = useState(0);
+  const [remoteEntries, setRemoteEntries] = useState<Entry[]>([]);
 
   const openSearch = useCallback((initialQuery = '') => {
     setQuery(initialQuery);
@@ -65,6 +66,52 @@ export function NegSearch() {
       })
       .catch(() => setLoaded(true));
   }, [open, loaded]);
+
+  // pencarian konten dari database (berita, agenda, produk hukum, informasi publik, layanan)
+  useEffect(() => {
+    const q = query.trim();
+    if (q.length < 2) {
+      setRemoteEntries([]);
+      return;
+    }
+    const controller = new AbortController();
+    const timer = window.setTimeout(async () => {
+      try {
+        const res = await fetch('/api/search?q=' + encodeURIComponent(q), {
+          signal: controller.signal,
+        });
+        const json = await res.json();
+        const mapped: Entry[] = [];
+        for (const group of json.groups || []) {
+          const cat =
+            group.label === 'Berita'
+              ? 'Berita'
+              : group.label === 'Agenda'
+                ? 'Agenda'
+                : group.label === 'Layanan Surat'
+                  ? 'Layanan'
+                  : 'Informasi';
+          for (const item of group.items || []) {
+            mapped.push({
+              title: item.title,
+              url: item.href,
+              kind: group.label,
+              cat,
+            });
+          }
+        }
+        setRemoteEntries(mapped);
+      } catch (err) {
+        if (!(err instanceof DOMException && err.name === 'AbortError')) {
+          setRemoteEntries([]);
+        }
+      }
+    }, 250);
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
+  }, [query]);
 
   // native dialog open/close
   useEffect(() => {
@@ -117,14 +164,22 @@ export function NegSearch() {
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return entries
+    const combine = q.length >= 2 ? [...remoteEntries, ...entries] : entries;
+    const seen = new Set<string>();
+    return combine
       .filter((e) => {
         if (filter !== 'Semua' && e.cat !== filter) return false;
         if (!q) return true;
         return e.title.toLowerCase().includes(q) || e.url.toLowerCase().includes(q);
       })
+      .filter((e) => {
+        const key = e.url + '|' + e.title.toLowerCase();
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      })
       .slice(0, 30);
-  }, [entries, query, filter]);
+  }, [entries, remoteEntries, query, filter]);
 
   const go = (url: string) => {
     close();

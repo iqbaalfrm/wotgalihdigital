@@ -813,3 +813,134 @@ body.ng-is-home #desktop-header:not(.ng-header-scrolled) .ng-brand-sub {
   max-width: 90px;
   object-fit: contain;
 }
+
+/* === Halaman Cek Status Pengajuan === */
+.cs-result {
+  margin-top: 18px;
+  background: #fff;
+  border: 1px solid var(--ng-border);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: var(--ng-shadow-sm);
+}
+.cs-result-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--ng-border);
+}
+.cs-result-head h2 {
+  margin: 0 0 4px;
+  font-size: 1.35rem;
+  color: var(--ng-ink);
+  font-family: var(--ng-font-num);
+}
+.cs-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--ng-primary-tint);
+  color: var(--ng-primary-darker);
+  border: 1px solid rgba(26, 105, 78, 0.18);
+  white-space: nowrap;
+}
+.cs-badge-ditolak {
+  background: #fdf2f0;
+  color: #9e3e2a;
+  border-color: rgba(184, 80, 58, 0.3);
+}
+.cs-badge-selesai,
+.cs-badge-disetujui {
+  background: #eaf3ed;
+  color: #2f6b47;
+  border-color: rgba(63, 125, 88, 0.3);
+}
+.cs-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 20px;
+  margin: 18px 0;
+}
+.cs-meta dt {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ng-ink-muted);
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+.cs-meta dd {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ng-ink);
+  font-weight: 600;
+}
+.cs-meta-full {
+  grid-column: 1 / -1;
+}
+.cs-pre {
+  white-space: pre-line;
+  font-weight: 500 !important;
+  line-height: 1.65;
+  background: var(--ng-primary-tint);
+  border: 1px solid var(--ng-border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 13px !important;
+}
+.cs-timeline h3 {
+  margin: 0 0 12px;
+  font-size: 14px;
+  color: var(--ng-ink);
+}
+.cs-timeline ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.cs-timeline li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.cs-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ng-primary);
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+.cs-timeline strong {
+  display: block;
+  font-size: 13.5px;
+  color: var(--ng-ink);
+}
+.cs-timeline small {
+  display: block;
+  font-size: 11.5px;
+  color: var(--ng-ink-muted);
+  margin-top: 1px;
+}
+.cs-timeline p {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ng-ink-secondary);
+}
+@media (max-width: 640px) {
+  .cs-meta {
+    grid-template-columns: 1fr;
+  }
+  .cs-result {
+    padding: 18px;
+  }
+}
