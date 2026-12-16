@@ -155,6 +155,7 @@ model HalamanStatis {
   judul     String
   deskripsi String?
   konten    String   @db.Text
+  data      Json?
   status    String   @default("published")
   updatedBy String?
   createdAt DateTime @default(now())

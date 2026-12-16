@@ -33,6 +33,14 @@ type PageListItem = {
   available: boolean;
 };
 
+type PageFieldDef = {
+  key: string;
+  label: string;
+  type: 'text' | 'textarea';
+  help?: string;
+  placeholder?: string;
+};
+
 type PageDetail = {
   slug: string;
   label: string;
@@ -41,6 +49,8 @@ type PageDetail = {
   judul: string;
   deskripsi: string;
   konten: string;
+  fields: Record<string, string>;
+  fieldDefs: PageFieldDef[];
   status: 'published' | 'draft';
   isOverride: boolean;
   updatedAt: string | null;
@@ -59,6 +69,8 @@ export function HalamanEditor({ initialSlug = "" }: { initialSlug?: string }) {
     konten: '',
     status: 'published' as 'published' | 'draft',
   });
+  const [fields, setFields] = useState<Record<string, string>>({});
+  const [fieldDefs, setFieldDefs] = useState<PageFieldDef[]>([]);
   const [saving, setSaving] = useState(false);
   const [resetting, setResetting] = useState(false);
   const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(
@@ -102,6 +114,8 @@ export function HalamanEditor({ initialSlug = "" }: { initialSlug?: string }) {
         konten: d.konten,
         status: d.status,
       });
+      setFields(d.fields || {});
+      setFieldDefs(d.fieldDefs || []);
     } catch {
       setMessage({ type: 'error', text: 'Terjadi gangguan koneksi.' });
     } finally {
@@ -126,7 +140,7 @@ export function HalamanEditor({ initialSlug = "" }: { initialSlug?: string }) {
       const res = await fetch(`/api/admin/pages/${encodeURIComponent(selectedSlug)}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, fields }),
       });
       const json = await res.json();
       if (!res.ok || !json.success) {
@@ -323,27 +337,51 @@ export function HalamanEditor({ initialSlug = "" }: { initialSlug?: string }) {
                 placeholder="Deskripsi singkat halaman untuk metadata pencarian"
               />
 
-              <div>
-                <label
-                  htmlFor="page-konten"
-                  className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-neg-ink-secondary"
-                >
-                  Konten Halaman (HTML)
-                </label>
-                <textarea
-                  id="page-konten"
+              {fieldDefs.length > 0 ? (
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between border-b border-neg-ink/[0.07] pb-2">
+                    <p className="text-xs font-bold uppercase tracking-wider text-neg-ink-secondary">
+                      Isi Konten Halaman
+                    </p>
+                    <span className="text-[11px] text-neg-ink-muted">
+                      Perubahan langsung tampil di halaman publik setelah disimpan
+                    </span>
+                  </div>
+                  {fieldDefs.map((field) =>
+                    field.type === 'textarea' ? (
+                      <AdminTextarea
+                        key={field.key}
+                        label={field.label}
+                        rows={3}
+                        placeholder={field.placeholder}
+                        hint={field.help}
+                        value={fields[field.key] || ''}
+                        onChange={(e) =>
+                          setFields((prev) => ({ ...prev, [field.key]: e.target.value }))
+                        }
+                      />
+                    ) : (
+                      <AdminInput
+                        key={field.key}
+                        label={field.label}
+                        placeholder={field.placeholder}
+                        hint={field.help}
+                        value={fields[field.key] || ''}
+                        onChange={(e) =>
+                          setFields((prev) => ({ ...prev, [field.key]: e.target.value }))
+                        }
+                      />
+                    )
+                  )}
+                </div>
+              ) : (
+                <AdminTextarea
+                  label="Konten Halaman (HTML)"
+                  rows={12}
                   value={form.konten}
                   onChange={(e) => setForm({ ...form, konten: e.target.value })}
-                  rows={20}
-                  spellCheck={false}
-                  className="block max-h-[60vh] w-full rounded-xl border border-neg-ink/10 bg-neg-surface-alt/70 px-3.5 py-3 font-mono text-[11px] leading-relaxed text-neg-ink transition focus:border-brand-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-600/20"
                 />
-                <p className="mt-1.5 text-xs text-neg-ink-muted">
-                  Konten berupa HTML halaman (hasil tampilan website). Ubah teks, gambar, atau
-                  tautan yang diinginkan lalu simpan. Pengunjung akan melihat perubahan setelah
-                  disimpan.
-                </p>
-              </div>
+              )}
 
               {detail.updatedAt ? (
                 <p className="text-[11px] text-neg-ink-muted">
