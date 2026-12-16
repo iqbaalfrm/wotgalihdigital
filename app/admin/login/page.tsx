@@ -53,9 +53,9 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="relative flex min-h-screen flex-col justify-center items-center overflow-hidden bg-slate-50 px-4 py-12 font-admin">
+    <div className="relative flex min-h-screen flex-col justify-center items-center overflow-hidden bg-neg-surface-alt px-4 py-12 font-admin">
       {/* Background grid + glow accents */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle,rgba(37,99,235,0.08)_1px,transparent_1px)] [background-size:32px_32px]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle,rgba(74,171,137,0.12)_1px,transparent_1px)] [background-size:32px_32px]" />
       <div className="pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full bg-brand-500/10 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-32 -right-32 h-96 w-96 rounded-full bg-brand-600/10 blur-3xl" />
 
@@ -71,7 +71,7 @@ export default function AdminLoginPage() {
               />
             </span>
             <span className="text-left">
-              <span className="block text-2xl font-bold leading-none tracking-tight text-slate-900">
+              <span className="block text-2xl font-bold leading-none tracking-tight text-neg-ink">
                 Wotgalih
               </span>
               <span className="mt-1 block text-xs font-semibold uppercase tracking-wider text-brand-600">
@@ -79,15 +79,15 @@ export default function AdminLoginPage() {
               </span>
             </span>
           </div>
-          <h1 className="mt-4 text-2xl font-bold tracking-tight text-slate-900">
+          <h1 className="mt-4 text-2xl font-bold tracking-tight text-neg-ink">
             Masuk ke Panel Admin
           </h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-neg-ink-muted">
             Pemerintah Desa Wotgalih &bull; Kecamatan Jatinegara, Kabupaten Tegal
           </p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200/80 bg-white/90 p-8 shadow-xl shadow-slate-200/50 backdrop-blur-md sm:p-10">
+        <div className="rounded-2xl border border-neg-ink/10 bg-white/90 p-8 shadow-xl shadow-slate-200/50 backdrop-blur-md sm:p-10">
           {error ? (
             <div
               role="alert"
@@ -131,7 +131,7 @@ export default function AdminLoginPage() {
               <button
                 type="button"
                 onClick={() => setShowPassword((v) => !v)}
-                className="absolute right-3 top-[34px] rounded-lg p-1 text-slate-400 transition hover:text-slate-600"
+                className="absolute right-3 top-[34px] rounded-lg p-1 text-neg-ink-muted/70 transition hover:text-neg-ink-secondary"
                 aria-label={showPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'}
                 title="Tampilkan/Sembunyikan Kata Sandi"
               >
@@ -150,15 +150,15 @@ export default function AdminLoginPage() {
             </AdminButton>
           </form>
 
-          <div className="mt-6 flex items-center gap-2 border-t border-slate-100 pt-4 text-[11px] text-slate-500">
+          <div className="mt-6 flex items-center gap-2 border-t border-neg-ink/[0.07] pt-4 text-[11px] text-neg-ink-muted">
             <ShieldCheck className="h-4 w-4 text-brand-600" aria-hidden="true" />
             Sesi dilindungi. Akses hanya untuk perangkat desa yang terdaftar.
           </div>
 
           {process.env.NODE_ENV !== 'production' ? (
-            <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-3 text-center text-xs text-slate-600">
+            <div className="mt-4 rounded-xl border border-neg-ink/10 bg-neg-surface-alt p-3 text-center text-xs text-neg-ink-secondary">
               Akun demo (seed):{' '}
-              <span className="font-mono font-semibold text-slate-800">admin / admin123</span>
+              <span className="font-mono font-semibold text-neg-ink">admin / admin123</span>
             </div>
           ) : null}
         </div>
@@ -166,14 +166,14 @@ export default function AdminLoginPage() {
         <div className="mt-6 text-center">
           <Link
             href="/"
-            className="text-xs text-slate-500 transition hover:text-brand-600 hover:underline"
+            className="text-xs text-neg-ink-muted transition hover:text-brand-600 hover:underline"
           >
             &larr; Kembali ke halaman utama desa
           </Link>
         </div>
       </div>
 
-      <footer className="relative z-10 mt-8 text-center text-xs text-slate-400">
+      <footer className="relative z-10 mt-8 text-center text-xs text-neg-ink-muted/70">
         &copy; {new Date().getFullYear()} <strong>Desa Wotgalih</strong> &bull; Panel Admin Desa.
         Hak Cipta Dilindungi.
       </footer>

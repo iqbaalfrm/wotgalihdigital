@@ -97,7 +97,7 @@ export default function AdminPengajuanDetailPage() {
   if (loading) {
     return (
       <div className="space-y-4">
-        <div className="h-8 w-48 animate-pulse rounded-lg bg-slate-200" />
+        <div className="h-8 w-48 animate-pulse rounded-lg bg-neg-tint-2" />
         <div className="h-28 animate-pulse rounded-2xl bg-white" />
         <div className="grid gap-4 lg:grid-cols-3">
           <div className="h-64 animate-pulse rounded-2xl bg-white lg:col-span-2" />
@@ -116,7 +116,7 @@ export default function AdminPengajuanDetailPage() {
         </AdminAlert>
         <Link
           href="/admin/pengajuan"
-          className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+          className="inline-flex items-center gap-2 rounded-xl border border-neg-ink/10 bg-white px-4 py-2.5 text-xs font-semibold text-neg-ink-secondary hover:bg-neg-surface-alt"
         >
           <ArrowLeft className="h-4 w-4" />
           Kembali ke daftar pengajuan
@@ -136,7 +136,7 @@ export default function AdminPengajuanDetailPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
           href="/admin/pengajuan"
-          className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-600 transition hover:bg-slate-50 hover:text-slate-900"
+          className="inline-flex items-center gap-2 rounded-xl border border-neg-ink/10 bg-white px-3.5 py-2 text-xs font-semibold text-neg-ink-secondary transition hover:bg-neg-surface-alt hover:text-neg-ink"
         >
           <ArrowLeft className="h-4 w-4" />
           Kembali ke Tabel
@@ -146,7 +146,7 @@ export default function AdminPengajuanDetailPage() {
             href={`/admin/pengajuan/${data.id}/cetak`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50"
+            className="inline-flex items-center gap-2 rounded-xl border border-neg-ink/10 bg-white px-3.5 py-2 text-xs font-semibold text-neg-ink-secondary transition hover:bg-neg-surface-alt"
           >
             <Printer className="h-4 w-4" />
             Cetak Surat
@@ -162,13 +162,13 @@ export default function AdminPengajuanDetailPage() {
             <p className="text-[11px] font-semibold uppercase tracking-wider text-brand-600">
               Detail Pengajuan Surat
             </p>
-            <h1 className="mt-1 font-admin font-mono text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+            <h1 className="mt-1 font-admin font-mono text-2xl font-bold tracking-tight text-neg-ink sm:text-3xl">
               {data.nomorPengajuan}
             </h1>
           </div>
-          <div className="text-xs text-slate-500">
+          <div className="text-xs text-neg-ink-muted">
             Dibuat pada{' '}
-            <span className="font-semibold text-slate-800">
+            <span className="font-semibold text-neg-ink">
               {new Date(data.createdAt).toLocaleDateString('id-ID', {
                 day: 'numeric',
                 month: 'long',
@@ -184,30 +184,30 @@ export default function AdminPengajuanDetailPage() {
       {/* Identity + request info */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-5">
         <AdminCard className="p-5 sm:p-6 lg:col-span-3">
-          <h3 className="font-admin mb-4 border-b border-slate-100 pb-3 text-base font-bold text-slate-900">
+          <h3 className="font-admin mb-4 border-b border-neg-ink/[0.07] pb-3 text-base font-bold text-neg-ink">
             Identitas Pemohon
           </h3>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="flex items-start gap-3">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-neg-tint text-neg-primary-dark">
                 <User className="h-4 w-4" />
               </span>
               <div>
-                <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                <p className="text-[10px] font-semibold uppercase tracking-wider text-neg-ink-muted/70">
                   Nama Pemohon
                 </p>
-                <p className="mt-0.5 text-sm font-semibold text-slate-900">{data.nama}</p>
+                <p className="mt-0.5 text-sm font-semibold text-neg-ink">{data.nama}</p>
               </div>
             </div>
             <div className="flex items-start gap-3">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-teal-50 text-teal-600">
                 <CreditCard className="h-4 w-4" />
               </span>
               <div>
-                <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                <p className="text-[10px] font-semibold uppercase tracking-wider text-neg-ink-muted/70">
                   NIK KTP
                 </p>
-                <p className="mt-0.5 font-mono text-sm font-semibold text-slate-900">{data.nik}</p>
+                <p className="mt-0.5 font-mono text-sm font-semibold text-neg-ink">{data.nik}</p>
               </div>
             </div>
             <div className="flex items-start gap-3">
@@ -215,7 +215,7 @@ export default function AdminPengajuanDetailPage() {
                 <Phone className="h-4 w-4" />
               </span>
               <div>
-                <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                <p className="text-[10px] font-semibold uppercase tracking-wider text-neg-ink-muted/70">
                   WhatsApp / HP
                 </p>
                 <a
@@ -236,22 +236,22 @@ export default function AdminPengajuanDetailPage() {
                 <MapPin className="h-4 w-4" />
               </span>
               <div>
-                <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                <p className="text-[10px] font-semibold uppercase tracking-wider text-neg-ink-muted/70">
                   Alamat Domisili
                 </p>
-                <p className="mt-0.5 text-sm text-slate-800">{data.alamat || 'Tidak diisi'}</p>
+                <p className="mt-0.5 text-sm text-neg-ink">{data.alamat || 'Tidak diisi'}</p>
               </div>
             </div>
           </div>
         </AdminCard>
 
         <AdminCard className="p-5 sm:p-6 lg:col-span-2">
-          <h3 className="font-admin mb-4 border-b border-slate-100 pb-3 text-base font-bold text-slate-900">
+          <h3 className="font-admin mb-4 border-b border-neg-ink/[0.07] pb-3 text-base font-bold text-neg-ink">
             Informasi Permohonan
           </h3>
           <div className="space-y-4">
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-neg-ink-muted/70">
                 Jenis Surat Dituju
               </p>
               <p className="mt-1 text-sm font-bold text-brand-700">
@@ -259,10 +259,10 @@ export default function AdminPengajuanDetailPage() {
               </p>
             </div>
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-neg-ink-muted/70">
                 Keperluan / Alasan
               </p>
-              <div className="mt-1.5 whitespace-pre-line rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs leading-relaxed text-slate-700">
+              <div className="mt-1.5 whitespace-pre-line rounded-xl border border-neg-ink/10 bg-neg-surface-alt p-3.5 text-xs leading-relaxed text-neg-ink-secondary">
                 {data.keperluan}
               </div>
             </div>
@@ -272,12 +272,12 @@ export default function AdminPengajuanDetailPage() {
 
       {/* Lampiran */}
       <AdminCard className="p-5 sm:p-6">
-        <div className="flex items-center justify-between gap-3 border-b border-slate-100 pb-4">
-          <h2 className="font-admin flex items-center gap-2 text-base font-bold text-slate-900">
+        <div className="flex items-center justify-between gap-3 border-b border-neg-ink/[0.07] pb-4">
+          <h2 className="font-admin flex items-center gap-2 text-base font-bold text-neg-ink">
             <Paperclip className="h-4 w-4 text-brand-600" />
             Lampiran Persyaratan
           </h2>
-          <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-600">
+          <span className="rounded-full bg-neg-tint-2 px-2.5 py-1 text-[11px] font-semibold text-neg-ink-secondary">
             {data.lampiran?.length ?? 0} berkas
           </span>
         </div>
@@ -286,11 +286,11 @@ export default function AdminPengajuanDetailPage() {
             {data.lampiran.map((file: { path: string; url: string | null }) => (
               <li
                 key={file.path}
-                className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-xs"
+                className="flex items-center justify-between gap-3 rounded-xl border border-neg-ink/10 bg-neg-surface-alt/70 px-3.5 py-2.5 text-xs"
               >
                 <span className="flex min-w-0 items-center gap-2">
-                  <FileText className="h-4 w-4 shrink-0 text-slate-400" />
-                  <span className="truncate font-medium text-slate-800">
+                  <FileText className="h-4 w-4 shrink-0 text-neg-ink-muted/70" />
+                  <span className="truncate font-medium text-neg-ink">
                     {getLampiranFileName(file.path)}
                   </span>
                 </span>
@@ -305,13 +305,13 @@ export default function AdminPengajuanDetailPage() {
                     <ExternalLink className="h-3 w-3" />
                   </a>
                 ) : (
-                  <span className="shrink-0 text-[11px] text-slate-400">Tidak tersedia</span>
+                  <span className="shrink-0 text-[11px] text-neg-ink-muted/70">Tidak tersedia</span>
                 )}
               </li>
             ))}
           </ul>
         ) : (
-          <p className="mt-4 text-xs text-slate-500">Warga tidak mengunggah lampiran.</p>
+          <p className="mt-4 text-xs text-neg-ink-muted">Warga tidak mengunggah lampiran.</p>
         )}
         {data.lampiran?.some((file: { url: string | null }) => !file.url) ? (
           <p className="mt-3 text-[11px] text-amber-600">
@@ -323,7 +323,7 @@ export default function AdminPengajuanDetailPage() {
       {/* Progress + history */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-5">
         <AdminCard className="p-5 sm:p-6 lg:col-span-2">
-          <h3 className="font-admin mb-4 border-b border-slate-100 pb-3 text-base font-bold text-slate-900">
+          <h3 className="font-admin mb-4 border-b border-neg-ink/[0.07] pb-3 text-base font-bold text-neg-ink">
             Tahapan Proses
           </h3>
           <ol className="space-y-3">
@@ -336,16 +336,16 @@ export default function AdminPengajuanDetailPage() {
                     className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-[10px] font-bold ${
                       active
                         ? 'border-brand-600 bg-brand-600 text-white'
-                        : 'border-slate-200 bg-white text-slate-400'
+                        : 'border-neg-ink/10 bg-white text-neg-ink-muted/70'
                     } ${isCurrent ? 'ring-4 ring-brand-100' : ''}`}
                   >
                     {idx + 1}
                   </span>
                   <div>
-                    <p className={`text-sm font-semibold ${active ? 'text-slate-900' : 'text-slate-400'}`}>
+                    <p className={`text-sm font-semibold ${active ? 'text-neg-ink' : 'text-neg-ink-muted/70'}`}>
                       {STATUS_LIST.find((s) => s.id === st)?.label || st}
                     </p>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-neg-ink-muted">
                       {STATUS_LIST.find((s) => s.id === st)?.desc}
                     </p>
                   </div>
@@ -367,23 +367,23 @@ export default function AdminPengajuanDetailPage() {
         </AdminCard>
 
         <AdminCard className="p-5 sm:p-6 lg:col-span-3">
-          <h3 className="font-admin mb-4 border-b border-slate-100 pb-3 text-base font-bold text-slate-900">
+          <h3 className="font-admin mb-4 border-b border-neg-ink/[0.07] pb-3 text-base font-bold text-neg-ink">
             Riwayat Perubahan Status
           </h3>
           {riwayat.length === 0 ? (
-            <p className="text-xs text-slate-500">Belum ada riwayat.</p>
+            <p className="text-xs text-neg-ink-muted">Belum ada riwayat.</p>
           ) : (
             <ol className="space-y-4">
               {riwayat.map((item: any, idx: number) => (
                 <li key={item.id} className="relative flex gap-3 pb-1">
                   {idx < riwayat.length - 1 ? (
-                    <span className="absolute left-[5px] top-4 h-full w-px bg-slate-200" />
+                    <span className="absolute left-[5px] top-4 h-full w-px bg-neg-tint-2" />
                   ) : null}
                   <span className="mt-1.5 h-[11px] w-[11px] shrink-0 rounded-full border-2 border-white bg-brand-600 shadow ring-2 ring-brand-100" />
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <StatusBadge status={item.status} />
-                      <span className="text-[11px] text-slate-400">
+                      <span className="text-[11px] text-neg-ink-muted/70">
                         {new Date(item.createdAt).toLocaleString('id-ID', {
                           day: 'numeric',
                           month: 'short',
@@ -394,12 +394,12 @@ export default function AdminPengajuanDetailPage() {
                       </span>
                     </div>
                     {item.catatan ? (
-                      <p className="mt-1.5 rounded-lg bg-slate-50 px-3 py-2 text-xs leading-relaxed text-slate-600">
+                      <p className="mt-1.5 rounded-lg bg-neg-surface-alt px-3 py-2 text-xs leading-relaxed text-neg-ink-secondary">
                         {item.catatan}
                       </p>
                     ) : null}
                     {item.diprosesOleh ? (
-                      <p className="mt-1 text-[11px] text-slate-400">
+                      <p className="mt-1 text-[11px] text-neg-ink-muted/70">
                         Oleh {item.diprosesOleh}
                       </p>
                     ) : null}
@@ -413,12 +413,12 @@ export default function AdminPengajuanDetailPage() {
 
       {/* Update status form */}
       <AdminCard className="p-5 sm:p-6">
-        <div className="mb-5 border-b border-slate-100 pb-4">
-          <h2 className="font-admin flex items-center gap-2 text-base font-bold text-slate-900">
+        <div className="mb-5 border-b border-neg-ink/[0.07] pb-4">
+          <h2 className="font-admin flex items-center gap-2 text-base font-bold text-neg-ink">
             <Send className="h-4 w-4 text-brand-600" />
             Ubah Status Pengajuan
           </h2>
-          <p className="mt-1 text-xs text-slate-500">
+          <p className="mt-1 text-xs text-neg-ink-muted">
             Setiap perubahan status otomatis dicatat ke riwayat pengajuan.
           </p>
         </div>
@@ -431,7 +431,7 @@ export default function AdminPengajuanDetailPage() {
 
         <form onSubmit={handleUpdateStatus} className="space-y-5">
           <div>
-            <label className="mb-2 block text-xs font-semibold uppercase tracking-wider text-slate-700">
+            <label className="mb-2 block text-xs font-semibold uppercase tracking-wider text-neg-ink-secondary">
               Pilih Status Terbaru
             </label>
             <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-5">
@@ -443,7 +443,7 @@ export default function AdminPengajuanDetailPage() {
                   className={`rounded-xl border px-3 py-3 text-center text-xs font-semibold transition ${
                     selectedStatus === st.id
                       ? 'border-brand-600 bg-brand-50 text-brand-700 ring-2 ring-brand-100'
-                      : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50'
+                      : 'border-neg-ink/10 bg-white text-neg-ink-secondary hover:border-neg-primary/30 hover:bg-neg-surface-alt'
                   }`}
                 >
                   {st.label}
@@ -455,7 +455,7 @@ export default function AdminPengajuanDetailPage() {
           <div>
             <label
               htmlFor="catatan"
-              className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-700"
+              className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-neg-ink-secondary"
             >
               Catatan Perangkat Desa / Alasan
             </label>
@@ -465,7 +465,7 @@ export default function AdminPengajuanDetailPage() {
               placeholder="Contoh: Dokumen disetujui, silakan ambil di Balai Desa dengan membawa KTP asli..."
               value={catatan}
               onChange={(e) => setCatatan(e.target.value)}
-              className="block w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-brand-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-600/20"
+              className="block w-full rounded-xl border border-neg-ink/10 bg-neg-surface-alt/70 px-3.5 py-2.5 text-sm text-neg-ink placeholder:text-neg-ink-muted/70 transition focus:border-brand-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-600/20"
             />
           </div>
 

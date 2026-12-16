@@ -30,8 +30,8 @@ const BUTTON_VARIANTS: Record<ButtonVariant, string> = {
   primary:
     'bg-brand-600 hover:bg-brand-700 active:bg-brand-800 text-white shadow-md shadow-brand-600/25 focus-visible:ring-brand-500',
   outline:
-    'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 hover:text-slate-900 focus-visible:ring-brand-500',
-  ghost: 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 focus-visible:ring-slate-300',
+    'border border-neg-ink/10 bg-white text-neg-ink-secondary hover:bg-neg-surface-alt hover:text-neg-ink focus-visible:ring-brand-500',
+  ghost: 'text-neg-ink-secondary hover:bg-neg-tint-2 hover:text-neg-ink focus-visible:ring-neg-primary-light',
   danger:
     'border border-red-200 bg-red-50 text-red-700 hover:bg-red-100 focus-visible:ring-red-400',
   soft: 'bg-brand-50 text-brand-700 hover:bg-brand-100 focus-visible:ring-brand-500',
@@ -83,7 +83,7 @@ export function AdminButton({
 }
 
 const FIELD_BASE =
-  'block w-full rounded-xl border border-slate-200 bg-slate-50/50 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-brand-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-600/20 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500';
+  'block w-full rounded-xl border border-neg-ink/10 bg-neg-surface-alt/70 text-sm text-neg-ink placeholder:text-neg-ink-muted/70 transition focus:border-brand-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-600/20 disabled:cursor-not-allowed disabled:bg-neg-tint-2 disabled:text-neg-ink-muted';
 
 export interface AdminInputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   label?: string;
@@ -107,14 +107,14 @@ export function AdminInput({
       {label ? (
         <label
           htmlFor={inputId}
-          className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-700"
+          className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-neg-ink-secondary"
         >
           {label}
         </label>
       ) : null}
       <div className="relative">
         {leftIcon ? (
-          <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+          <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-neg-ink-muted/70">
             {leftIcon}
           </span>
         ) : null}
@@ -131,7 +131,7 @@ export function AdminInput({
         />
       </div>
       {error ? <p className="mt-1.5 text-xs font-medium text-red-600">{error}</p> : null}
-      {hint && !error ? <p className="mt-1.5 text-xs text-slate-400">{hint}</p> : null}
+      {hint && !error ? <p className="mt-1.5 text-xs text-neg-ink-muted/70">{hint}</p> : null}
     </div>
   );
 }
@@ -156,7 +156,7 @@ export function AdminTextarea({
       {label ? (
         <label
           htmlFor={inputId}
-          className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-700"
+          className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-neg-ink-secondary"
         >
           {label}
         </label>
@@ -172,7 +172,7 @@ export function AdminTextarea({
         {...props}
       />
       {error ? <p className="mt-1.5 text-xs font-medium text-red-600">{error}</p> : null}
-      {hint && !error ? <p className="mt-1.5 text-xs text-slate-400">{hint}</p> : null}
+      {hint && !error ? <p className="mt-1.5 text-xs text-neg-ink-muted/70">{hint}</p> : null}
     </div>
   );
 }
@@ -189,7 +189,7 @@ export function AdminSelect({ label, error, className, id, children, ...props }:
       {label ? (
         <label
           htmlFor={inputId}
-          className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-700"
+          className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-neg-ink-secondary"
         >
           {label}
         </label>
@@ -219,7 +219,7 @@ export function AdminCard({
   return (
     <div
       className={cn(
-        'rounded-2xl border border-slate-200/80 bg-white shadow-sm',
+        'rounded-2xl border border-neg-ink/10 bg-white shadow-sm',
         className
       )}
       {...props}
@@ -248,11 +248,11 @@ export function PageHeader({
             {eyebrow}
           </p>
         ) : null}
-        <h1 className="mt-1 font-admin text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+        <h1 className="mt-1 font-admin text-xl font-bold tracking-tight text-neg-ink sm:text-2xl">
           {title}
         </h1>
         {description ? (
-          <p className="mt-1.5 max-w-2xl text-xs text-slate-500 sm:text-sm">{description}</p>
+          <p className="mt-1.5 max-w-2xl text-xs text-neg-ink-muted sm:text-sm">{description}</p>
         ) : null}
       </div>
       {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
@@ -262,7 +262,7 @@ export function PageHeader({
 
 const STATUS_STYLES: Record<string, string> = {
   diajukan: 'bg-amber-50 text-amber-700 border-amber-200',
-  diproses: 'bg-blue-50 text-blue-700 border-blue-200',
+  diproses: 'bg-neg-tint text-neg-primary-darker border-neg-primary/25',
   disetujui: 'bg-emerald-50 text-emerald-700 border-emerald-200',
   selesai: 'bg-emerald-100 text-emerald-800 border-emerald-300',
   ditolak: 'bg-red-50 text-red-700 border-red-200',
@@ -274,7 +274,7 @@ export function StatusBadge({ status, className }: { status: string; className?:
     <span
       className={cn(
         'inline-flex items-center rounded-full border px-2.5 py-1 text-[11px] font-semibold',
-        STATUS_STYLES[status] || 'bg-slate-100 text-slate-600 border-slate-200',
+        STATUS_STYLES[status] || 'bg-neg-tint-2 text-neg-ink-secondary border-neg-ink/10',
         className
       )}
     >
@@ -296,7 +296,7 @@ export function AdminAlert({
     type === 'success'
       ? 'bg-emerald-50 border-emerald-200 text-emerald-700'
       : type === 'info'
-        ? 'bg-blue-50 border-blue-200 text-blue-700'
+        ? 'bg-neg-tint border-neg-primary/25 text-neg-primary-darker'
         : 'bg-red-50 border-red-200 text-red-700';
   const Icon = type === 'success' ? CheckCircle2 : type === 'info' ? Info : AlertCircle;
   return (
@@ -328,13 +328,13 @@ export function EmptyState({
   return (
     <div className="flex flex-col items-center justify-center px-6 py-12 text-center">
       {icon ? (
-        <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100 text-slate-400">
+        <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-neg-tint-2 text-neg-ink-muted/70">
           {icon}
         </div>
       ) : null}
-      <p className="text-sm font-semibold text-slate-800">{title}</p>
+      <p className="text-sm font-semibold text-neg-ink">{title}</p>
       {description ? (
-        <p className="mt-1 max-w-sm text-xs text-slate-500">{description}</p>
+        <p className="mt-1 max-w-sm text-xs text-neg-ink-muted">{description}</p>
       ) : null}
       {action ? <div className="mt-4">{action}</div> : null}
     </div>

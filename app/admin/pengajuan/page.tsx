@@ -106,7 +106,7 @@ export default function AdminPengajuanPage() {
           <>
             <a
               href={exportHref}
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 sm:text-sm"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-neg-ink/10 bg-white px-4 py-2.5 text-xs font-semibold text-neg-ink-secondary transition hover:bg-neg-surface-alt sm:text-sm"
             >
               <Download className="h-4 w-4" />
               Export CSV
@@ -191,10 +191,10 @@ export default function AdminPengajuanPage() {
 
       {/* Table */}
       <AdminCard className="overflow-hidden">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 px-5 py-4 sm:px-6">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-neg-ink/[0.07] px-5 py-4 sm:px-6">
           <div>
-            <h3 className="font-admin text-base font-bold text-slate-900">Daftar Pengajuan</h3>
-            <p className="text-xs text-slate-500">
+            <h3 className="font-admin text-base font-bold text-neg-ink">Daftar Pengajuan</h3>
+            <p className="text-xs text-neg-ink-muted">
               {loading ? 'Memuat data...' : `${meta.total} pengajuan ditemukan`}
             </p>
           </div>
@@ -208,7 +208,7 @@ export default function AdminPengajuanPage() {
         {loading ? (
           <div className="space-y-3 p-6">
             {[0, 1, 2, 3].map((i) => (
-              <div key={i} className="h-12 animate-pulse rounded-xl bg-slate-100" />
+              <div key={i} className="h-12 animate-pulse rounded-xl bg-neg-tint-2" />
             ))}
           </div>
         ) : data.length === 0 ? (
@@ -221,7 +221,7 @@ export default function AdminPengajuanPage() {
           <div className="overflow-x-auto">
             <table className="w-full border-collapse text-left">
               <thead>
-                <tr className="border-b border-slate-100 bg-slate-50/70 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <tr className="border-b border-neg-ink/[0.07] bg-neg-surface-alt/70 text-[11px] font-bold uppercase tracking-wider text-neg-ink-muted">
                   <th className="px-5 py-3.5 sm:px-6">No. Pengajuan</th>
                   <th className="px-5 py-3.5 sm:px-6">Pemohon &amp; NIK</th>
                   <th className="px-5 py-3.5 sm:px-6">Kontak</th>
@@ -231,26 +231,26 @@ export default function AdminPengajuanPage() {
                   <th className="px-5 py-3.5 text-right sm:px-6">Aksi</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 text-xs font-medium text-slate-700">
+              <tbody className="divide-y divide-neg-ink/[0.07] text-xs font-medium text-neg-ink-secondary">
                 {data.map((item) => (
-                  <tr key={item.id} className="transition hover:bg-slate-50/80">
-                    <td className="whitespace-nowrap px-5 py-4 font-mono font-semibold text-slate-900 sm:px-6">
+                  <tr key={item.id} className="transition hover:bg-neg-surface-alt/70">
+                    <td className="whitespace-nowrap px-5 py-4 font-mono font-semibold text-neg-ink sm:px-6">
                       {item.nomorPengajuan}
                     </td>
                     <td className="px-5 py-4 sm:px-6">
-                      <p className="font-semibold text-slate-900">{item.nama}</p>
-                      <p className="font-mono text-[10px] text-slate-500">{item.nik}</p>
+                      <p className="font-semibold text-neg-ink">{item.nama}</p>
+                      <p className="font-mono text-[10px] text-neg-ink-muted">{item.nik}</p>
                     </td>
-                    <td className="whitespace-nowrap px-5 py-4 font-mono text-slate-500 sm:px-6">
+                    <td className="whitespace-nowrap px-5 py-4 font-mono text-neg-ink-muted sm:px-6">
                       {item.noHp}
                     </td>
-                    <td className="max-w-[220px] px-5 py-4 text-slate-700 sm:px-6">
+                    <td className="max-w-[220px] px-5 py-4 text-neg-ink-secondary sm:px-6">
                       {getJenisSuratLabel(item.jenisSurat)}
                     </td>
                     <td className="whitespace-nowrap px-5 py-4 sm:px-6">
                       <StatusBadge status={item.status} />
                     </td>
-                    <td className="whitespace-nowrap px-5 py-4 text-slate-500 sm:px-6">
+                    <td className="whitespace-nowrap px-5 py-4 text-neg-ink-muted sm:px-6">
                       {new Date(item.createdAt).toLocaleDateString('id-ID', {
                         day: 'numeric',
                         month: 'short',
@@ -260,7 +260,7 @@ export default function AdminPengajuanPage() {
                     <td className="whitespace-nowrap px-5 py-4 text-right sm:px-6">
                       <Link
                         href={`/admin/pengajuan/${item.id}`}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-brand-200 hover:bg-brand-50 hover:text-brand-700"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-neg-ink/10 bg-white px-2.5 py-1.5 text-xs font-semibold text-neg-ink-secondary transition hover:border-brand-200 hover:bg-brand-50 hover:text-brand-700"
                       >
                         <Eye className="h-3.5 w-3.5" />
                         Detail
@@ -274,13 +274,13 @@ export default function AdminPengajuanPage() {
         )}
 
         {!loading && data.length > 0 ? (
-          <div className="flex flex-col gap-3 border-t border-slate-100 px-5 py-4 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+          <div className="flex flex-col gap-3 border-t border-neg-ink/[0.07] px-5 py-4 text-xs text-neg-ink-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
             <p>
               Menampilkan{' '}
-              <span className="font-mono font-semibold text-slate-800">
+              <span className="font-mono font-semibold text-neg-ink">
                 {(meta.page - 1) * meta.pageSize + 1}–{Math.min(meta.page * meta.pageSize, meta.total)}
               </span>{' '}
-              dari <span className="font-mono font-semibold text-slate-800">{meta.total}</span>{' '}
+              dari <span className="font-mono font-semibold text-neg-ink">{meta.total}</span>{' '}
               pengajuan
             </p>
             <div className="flex items-center gap-2">
@@ -293,7 +293,7 @@ export default function AdminPengajuanPage() {
               >
                 Sebelumnya
               </AdminButton>
-              <span className="px-1 font-mono font-semibold text-slate-700">
+              <span className="px-1 font-mono font-semibold text-neg-ink-secondary">
                 {meta.page} / {meta.totalPages}
               </span>
               <AdminButton

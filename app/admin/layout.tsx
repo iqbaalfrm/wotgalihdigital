@@ -104,11 +104,11 @@ function AdminLayoutInner({ children }: { children: React.ReactNode }) {
   });
 
   return (
-    <div className="flex min-h-screen bg-slate-50 font-admin text-slate-800 selection:bg-brand-500 selection:text-white">
+    <div className="flex min-h-screen bg-neg-surface-alt font-admin text-neg-ink selection:bg-brand-500 selection:text-white">
       {/* Mobile backdrop */}
       {sidebarOpen ? (
         <div
-          className="fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-[2px] lg:hidden"
+          className="fixed inset-0 z-40 bg-neg-primary-midnight/50 backdrop-blur-[2px] lg:hidden"
           onClick={() => setSidebarOpen(false)}
           aria-hidden="true"
         />
@@ -116,12 +116,12 @@ function AdminLayoutInner({ children }: { children: React.ReactNode }) {
 
       {/* Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col justify-between border-r border-slate-200 bg-white transition-transform duration-300 ease-in-out lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col justify-between border-r border-neg-ink/10 bg-white transition-transform duration-300 ease-in-out lg:translate-x-0 ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
         <div>
-          <div className="flex h-16 items-center justify-between border-b border-slate-100 px-5">
+          <div className="flex h-16 items-center justify-between border-b border-neg-ink/[0.07] px-5">
             <Link href="/admin" className="flex items-center gap-3">
               <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-brand-100 bg-brand-50">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -132,7 +132,7 @@ function AdminLayoutInner({ children }: { children: React.ReactNode }) {
                 />
               </span>
               <span>
-                <span className="block text-base font-bold leading-none tracking-tight text-slate-900">
+                <span className="block text-base font-bold leading-none tracking-tight text-neg-ink">
                   Wotgalih
                 </span>
                 <span className="mt-1 block text-[10px] font-semibold uppercase tracking-wider text-brand-600">
@@ -143,7 +143,7 @@ function AdminLayoutInner({ children }: { children: React.ReactNode }) {
             <button
               type="button"
               onClick={() => setSidebarOpen(false)}
-              className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600 lg:hidden"
+              className="rounded-lg p-1.5 text-neg-ink-muted/70 hover:bg-neg-tint-2 hover:text-neg-ink-secondary lg:hidden"
               aria-label="Tutup menu"
             >
               <X className="h-5 w-5" />
@@ -153,7 +153,7 @@ function AdminLayoutInner({ children }: { children: React.ReactNode }) {
           <nav className="space-y-5 p-4">
             {groups.map((group) => (
               <div key={group.label} className="space-y-1">
-                <p className="px-3 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                <p className="px-3 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-neg-ink-muted/70">
                   {group.label}
                 </p>
                 {group.items.map((item) => {
@@ -169,12 +169,12 @@ function AdminLayoutInner({ children }: { children: React.ReactNode }) {
                       className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm transition ${
                         isActive
                           ? 'border-r-4 border-brand-600 bg-brand-50 font-semibold text-brand-700 shadow-sm'
-                          : 'font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+                          : 'font-medium text-neg-ink-secondary hover:bg-neg-surface-alt hover:text-neg-ink'
                       }`}
                     >
                       <Icon
                         className={`h-5 w-5 shrink-0 ${
-                          isActive ? 'text-brand-600' : 'text-slate-400'
+                          isActive ? 'text-brand-600' : 'text-neg-ink-muted/70'
                         }`}
                       />
                       <span>{item.label}</span>
@@ -186,21 +186,21 @@ function AdminLayoutInner({ children }: { children: React.ReactNode }) {
           </nav>
         </div>
 
-        <div className="border-t border-slate-100 bg-slate-50/60 p-4">
+        <div className="border-t border-neg-ink/[0.07] bg-neg-surface-alt/70 p-4">
           <div className="flex items-center justify-between gap-2">
             <div className="flex min-w-0 items-center gap-3">
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-600 text-xs font-bold text-white shadow-xs">
                 {initials(userName)}
               </span>
               <div className="min-w-0">
-                <p className="truncate text-xs font-bold text-slate-900">{userName}</p>
-                <p className="truncate text-[10px] text-slate-500">{roleMeta.shortLabel}</p>
+                <p className="truncate text-xs font-bold text-neg-ink">{userName}</p>
+                <p className="truncate text-[10px] text-neg-ink-muted">{roleMeta.shortLabel}</p>
               </div>
             </div>
             <button
               type="button"
               onClick={() => signOut({ callbackUrl: '/admin/login' })}
-              className="rounded-lg p-2 text-slate-400 transition hover:bg-red-50 hover:text-red-600"
+              className="rounded-lg p-2 text-neg-ink-muted/70 transition hover:bg-red-50 hover:text-red-600"
               aria-label="Keluar dari panel"
               title="Keluar / Logout"
             >
@@ -212,21 +212,21 @@ function AdminLayoutInner({ children }: { children: React.ReactNode }) {
 
       {/* Main */}
       <div className="flex min-w-0 flex-1 flex-col lg:pl-64">
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-slate-200 bg-white px-4 shadow-xs sm:px-6 lg:px-8">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-neg-ink/10 bg-white px-4 shadow-xs sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
-              className="rounded-lg p-2 text-slate-600 hover:bg-slate-100 focus:outline-none lg:hidden"
+              className="rounded-lg p-2 text-neg-ink-secondary hover:bg-neg-tint-2 focus:outline-none lg:hidden"
               aria-label="Buka menu"
             >
               <Menu className="h-5 w-5" />
             </button>
             <div className="hidden sm:block">
-              <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-neg-ink-muted/70">
                 Panel Admin
               </p>
-              <p className="text-xs font-semibold text-slate-700">Desa Wotgalih</p>
+              <p className="text-xs font-semibold text-neg-ink-secondary">Desa Wotgalih</p>
             </div>
           </div>
 
@@ -234,21 +234,21 @@ function AdminLayoutInner({ children }: { children: React.ReactNode }) {
             <Link
               href="/"
               target="_blank"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-50 hover:text-brand-700"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-neg-ink/10 bg-white px-3 py-1.5 text-xs font-semibold text-neg-ink-secondary transition hover:bg-neg-surface-alt hover:text-brand-700"
             >
               <ExternalLink className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">Lihat Website</span>
             </Link>
-            <div className="hidden h-6 w-px bg-slate-200 sm:block" />
+            <div className="hidden h-6 w-px bg-neg-tint-2 sm:block" />
             <div className="flex items-center gap-2">
               <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-100 text-xs font-bold text-brand-700">
                 {initials(userName)}
               </span>
               <div className="hidden md:block">
-                <p className="max-w-[150px] truncate text-xs font-semibold leading-tight text-slate-800">
+                <p className="max-w-[150px] truncate text-xs font-semibold leading-tight text-neg-ink">
                   {userName}
                 </p>
-                <p className="text-[10px] leading-tight text-slate-500">{roleMeta.label}</p>
+                <p className="text-[10px] leading-tight text-neg-ink-muted">{roleMeta.label}</p>
               </div>
             </div>
           </div>
@@ -258,7 +258,7 @@ function AdminLayoutInner({ children }: { children: React.ReactNode }) {
           <div className="mx-auto w-full max-w-7xl">{children}</div>
         </main>
 
-        <footer className="border-t border-slate-200 bg-white px-6 py-4 text-center text-xs text-slate-400">
+        <footer className="border-t border-neg-ink/10 bg-white px-6 py-4 text-center text-xs text-neg-ink-muted/70">
           &copy; {new Date().getFullYear()} <strong>Desa Wotgalih</strong> &bull; Panel
           Admin Desa. Hak Cipta Dilindungi.
         </footer>

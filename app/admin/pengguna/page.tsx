@@ -25,8 +25,8 @@ type AdminUser = {
 type Draft = { nama: string; role: AdminRole; password: string };
 
 const ROLE_TONE: Record<AdminRole, string> = {
-  super_admin: 'bg-blue-50 text-blue-600',
-  operator: 'bg-indigo-50 text-indigo-600',
+  super_admin: 'bg-neg-tint text-neg-primary-dark',
+  operator: 'bg-teal-50 text-teal-600',
   editor: 'bg-emerald-50 text-emerald-600',
 };
 
@@ -187,20 +187,20 @@ export default function AdminPenggunaPage() {
                 <ShieldCheck className="h-5 w-5" />
               </span>
               <div>
-                <p className="text-sm font-bold text-slate-900">{r.label}</p>
-                <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                <p className="text-sm font-bold text-neg-ink">{r.label}</p>
+                <p className="text-[10px] font-semibold uppercase tracking-wider text-neg-ink-muted/70">
                   Role {r.value}
                 </p>
               </div>
             </div>
-            <p className="mt-3 text-xs leading-relaxed text-slate-500">{r.description}</p>
+            <p className="mt-3 text-xs leading-relaxed text-neg-ink-muted">{r.description}</p>
           </AdminCard>
         ))}
       </section>
 
       <AdminCard className="p-5 sm:p-6">
-        <h2 className="font-admin text-base font-bold text-slate-900">Tambah Pengguna Baru</h2>
-        <p className="mt-0.5 text-xs text-slate-500">
+        <h2 className="font-admin text-base font-bold text-neg-ink">Tambah Pengguna Baru</h2>
+        <p className="mt-0.5 text-xs text-neg-ink-muted">
           Akun baru bisa digunakan langsung untuk login di panel admin.
         </p>
         <form onSubmit={handleCreate} className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -250,22 +250,22 @@ export default function AdminPenggunaPage() {
       </AdminCard>
 
       <AdminCard className="overflow-hidden">
-        <div className="border-b border-slate-100 px-5 py-4 sm:px-6">
-          <h2 className="font-admin text-base font-bold text-slate-900">Daftar Pengguna Admin</h2>
-          <p className="text-xs text-slate-500">
+        <div className="border-b border-neg-ink/[0.07] px-5 py-4 sm:px-6">
+          <h2 className="font-admin text-base font-bold text-neg-ink">Daftar Pengguna Admin</h2>
+          <p className="text-xs text-neg-ink-muted">
             {users.length} akun terdaftar di panel admin.
           </p>
         </div>
 
         {loading ? (
           <div className="space-y-3 p-6">
-            <div className="h-16 animate-pulse rounded-xl bg-slate-100" />
-            <div className="h-16 animate-pulse rounded-xl bg-slate-100" />
+            <div className="h-16 animate-pulse rounded-xl bg-neg-tint-2" />
+            <div className="h-16 animate-pulse rounded-xl bg-neg-tint-2" />
           </div>
         ) : users.length === 0 ? (
           <EmptyState title="Belum ada pengguna" />
         ) : (
-          <div className="divide-y divide-slate-100">
+          <div className="divide-y divide-neg-ink/[0.07]">
             {users.map((u) => {
               const draft = drafts[u.id] ?? { nama: u.nama, role: u.role, password: '' };
               const tone = ROLE_TONE[normalizeRoleSafe(u.role)];
@@ -285,7 +285,7 @@ export default function AdminPenggunaPage() {
                             .toUpperCase()}
                         </span>
                         <div className="min-w-0">
-                          <p className="truncate font-mono text-xs font-bold text-slate-900">
+                          <p className="truncate font-mono text-xs font-bold text-neg-ink">
                             {u.username}
                           </p>
                           {u.id === currentUserId ? (
@@ -354,7 +354,7 @@ export default function AdminPenggunaPage() {
                       </AdminButton>
                     </div>
                   </div>
-                  <p className="mt-2 text-[11px] text-slate-400 lg:pl-[47px]">
+                  <p className="mt-2 text-[11px] text-neg-ink-muted/70 lg:pl-[47px]">
                     {ROLE_META[normalizeRoleSafe(u.role)]?.description}
                   </p>
                 </div>

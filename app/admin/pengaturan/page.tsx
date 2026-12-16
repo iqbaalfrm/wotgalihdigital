@@ -72,24 +72,24 @@ export default function AdminPengaturanPage() {
                 .toUpperCase()}
             </span>
             <div className="min-w-0">
-              <p className="truncate text-base font-bold text-slate-900">
+              <p className="truncate text-base font-bold text-neg-ink">
                 {session?.user?.name || 'Perangkat Desa'}
               </p>
-              <p className="truncate font-mono text-xs text-slate-500">
+              <p className="truncate font-mono text-xs text-neg-ink-muted">
                 {username ? `@${username}` : '-'}
               </p>
             </div>
           </div>
 
-          <div className="mt-5 space-y-3 border-t border-slate-100 pt-4 text-xs">
+          <div className="mt-5 space-y-3 border-t border-neg-ink/[0.07] pt-4 text-xs">
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-neg-ink-muted/70">
                 Role
               </p>
               <p className="mt-1 font-semibold text-brand-700">{roleMeta.label}</p>
-              <p className="mt-0.5 leading-relaxed text-slate-500">{roleMeta.description}</p>
+              <p className="mt-0.5 leading-relaxed text-neg-ink-muted">{roleMeta.description}</p>
             </div>
-            <div className="flex items-center gap-2 rounded-xl bg-slate-50 p-3 text-slate-600">
+            <div className="flex items-center gap-2 rounded-xl bg-neg-surface-alt p-3 text-neg-ink-secondary">
               <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-600" />
               <span>Sesi login aktif dan dilindungi.</span>
             </div>
@@ -97,13 +97,13 @@ export default function AdminPengaturanPage() {
         </AdminCard>
 
         <AdminCard className="p-5 sm:p-6 lg:col-span-2">
-          <div className="flex items-start gap-3 border-b border-slate-100 pb-4">
+          <div className="flex items-start gap-3 border-b border-neg-ink/[0.07] pb-4">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
               <KeyRound className="h-5 w-5" />
             </span>
             <div>
-              <h2 className="font-admin text-base font-bold text-slate-900">Ganti Password</h2>
-              <p className="mt-0.5 text-xs text-slate-500">
+              <h2 className="font-admin text-base font-bold text-neg-ink">Ganti Password</h2>
+              <p className="mt-0.5 text-xs text-neg-ink-muted">
                 Gunakan minimal 8 karakter dengan kombinasi huruf, angka, dan simbol.
               </p>
             </div>
@@ -148,8 +148,8 @@ export default function AdminPengaturanPage() {
               />
             </div>
 
-            <div className="flex flex-col justify-between gap-3 border-t border-slate-100 pt-4 sm:flex-row sm:items-center">
-              <p className="flex items-center gap-1.5 text-[11px] text-slate-400">
+            <div className="flex flex-col justify-between gap-3 border-t border-neg-ink/[0.07] pt-4 sm:flex-row sm:items-center">
+              <p className="flex items-center gap-1.5 text-[11px] text-neg-ink-muted/70">
                 <UserRound className="h-3.5 w-3.5" />
                 Password disimpan sebagai hash bcrypt.
               </p>
