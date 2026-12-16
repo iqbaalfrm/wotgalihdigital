@@ -187,7 +187,6 @@ export function HalamanEditor({ initialSlug = "" }: { initialSlug?: string }) {
     }
   };
 
-  const groups = Array.from(new Set(pages.map((p) => p.group)));
 
   return (
     <div className="space-y-6">
@@ -211,75 +210,7 @@ export function HalamanEditor({ initialSlug = "" }: { initialSlug?: string }) {
 
       {message ? <AdminAlert type={message.type}>{message.text}</AdminAlert> : null}
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-4">
-        <AdminCard className="h-fit overflow-hidden lg:col-span-1">
-          <div className="border-b border-neg-ink/[0.07] px-4 py-3.5">
-            <p className="text-xs font-bold uppercase tracking-wider text-neg-ink-secondary">
-              Daftar Halaman
-            </p>
-          </div>
-          {listLoading ? (
-            <div className="space-y-2 p-4">
-              <div className="h-10 animate-pulse rounded-xl bg-neg-tint-2" />
-              <div className="h-10 animate-pulse rounded-xl bg-neg-tint-2" />
-            </div>
-          ) : (
-            <div className="space-y-4 p-3">
-              {groups.map((group) => (
-                <div key={group}>
-                  <p className="px-2 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-neg-ink-muted">
-                    {group}
-                  </p>
-                  <div className="space-y-1">
-                    {pages
-                      .filter((p) => p.group === group)
-                      .map((p) => {
-                        const active = p.slug === selectedSlug;
-                        return (
-                          <Link
-                            key={p.slug}
-                            href={`/admin/halaman/${p.slug}`}
-                            prefetch={false}
-                            className={`flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-left text-xs font-semibold transition ${
-                              active
-                                ? 'bg-brand-50 text-brand-700 ring-1 ring-brand-100'
-                                : 'text-neg-ink-secondary hover:bg-neg-surface-alt'
-                            }`}
-                          >
-                            <span className="flex items-center gap-2">
-                              <FileText
-                                className={`h-4 w-4 shrink-0 ${
-                                  active ? 'text-brand-600' : 'text-neg-ink-muted/70'
-                                }`}
-                              />
-                              {p.label}
-                            </span>
-                            {p.hasOverride ? (
-                              <span
-                                className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
-                                  p.status === 'published'
-                                    ? 'bg-emerald-50 text-emerald-700'
-                                    : 'bg-amber-50 text-amber-700'
-                                }`}
-                              >
-                                {p.status === 'published' ? 'Edit' : 'Draft'}
-                              </span>
-                            ) : (
-                              <span className="rounded-full bg-neg-tint-2 px-2 py-0.5 text-[10px] font-semibold text-neg-ink-muted">
-                                Bawaan
-                              </span>
-                            )}
-                          </Link>
-                        );
-                      })}
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-        </AdminCard>
-
-        <AdminCard className="p-5 sm:p-6 lg:col-span-3">
+      <AdminCard className="p-5 sm:p-6">
           {detailLoading || !detail ? (
             <div className="space-y-4">
               <div className="h-8 w-48 animate-pulse rounded-lg bg-neg-tint-2" />
@@ -419,7 +350,6 @@ export function HalamanEditor({ initialSlug = "" }: { initialSlug?: string }) {
             </form>
           )}
         </AdminCard>
-      </div>
     </div>
   );
 }
