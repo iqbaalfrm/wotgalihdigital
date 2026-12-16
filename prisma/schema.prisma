@@ -16,16 +16,33 @@ model Admin {
   createdAt    DateTime @default(now())
 }
 
+model Warga {
+  id           String      @id @default(cuid())
+  nik          String      @unique
+  nama         String
+  noHp         String
+  alamat       String?
+  passwordHash String
+  status       String      @default("aktif")
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+  pengajuan    Pengajuan[]
+
+  @@index([nik])
+}
+
 model Pengajuan {
   id             String          @id @default(cuid())
   nomorPengajuan String          @unique // WGL-YYYY-XXXX
+  wargaId        String?
+  warga          Warga?          @relation(fields: [wargaId], references: [id], onDelete: SetNull)
   nama           String
   nik            String
   noHp           String
   alamat         String?
   jenisSurat     String
   keperluan      String
-  lampiranUrl    String?
+  lampiranUrls   String[]        @default([])
   status         String          @default("diajukan")
   createdAt      DateTime        @default(now())
   updatedAt      DateTime        @updatedAt
@@ -33,6 +50,7 @@ model Pengajuan {
 
   @@index([nomorPengajuan])
   @@index([status])
+  @@index([wargaId])
 }
 
 model RiwayatStatus {
@@ -43,4 +61,90 @@ model RiwayatStatus {
   catatan      String?
   diprosesOleh String?
   createdAt    DateTime  @default(now())
+}
+
+model Berita {
+  id          String    @id @default(cuid())
+  slug        String    @unique
+  judul       String
+  ringkasan   String
+  konten      String
+  kategori    String
+  penulis     String
+  gambarUrl   String?
+  status      String    @default("draft")
+  publishedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([status])
+  @@index([publishedAt])
+}
+
+model Agenda {
+  id        String    @id @default(cuid())
+  judul     String
+  deskripsi String
+  kategori  String
+  lokasi    String?
+  mulai     DateTime
+  selesai   DateTime?
+  status    String    @default("akan_datang")
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@index([mulai])
+  @@index([status])
+}
+
+model ProdukHukum {
+  id                  String    @id @default(cuid())
+  slug                String    @unique
+  judul               String
+  jenis               String
+  nomor               String
+  tahun               Int
+  status              String    @default("berlaku")
+  tanggalDitetapkan   DateTime?
+  ringkasan           String?
+  fileUrl             String?
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+
+  @@index([jenis])
+  @@index([tahun])
+}
+
+model InformasiPublik {
+  id          String    @id @default(cuid())
+  slug        String    @unique
+  judul       String
+  kategori    String
+  ringkasan   String
+  konten      String
+  fileUrl     String?
+  publishedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([kategori])
+  @@index([publishedAt])
+}
+
+model LayananSurat {
+  id          String   @id @default(cuid())
+  kode        String   @unique
+  nama        String
+  kategori    String
+  deskripsi   String
+  persyaratan String[] @default([])
+  prosedur    String[] @default([])
+  slaHari     Int      @default(3)
+  biaya       String   @default("Gratis")
+  aktif       Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([kategori])
+  @@index([aktif])
 }

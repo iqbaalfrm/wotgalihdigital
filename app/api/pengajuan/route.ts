@@ -1,10 +1,31 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { pengajuanSchema } from '@/lib/validations';
-import { generateNomorPengajuan } from '@/lib/number-generator';
+import { withUniqueNomorPengajuan } from '@/lib/number-generator';
+import { getClientIp, rateLimit } from '@/lib/rate-limit';
+
+const SUBMIT_LIMIT = 5;
+const SUBMIT_WINDOW_MS = 10 * 60 * 1000;
 
 export async function POST(req: Request) {
   try {
+    const ip = getClientIp(req);
+    const limiter = rateLimit(`pengajuan:${ip}`, SUBMIT_LIMIT, SUBMIT_WINDOW_MS);
+
+    if (!limiter.success) {
+      return NextResponse.json(
+        {
+          success: false,
+          error:
+            'Terlalu banyak pengajuan dari perangkat ini. Silakan coba lagi beberapa menit lagi.',
+        },
+        {
+          status: 429,
+          headers: { 'Retry-After': String(limiter.retryAfterSeconds) },
+        }
+      );
+    }
+
     const body = await req.json();
 
     // Validasi form data
@@ -20,33 +41,34 @@ export async function POST(req: Request) {
       );
     }
 
-    const { nama, nik, noHp, alamat, jenisSurat, keperluan } = validationResult.data;
+    const { nama, nik, noHp, alamat, jenisSurat, keperluan, lampiranUrls } =
+      validationResult.data;
 
-    // Generate Nomor Pengajuan WGL-YYYY-XXXX
-    const nomorPengajuan = await generateNomorPengajuan();
-
-    // Simpan ke database dengan entri riwayat pertama
-    const pengajuan = await prisma.pengajuan.create({
-      data: {
-        nomorPengajuan,
-        nama,
-        nik,
-        noHp,
-        alamat: alamat || null,
-        jenisSurat,
-        keperluan,
-        status: 'diajukan',
-        riwayat: {
-          create: {
-            status: 'diajukan',
-            catatan: 'Permohonan berhasil dibuat oleh warga secara online',
+    // Generate nomor WGL-YYYY-XXXX dengan retry bila terjadi benturan nomor.
+    const pengajuan = await withUniqueNomorPengajuan((nomorPengajuan) =>
+      prisma.pengajuan.create({
+        data: {
+          nomorPengajuan,
+          nama,
+          nik,
+          noHp,
+          alamat: alamat || null,
+          jenisSurat,
+          keperluan,
+          lampiranUrls: lampiranUrls || [],
+          status: 'diajukan',
+          riwayat: {
+            create: {
+              status: 'diajukan',
+              catatan: 'Permohonan berhasil dibuat oleh warga secara online',
+            },
           },
         },
-      },
-      include: {
-        riwayat: true,
-      },
-    });
+        include: {
+          riwayat: true,
+        },
+      })
+    );
 
     return NextResponse.json(
       {

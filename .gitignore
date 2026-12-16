@@ -36,6 +36,12 @@ prisma/*.db-journal
 # vercel
 .vercel
 
+# supabase cli temp files
+supabase/.temp/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# temporary reference/audit artifacts
+scripts/.neg-ref/extra/

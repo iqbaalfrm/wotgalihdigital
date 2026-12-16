@@ -3,6 +3,8 @@ import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
 import { updateStatusSchema } from '@/lib/validations';
+import { canTransitionStatus, getStatusLabel } from '@/lib/status';
+import { createSignedLampiranUrls } from '@/lib/supabase-storage';
 
 export async function GET(
   req: Request,
@@ -34,9 +36,14 @@ export async function GET(
       );
     }
 
+    const lampiran = await createSignedLampiranUrls(pengajuan.lampiranUrls);
+
     return NextResponse.json({
       success: true,
-      data: pengajuan,
+      data: {
+        ...pengajuan,
+        lampiran,
+      },
     });
   } catch (error: any) {
     console.error('Error fetching pengajuan detail:', error);
@@ -83,6 +90,39 @@ export async function PATCH(
       return NextResponse.json(
         { success: false, error: 'Pengajuan tidak ditemukan' },
         { status: 404 }
+      );
+    }
+
+    if (newStatus === existing.status) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: `Status pengajuan sudah "${getStatusLabel(existing.status)}". Pilih status lain jika ingin memperbarui.`,
+        },
+        { status: 400 }
+      );
+    }
+
+    if (!canTransitionStatus(existing.status, newStatus)) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: `Status tidak dapat diubah dari "${getStatusLabel(
+            existing.status
+          )}" ke "${getStatusLabel(newStatus)}". Ikuti alur verifikasi yang berlaku.`,
+        },
+        { status: 400 }
+      );
+    }
+
+    if (newStatus === 'ditolak' && (!catatan || catatan.trim().length < 5)) {
+      return NextResponse.json(
+        {
+          success: false,
+          error:
+            'Catatan/alasan wajib diisi minimal 5 karakter saat menolak pengajuan.',
+        },
+        { status: 400 }
       );
     }
 

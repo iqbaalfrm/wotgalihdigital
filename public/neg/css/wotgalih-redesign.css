@@ -1,0 +1,3156 @@
+/* ==========================================================================
+   Desa wotgalih — Refined Smart-Village Redesign Stylesheet
+   Color Scheme: Signature wotgalih Hijau Adem (#4aab89 / #32765e / #1a694e)
+   Typography  : Quicksand (UI & Editorial) + Sen (Numerals & Data)
+   Container   : Uses native .main-container across Header, Home & Footer
+   Preserves all Functions.php, Header, Mobile Nav & Footer class structures.
+   ========================================================================== */
+
+:root {
+  --ng-primary: #4aab89;
+  --ng-primary-hover: #3c9777;
+  --ng-primary-dark: #32765e;
+  --ng-primary-darker: #1a694e;
+  --ng-primary-deep: #104030;
+  --ng-primary-midnight: #0b2f23;
+  --ng-primary-light: #7bc6ac;
+  --ng-primary-bright: #4bd5a5;
+  --ng-primary-sky: #92e5c8;
+  --ng-primary-tint: #eff9f6;
+  --ng-primary-tint-2: #def2eb;
+  --ng-surface: #ffffff;
+  --ng-surface-alt: #f4f9f7;
+  --ng-surface-soft: #f9fdfc;
+  --ng-ink: #133529;
+  --ng-ink-secondary: #3f6055;
+  --ng-ink-muted: #67877c;
+  --ng-border: rgba(26, 105, 78, 0.11);
+  --ng-border-strong: rgba(26, 105, 78, 0.20);
+  --ng-shadow-sm: 0 4px 16px rgba(16, 64, 48, 0.05);
+  --ng-shadow-md: 0 14px 36px rgba(16, 64, 48, 0.09);
+  --ng-shadow-lg: 0 24px 56px rgba(16, 64, 48, 0.14);
+  --ng-radius-sm: 10px;
+  --ng-radius-md: 16px;
+  --ng-radius-lg: 22px;
+  --ng-font-main: 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif;
+  --ng-font-num: 'Sen', 'Quicksand', sans-serif;
+  --ng-header-height: 76px;
+  --ng-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden !important;
+}
+
+body.ng-is-home {
+  font-family: var(--ng-font-main);
+  color: var(--ng-ink);
+  background-color: var(--ng-surface);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body.ng-is-home *,
+#desktop-header *,
+.mobile-nav *,
+.footer *,
+.team-help-section * {
+  box-sizing: border-box;
+}
+
+/* Re-enable clean text selection on Home & Footer editorial text */
+.ng-home p,
+.ng-home h1,
+.ng-home h2,
+.ng-home h3,
+.footer p,
+.footer .contact-footer-text {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  user-select: text;
+}
+
+/* Numeral utility — Sen for all numbers, currency, percentages, years & dates */
+.ng-num {
+  font-family: var(--ng-font-num) !important;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Ensure .main-container stays fluid on intermediate laptop widths (992px-1180px) */
+@media screen and (max-width: 1180px) {
+  .main-container {
+    min-width: 0 !important;
+    width: 92% !important;
+    max-width: 92% !important;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .main-container {
+    min-width: 0 !important;
+    width: 92% !important;
+    max-width: 92% !important;
+  }
+}
+
+/* ==========================================================================
+   1. HEADER & DESKTOP NAVIGATION (Preserves Functions.php class structure)
+   ========================================================================== */
+
+#desktop-header.main-header {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  right: 0;
+  inset: 0 0 auto 0;
+  z-index: 9990;
+  background-color: rgba(255, 255, 255, 0.94) !important;
+  background-image: none !important;
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+  border-bottom: 1px solid var(--ng-border);
+  box-shadow: 0 2px 18px rgba(16, 64, 48, 0.05);
+  padding: 0 !important;
+  transition: background-color 0.3s var(--ng-ease),
+              border-color 0.3s var(--ng-ease),
+              box-shadow 0.3s var(--ng-ease);
+}
+
+/* Pure transparent header at top of Home Hero — zero murky box across the sky */
+body.ng-is-home #desktop-header.main-header:not(.ng-header-scrolled) {
+  background-color: transparent !important;
+  border-bottom-color: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+#desktop-header.main-header.ng-header-scrolled {
+  background-color: rgba(255, 255, 255, 0.97) !important;
+  border-bottom-color: rgba(26, 105, 78, 0.10);
+  box-shadow: 0 8px 28px rgba(16, 64, 48, 0.08);
+}
+
+/* Align desktop header directly with .main-container */
+#desktop-header .header-content {
+  width: 100%;
+  min-height: 80px;
+  padding: 12px 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 24px;
+}
+
+#desktop-header .ng-logo-link {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  text-decoration: none;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#desktop-header .main-logo {
+  height: 48px !important;
+  width: auto !important;
+  max-width: 260px;
+  margin: 0 !important;
+  padding: 0 !important;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.22s var(--ng-ease), opacity 0.22s ease;
+}
+
+#desktop-header .ng-logo-link:hover .main-logo {
+  transform: translateY(-1px);
+}
+
+#desktop-header .ng-logo-light {
+  display: none !important;
+}
+
+#desktop-header .ng-logo-dark {
+  display: block !important;
+}
+
+body.ng-is-home #desktop-header:not(.ng-header-scrolled) .ng-logo-light {
+  display: block !important;
+}
+
+body.ng-is-home #desktop-header:not(.ng-header-scrolled) .ng-logo-dark {
+  display: none !important;
+}
+
+/* Main Navigation Group & Desktop Search Trigger */
+#desktop-header .ng-header-nav-group {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+#desktop-header .ng-header-search-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1.5px solid var(--ng-border-strong);
+  background-color: var(--ng-primary-tint);
+  color: var(--ng-primary-darker);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s var(--ng-ease);
+}
+
+#desktop-header .ng-header-search-btn:hover {
+  background-color: var(--ng-primary);
+  border-color: var(--ng-primary);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+body.ng-is-home #desktop-header:not(.ng-header-scrolled) .ng-header-search-btn {
+  background-color: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.36);
+  color: #ffffff;
+}
+
+body.ng-is-home #desktop-header:not(.ng-header-scrolled) .ng-header-search-btn:hover {
+  background-color: #ffffff;
+  border-color: #ffffff;
+  color: var(--ng-primary-darker);
+}
+
+/* Main Navigation List (.main-nav from Functions.php) */
+#desktop-header .main-nav {
+  background: transparent !important;
+  background-image: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  flex-wrap: nowrap;
+  gap: 4px;
+  min-height: auto !important;
+  width: auto !important;
+  position: static !important;
+}
+
+#desktop-header .main-nav-li {
+  position: relative !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+  display: flex;
+  align-items: center;
+}
+
+#desktop-header .main-nav-li-a {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 14px !important;
+  border-radius: 10px;
+  font-family: var(--ng-font-main) !important;
+  font-size: 14.5px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  color: var(--ng-ink) !important;
+  background-color: transparent !important;
+  white-space: nowrap;
+  text-decoration: none !important;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+#desktop-header .main-nav-li:hover > .main-nav-li-a,
+#desktop-header .main-nav-li:focus-within > .main-nav-li-a {
+  color: var(--ng-primary-darker) !important;
+  background-color: var(--ng-primary-tint) !important;
+}
+
+body.ng-is-home #desktop-header:not(.ng-header-scrolled) .main-nav-li-a {
+  color: rgba(255, 255, 255, 0.94) !important;
+}
+
+body.ng-is-home #desktop-header:not(.ng-header-scrolled) .main-nav-li:hover > .main-nav-li-a,
+body.ng-is-home #desktop-header:not(.ng-header-scrolled) .main-nav-li:focus-within > .main-nav-li-a {
+  color: #ffffff !important;
+  background-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+.light-page #desktop-header .main-nav-li-a {
+  color: var(--ng-ink) !important;
+}
+
+.light-page #desktop-header .main-nav-li:hover > .main-nav-li-a {
+  color: var(--ng-primary-darker) !important;
+  background-color: var(--ng-primary-tint) !important;
+}
+
+/* Dropdown indicator chevron */
+#desktop-header .main-nav-li.ng-has-children > .main-nav-li-a::after,
+#desktop-header .main-nav-li:has(> .main-sub-menu) > .main-nav-li-a::after {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-right: 1.8px solid currentColor;
+  border-bottom: 1.8px solid currentColor;
+  transform: rotate(45deg) translateY(-2px);
+  opacity: 0.72;
+  margin-left: 2px;
+  transition: transform 0.24s var(--ng-ease), opacity 0.2s ease;
+}
+
+#desktop-header .main-nav-li.ng-has-children:hover > .main-nav-li-a::after,
+#desktop-header .main-nav-li:has(> .main-sub-menu):hover > .main-nav-li-a::after {
+  transform: rotate(225deg) translateY(-1px);
+  opacity: 1;
+}
+
+/* Level-2 Dropdown Panel (.main-sub-menu from Functions.php) */
+#desktop-header .main-nav-li > .main-sub-menu {
+  position: absolute !important;
+  top: calc(100% + 10px) !important;
+  left: 0 !important;
+  min-width: 245px !important;
+  width: max-content !important;
+  max-width: 310px;
+  padding: 8px !important;
+  margin: 0 !important;
+  list-style: none !important;
+  background: #ffffff !important;
+  border: 1px solid rgba(26, 105, 78, 0.11) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 20px 48px rgba(16, 64, 48, 0.15), 0 4px 12px rgba(16, 64, 48, 0.05) !important;
+  display: block !important;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(8px);
+  transform-origin: top left;
+  transition: opacity 0.2s var(--ng-ease), transform 0.22s var(--ng-ease), visibility 0.2s ease;
+  z-index: 9995 !important;
+}
+
+#desktop-header .main-nav-li > .main-sub-menu::before {
+  content: "";
+  position: absolute;
+  top: -14px;
+  left: 0;
+  right: 0;
+  height: 16px;
+  background: transparent;
+}
+
+#desktop-header .main-nav-li.ng-align-right > .main-sub-menu {
+  left: auto !important;
+  right: 0 !important;
+  transform-origin: top right;
+}
+
+#desktop-header .main-nav-li:hover > .main-sub-menu,
+#desktop-header .main-nav-li:focus-within > .main-sub-menu {
+  display: block !important;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+#desktop-header .main-sub-menu-li {
+  position: relative !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+  background: transparent !important;
+  border: none !important;
+}
+
+#desktop-header .main-sub-menu-a {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 9px 13px !important;
+  border-radius: 9px !important;
+  font-family: var(--ng-font-main) !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  line-height: 1.4 !important;
+  color: var(--ng-ink-secondary) !important;
+  background: transparent !important;
+  border: none !important;
+  text-decoration: none !important;
+  transition: background-color 0.18s ease, color 0.18s ease, padding-left 0.18s ease;
+}
+
+#desktop-header .main-sub-menu-li:hover > .main-sub-menu-a,
+#desktop-header .main-sub-menu-li:focus-within > .main-sub-menu-a {
+  background-color: var(--ng-primary-tint) !important;
+  color: var(--ng-primary-darker) !important;
+  font-weight: 700 !important;
+  padding-left: 16px !important;
+}
+
+/* Level-3 Submenu Flyout */
+#desktop-header .main-sub-menu-li.ng-has-children > .main-sub-menu-a::after,
+#desktop-header .main-sub-menu-li:has(> .main-sub-menu) > .main-sub-menu-a::after {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-right: 1.8px solid currentColor;
+  border-top: 1.8px solid currentColor;
+  transform: rotate(45deg);
+  flex-shrink: 0;
+  opacity: 0.65;
+}
+
+#desktop-header .main-nav ul > li > ul.main-sub-menu {
+  position: absolute !important;
+  top: -8px !important;
+  left: calc(100% + 10px) !important;
+  min-width: 230px !important;
+  width: max-content !important;
+  max-width: 280px;
+  padding: 8px !important;
+  margin: 0 !important;
+  background: #ffffff !important;
+  border: 1px solid rgba(26, 105, 78, 0.11) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 20px 46px rgba(16, 64, 48, 0.16) !important;
+  display: block !important;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateX(8px);
+  transition: opacity 0.2s var(--ng-ease), transform 0.22s var(--ng-ease), visibility 0.2s ease;
+  z-index: 9998 !important;
+}
+
+#desktop-header .main-nav ul > li > ul.main-sub-menu::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -14px;
+  width: 16px;
+  background: transparent;
+}
+
+#desktop-header .main-nav-li.ng-align-right ul > li > ul.main-sub-menu {
+  left: auto !important;
+  right: calc(100% + 10px) !important;
+  transform: translateX(-8px);
+}
+
+#desktop-header .main-nav-li.ng-align-right ul > li > ul.main-sub-menu::before {
+  left: auto;
+  right: -14px;
+}
+
+#desktop-header .main-nav-li:hover ul li:hover > ul.main-sub-menu,
+#desktop-header .main-nav-li:focus-within ul li:focus-within > ul.main-sub-menu {
+  display: block !important;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(0);
+}
+
+/* Primary CTA Button inside mainNavigation (.main-menu-li & .sign-in-btn-1 from Functions.php) */
+#desktop-header .main-menu-li {
+  list-style: none !important;
+  margin: 0 0 0 10px !important;
+  padding: 0 !important;
+  display: flex;
+  align-items: center;
+}
+
+#desktop-header .main-menu-li > a {
+  display: inline-block;
+  text-decoration: none !important;
+}
+
+#desktop-header .sign-in-btn-1 {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  margin: 0 !important;
+  padding: 11px 24px !important;
+  border-radius: 999px !important;
+  border: 1.5px solid transparent !important;
+  background-color: var(--ng-primary) !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  font-family: var(--ng-font-main) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase;
+  line-height: 1.2 !important;
+  box-shadow: 0 6px 18px rgba(74, 171, 137, 0.24) !important;
+  transition: transform 0.2s var(--ng-ease), box-shadow 0.2s var(--ng-ease), background-color 0.15s ease, color 0.15s ease !important;
+}
+
+#desktop-header .sign-in-btn-1:hover {
+  transform: translateY(-1px);
+  background-color: var(--ng-primary-dark) !important;
+  background-image: none !important;
+  box-shadow: 0 10px 24px rgba(26, 105, 78, 0.28) !important;
+  color: #ffffff !important;
+}
+
+body.ng-is-home #desktop-header:not(.ng-header-scrolled) .sign-in-btn-1 {
+  background-color: #ffffff !important;
+  background-image: none !important;
+  color: var(--ng-primary-darker) !important;
+  box-shadow: 0 8px 22px rgba(10, 38, 28, 0.22) !important;
+}
+
+body.ng-is-home #desktop-header:not(.ng-header-scrolled) .sign-in-btn-1:hover {
+  background-color: var(--ng-primary) !important;
+  color: #ffffff !important;
+}
+
+#desktop-header .sign-in-btn-1-container {
+  display: inline-flex !important;
+  align-items: center;
+}
+
+/* Mobile Burger Button (.btn-menu-mobile — clean icon, no bg/border) */
+#desktop-header .btn-menu-mobile {
+  display: none !important;
+  align-items: center;
+  justify-content: center;
+  width: 40px !important;
+  height: 40px !important;
+  margin-left: auto !important;
+  border-radius: 999px !important;
+  border: none !important;
+  background: transparent !important;
+  color: var(--ng-primary-darker) !important;
+  filter: none !important;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+#desktop-header .btn-menu-mobile:hover {
+  background: transparent !important;
+  opacity: 0.75;
+}
+
+body.ng-is-home #desktop-header:not(.ng-header-scrolled) .btn-menu-mobile {
+  background: transparent !important;
+  border: none !important;
+  color: #ffffff !important;
+}
+
+.ng-burger-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 20px;
+}
+
+.ng-burger-lines span {
+  display: block;
+  height: 2px;
+  border-radius: 99px;
+  background: currentColor;
+}
+
+.ng-burger-lines span:nth-child(2) {
+  width: 72%;
+  margin-left: auto;
+}
+
+/* ==========================================================================
+   2. MOBILE / HIDDEN BURGER DRAWER (.mobile-nav from MainHeader_Sec & Functions.php)
+   ========================================================================== */
+
+.mobile-nav {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2147483000 !important;
+  background:
+    radial-gradient(circle at 86% 14%, rgba(146, 229, 200, 0.24), transparent 44%),
+    linear-gradient(160deg, #257459 0%, #369071 58%, #4aab89 100%) !important;
+  display: none;
+  flex-direction: column !important;
+  overflow: hidden;
+  font-family: var(--ng-font-main);
+}
+
+body.ng-mobile-nav-open #desa-public-chat,
+body.ng-mobile-nav-open #demilGlobalCitizenChatContainer {
+  display: none !important;
+}
+
+.mobile-nav .main-header {
+  position: relative !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  background-image: none !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: none !important;
+  flex-shrink: 0;
+  z-index: 2;
+}
+
+.mobile-nav .header-content {
+  width: 100%;
+  min-height: 64px;
+  padding: 12px 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px;
+}
+
+.mobile-nav .main-logo {
+  display: inline-flex;
+  align-items: center;
+  width: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.mobile-nav .main-logo img {
+  height: 38px !important;
+  width: auto !important;
+  max-width: 195px;
+  margin: 0 !important;
+  padding: 0 !important;
+  object-fit: contain;
+  display: block;
+}
+
+.mobile-nav .ng-mobile-close-btn {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  border: none !important;
+  color: #ffffff !important;
+  filter: none !important;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.mobile-nav .ng-mobile-close-btn:hover {
+  background: transparent !important;
+  opacity: 0.78;
+  transform: rotate(90deg);
+}
+
+.mobile-nav-switch-box {
+  position: relative;
+  z-index: 2;
+  display: flex !important;
+  gap: 8px;
+  margin: 16px auto 6px !important;
+  width: 92%;
+  padding: 5px !important;
+  border-radius: 12px !important;
+  background: rgba(255, 255, 255, 0.10) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.mobile-nav-switch-btn {
+  flex: 1;
+  text-align: center;
+  padding: 9px 14px !important;
+  border-radius: 9px !important;
+  font-family: var(--ng-font-main) !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+  background: transparent !important;
+  border: none !important;
+  transition: all 0.2s ease;
+}
+
+.mobile-nav-switch-btn.active {
+  background: #ffffff !important;
+  color: var(--ng-primary-darker) !important;
+}
+
+.mobile-nav-scroll-content {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 4% 36px !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+.main-mobile-nav {
+  margin-top: 6px !important;
+}
+
+.mobile-nav .mobile-nav-menus {
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+}
+
+.mobile-nav .mobile-nav-menus-list {
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  overflow: visible;
+  transition: opacity 0.2s ease;
+}
+
+.mobile-nav .main-mobile-nav > .mobile-nav-menus > .mobile-nav-menus-list {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10) !important;
+}
+
+.mobile-nav .main-mobile-nav > .mobile-nav-menus > .mobile-nav-menus-list:last-child {
+  border-bottom: none !important;
+}
+
+.mobile-nav .mobile-nav-menus-list:hover {
+  background: transparent !important;
+  border-color: rgba(255, 255, 255, 0.10) !important;
+  font-weight: 600 !important;
+}
+
+.mobile-nav .mobile-nav-menus-li-a {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 4px !important;
+  background: transparent !important;
+  border: none !important;
+  font-family: var(--ng-font-main) !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  line-height: 1.4 !important;
+  color: #ffffff !important;
+  text-decoration: none !important;
+  transition: opacity 0.18s ease, padding-left 0.18s ease;
+}
+
+/* Harmonize Menu Pelayanan inside .mobile-nav with Menu Umum (same Quicksand + 14px) */
+.mobile-nav .list-member-menu-mobile-nav,
+.mobile-nav .list-member-menu-2 {
+  font-family: var(--ng-font-main) !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  line-height: 1.4 !important;
+  color: #ffffff !important;
+}
+
+.mobile-nav .menu-member-text-mobile,
+.mobile-nav .menu-member-text {
+  font-family: var(--ng-font-main) !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  line-height: 1.4 !important;
+}
+
+.mobile-nav .mobile-nav-menus-li-a:hover {
+  opacity: 0.85;
+}
+
+.mobile-nav .mobile-nav-toggle-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: transparent !important;
+  flex-shrink: 0;
+  transition: transform 0.24s var(--ng-ease);
+}
+
+.mobile-nav .mobile-nav-menus-list.ng-open > .mobile-nav-menus-li-a .mobile-nav-toggle-icon {
+  transform: rotate(180deg);
+}
+
+.mobile-nav .mobile-nav-menus-list > .mobile-nav-menus {
+  display: none;
+  padding: 2px 0 10px 14px !important;
+  background: transparent !important;
+  border: none !important;
+}
+
+.mobile-nav .mobile-nav-menus-list > .mobile-nav-menus > .mobile-nav-menus-list {
+  margin: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+}
+
+.mobile-nav .mobile-nav-menus-list > .mobile-nav-menus .mobile-nav-menus-li-a {
+  padding: 8px 4px !important;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  color: rgba(255, 255, 255, 0.86) !important;
+}
+
+.mobile-nav .mobile-nav-menus-list > .mobile-nav-menus .mobile-nav-menus-li-a:hover {
+  color: #ffffff !important;
+  opacity: 1;
+}
+
+/* ==========================================================================
+   3. HOME PAGE — WORLD-CLASS CINEMATIC HERO WITH LAYERED WAVE
+   ========================================================================== */
+
+.ng-hero {
+  position: relative;
+  min-height: 95vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 136px 0 162px;
+  background-color: #102e24;
+  overflow: hidden;
+  color: #ffffff;
+}
+
+.ng-hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.ng-hero-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  transform: scale(1.02);
+  filter: brightness(0.92) contrast(1.06) saturate(1.10);
+}
+
+/* Cinema-grade directional scrim: lets sunlit landscape shine naturally while keeping left text AAA legible */
+.ng-hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(180deg, rgba(9, 30, 23, 0.56) 0%, rgba(9, 30, 23, 0.08) 24%, rgba(9, 30, 23, 0.04) 68%, rgba(9, 30, 23, 0.44) 100%),
+    linear-gradient(95deg, rgba(10, 36, 27, 0.80) 0%, rgba(13, 43, 33, 0.54) 40%, rgba(13, 43, 33, 0.12) 72%, rgba(10, 36, 27, 0.24) 100%);
+}
+
+.ng-hero-inner {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: minmax(0, 1.14fr) minmax(0, 0.86fr);
+  align-items: center;
+  gap: 52px;
+}
+
+/* Clean typographic kicker (NO pill badge) */
+.ng-hero-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--ng-font-main);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.90);
+  text-shadow: 0 2px 12px rgba(8, 28, 21, 0.45);
+  margin-bottom: 18px;
+}
+
+.ng-hero-location::before {
+  content: "";
+  width: 28px;
+  height: 2px;
+  background: #ffffff;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.ng-hero-title {
+  margin: 0 0 20px !important;
+  font-family: var(--ng-font-main) !important;
+  font-size: clamp(1.95rem, 3.05vw, 2.85rem) !important;
+  font-weight: 700 !important;
+  line-height: 1.22 !important;
+  letter-spacing: -0.02em;
+  color: #ffffff !important;
+  text-shadow: 0 4px 24px rgba(8, 28, 21, 0.36);
+}
+
+.ng-hero-title-kicker {
+  display: block;
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: rgba(255, 255, 255, 0.88);
+  margin-bottom: 6px;
+}
+
+.ng-hero-typing-wrap {
+  display: block;
+  min-height: 1.24em;
+}
+
+.ng-hero-typing-wrap .typing-effect {
+  display: inline;
+  color: #b0edd8;
+}
+
+.ng-hero-desa-name {
+  display: block;
+  color: #ffffff;
+  font-size: 1.06em;
+  line-height: 1.18;
+  margin-top: 2px;
+}
+
+.ng-typing-caret {
+  display: inline-block;
+  width: 3px;
+  height: 0.82em;
+  margin-left: 3px;
+  background: #b0edd8;
+  border-radius: 2px;
+  vertical-align: -0.08em;
+  animation: ngCaretBlink 0.9s step-end infinite;
+}
+
+@keyframes ngCaretBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.ng-hero-desc {
+  margin: 0 0 34px !important;
+  max-width: 550px;
+  font-family: var(--ng-font-main);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.72;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 2px 14px rgba(8, 28, 21, 0.42);
+}
+
+.ng-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 38px;
+}
+
+/* Rounded Pill Single-Color Buttons (NO Gradients!) */
+.ng-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 28px;
+  border-radius: 999px !important;
+  font-family: var(--ng-font-main);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none !important;
+  cursor: pointer;
+  border: 2px solid transparent;
+  background-image: none !important;
+  transition: transform 0.22s var(--ng-ease), box-shadow 0.22s var(--ng-ease), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.ng-btn-primary {
+  background-color: var(--ng-primary);
+  color: #ffffff !important;
+  box-shadow: 0 10px 24px rgba(13, 45, 34, 0.24);
+}
+
+.ng-btn-primary:hover {
+  transform: translateY(-2px);
+  background-color: var(--ng-primary-dark);
+  box-shadow: 0 14px 28px rgba(13, 45, 34, 0.30);
+  color: #ffffff !important;
+}
+
+.ng-btn-white {
+  background-color: #ffffff;
+  color: var(--ng-primary-darker) !important;
+  box-shadow: 0 10px 26px rgba(10, 38, 28, 0.22);
+}
+
+.ng-btn-white:hover {
+  transform: translateY(-2px);
+  background-color: var(--ng-primary-tint);
+  color: var(--ng-primary-deep) !important;
+}
+
+.ng-btn-glass {
+  background-color: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.80);
+  color: #ffffff !important;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.ng-btn-glass:hover {
+  transform: translateY(-2px);
+  background-color: #ffffff;
+  border-color: #ffffff;
+  color: var(--ng-primary-darker) !important;
+}
+
+.ng-btn-outline {
+  background-color: transparent;
+  border-color: var(--ng-primary);
+  color: var(--ng-primary) !important;
+}
+
+.ng-btn-outline:hover {
+  transform: translateY(-2px);
+  background-color: var(--ng-primary);
+  border-color: var(--ng-primary);
+  color: #ffffff !important;
+}
+
+/* Hero Info Strip */
+.ng-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 38px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.24);
+}
+
+.ng-hero-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ng-hero-meta-value {
+  font-family: var(--ng-font-num);
+  font-size: 16.5px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.3;
+  text-shadow: 0 2px 10px rgba(8, 28, 21, 0.45);
+}
+
+.ng-hero-meta-label {
+  font-family: var(--ng-font-main);
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.82);
+  text-shadow: 0 1px 8px rgba(8, 28, 21, 0.40);
+}
+
+/* Hero Right Visual — Clean, Dignified Portrait */
+.ng-hero-visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.ng-hero-kades-stage {
+  position: relative;
+  width: 100%;
+  max-width: 475px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ng-hero-kades-img {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 470px;
+  height: auto;
+  filter: drop-shadow(0 20px 38px rgba(9, 30, 23, 0.34));
+}
+
+/* Bespoke Layered Hero Wave */
+.ng-hero-wave {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  z-index: 4;
+  line-height: 0;
+  pointer-events: none;
+}
+
+.ng-hero-wave svg {
+  display: block;
+  width: 100%;
+  height: 112px;
+}
+
+/* ==========================================================================
+   4. CLEAN QUICK-ACCESS PORTAL STRIP (Open Architectural Strip Below Wave)
+   ========================================================================== */
+
+.ng-quickstrip {
+  position: relative;
+  z-index: 6;
+  background: #ffffff;
+  padding: 26px 0 12px;
+}
+
+/* Portal Search Strip (Powered by Shared/Portal/search.php) */
+.ng-search-strip {
+  max-width: 780px;
+  margin: 0 auto 34px;
+}
+
+.ng-portal-find {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 9px 10px 9px 22px;
+  border-radius: 999px;
+  border: 1.5px solid var(--ng-border-strong);
+  background: #ffffff;
+  color: var(--ng-primary);
+  box-shadow: 0 10px 30px rgba(74, 171, 137, 0.10);
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--ng-font-main);
+  transition: border-color 0.2s ease, box-shadow 0.22s ease, transform 0.2s var(--ng-ease);
+}
+
+.ng-portal-find:hover {
+  border-color: var(--ng-primary);
+  box-shadow: 0 14px 36px rgba(74, 171, 137, 0.16);
+  transform: translateY(-1px);
+}
+
+.ng-portal-find-placeholder {
+  flex: 1;
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ng-ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ng-portal-find-kbd {
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: var(--ng-primary-tint);
+  color: var(--ng-primary-dark);
+  font-size: 11.5px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.ng-portal-find-cta {
+  padding: 11px 26px;
+  border-radius: 999px;
+  background-color: var(--ng-primary);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease;
+}
+
+.ng-portal-find:hover .ng-portal-find-cta {
+  background-color: var(--ng-primary-dark);
+}
+
+.ng-portal-topics {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+  font-family: var(--ng-font-main);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ng-ink-muted);
+}
+
+.ng-portal-topics button {
+  padding: 6px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--ng-border-strong);
+  background: #ffffff;
+  color: var(--ng-ink-secondary);
+  font-family: var(--ng-font-main);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.ng-portal-topics button:hover {
+  background-color: var(--ng-primary-tint);
+  border-color: var(--ng-primary);
+  color: var(--ng-primary-darker);
+}
+
+.ng-quickstrip-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  border-top: 1px solid var(--ng-border);
+  border-bottom: 1px solid var(--ng-border);
+}
+
+.ng-quick-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  padding: 22px 14px;
+  text-decoration: none !important;
+  color: var(--ng-ink) !important;
+  transition: background-color 0.22s ease, color 0.22s ease;
+}
+
+.ng-quick-item + .ng-quick-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 22%;
+  bottom: 22%;
+  width: 1px;
+  background: var(--ng-border);
+}
+
+.ng-quick-item:hover {
+  background-color: var(--ng-primary-tint);
+}
+
+.ng-quick-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--ng-primary-tint);
+  color: var(--ng-primary-darker);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.22s ease, color 0.22s ease, transform 0.22s var(--ng-ease);
+}
+
+.ng-quick-item:hover .ng-quick-icon {
+  background: var(--ng-primary);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.ng-quick-title {
+  font-family: var(--ng-font-main);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ng-ink);
+  line-height: 1.3;
+}
+
+.ng-quick-sub {
+  font-family: var(--ng-font-main);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ng-ink-muted);
+  line-height: 1.35;
+}
+
+/* ==========================================================================
+   5. SHARED SECTION HEADINGS (Clean Editorial Kicker — NO Pill Badges!)
+   ========================================================================== */
+
+.ng-section {
+  padding: 84px 0;
+  position: relative;
+}
+
+.ng-section--alt {
+  background: var(--ng-surface-alt);
+}
+
+.ng-section--soft {
+  background: linear-gradient(180deg, #ffffff 0%, var(--ng-surface-soft) 100%);
+}
+
+.ng-sec-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 42px;
+}
+
+.ng-sec-header--center {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.ng-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--ng-font-main);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  color: var(--ng-primary);
+  margin-bottom: 10px;
+}
+
+.ng-kicker::before {
+  content: "";
+  width: 22px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--ng-primary);
+}
+
+.ng-sec-header--center .ng-kicker::after {
+  content: "";
+  width: 22px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--ng-primary);
+}
+
+.ng-kicker--light {
+  color: var(--ng-primary-sky);
+}
+
+.ng-kicker--light::before,
+.ng-kicker--light::after {
+  background: var(--ng-primary-sky);
+}
+
+.ng-sec-title {
+  margin: 0 0 12px !important;
+  font-family: var(--ng-font-main) !important;
+  font-size: clamp(1.9rem, 3vw, 2.6rem) !important;
+  font-weight: 700 !important;
+  line-height: 1.22 !important;
+  letter-spacing: -0.02em;
+  color: var(--ng-ink) !important;
+}
+
+.ng-sec-title span {
+  color: var(--ng-primary);
+}
+
+.ng-sec-title--white {
+  color: #ffffff !important;
+}
+
+.ng-sec-title--white span {
+  color: var(--ng-primary-sky);
+}
+
+.ng-sec-desc {
+  margin: 0 !important;
+  font-family: var(--ng-font-main);
+  font-size: 15.5px;
+  font-weight: 500;
+  line-height: 1.72;
+  color: var(--ng-ink-muted);
+  max-width: 640px;
+}
+
+.ng-sec-desc--light {
+  color: rgba(234, 250, 245, 0.86);
+}
+
+/* ==========================================================================
+   6. PELAYANAN ONLINE GRID (#pelayananDigital)
+   ========================================================================== */
+
+.ng-services-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.ng-service-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px 22px;
+  border-radius: var(--ng-radius-md);
+  background: #ffffff;
+  border: 1px solid var(--ng-border);
+  box-shadow: var(--ng-shadow-sm);
+  text-decoration: none !important;
+  color: var(--ng-ink) !important;
+  transition: transform 0.26s var(--ng-ease), box-shadow 0.26s var(--ng-ease), border-color 0.22s ease;
+}
+
+.ng-service-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(74, 171, 137, 0.36);
+  box-shadow: 0 16px 34px rgba(16, 64, 48, 0.10);
+}
+
+.ng-service-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ng-service-card .list-service-icon {
+  width: 54px !important;
+  height: 54px !important;
+  margin: 0 !important;
+  padding: 12px !important;
+  border-radius: 14px !important;
+  background: var(--ng-primary-tint) !important;
+  border: 1px solid var(--ng-primary-tint-2) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0;
+  transition: transform 0.24s var(--ng-ease), background-color 0.22s ease;
+}
+
+.ng-service-card:hover .list-service-icon {
+  transform: scale(1.05);
+  background: var(--ng-primary-tint-2) !important;
+}
+
+.ng-service-card .list-service-icon img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+
+.ng-service-cat {
+  font-family: var(--ng-font-main);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ng-ink-muted);
+  text-align: right;
+  line-height: 1.3;
+  max-width: 155px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ng-service-title {
+  margin: 16px 0 0 !important;
+  font-family: var(--ng-font-main) !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  line-height: 1.4 !important;
+  color: var(--ng-ink) !important;
+}
+
+.ng-service-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 1px solid rgba(26, 105, 78, 0.08);
+  font-family: var(--ng-font-main);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ng-primary);
+}
+
+.ng-service-foot svg {
+  transition: transform 0.2s var(--ng-ease);
+}
+
+.ng-service-card:hover .ng-service-foot svg {
+  transform: translateX(4px);
+}
+
+.ng-services-banner {
+  margin-top: 32px;
+  padding: 22px 28px;
+  border-radius: var(--ng-radius-md);
+  background: var(--ng-primary-tint);
+  border-left: 4px solid var(--ng-primary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.ng-services-banner-copy {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.ng-services-banner-logo {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.ng-services-banner-title {
+  font-family: var(--ng-font-main);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ng-ink);
+}
+
+.ng-services-banner-sub {
+  font-family: var(--ng-font-main);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ng-ink-secondary);
+  margin-top: 2px;
+}
+
+/* ==========================================================================
+   7. ALUR PELAYANAN DIGITAL ("Bagaimana Cara Kerjanya") — Hijau Adem Scheme + Layered Effects
+   ========================================================================== */
+
+.ng-how-section {
+  position: relative;
+  padding: 112px 0 118px;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(146, 229, 200, 0.34) 0%, transparent 42%),
+    radial-gradient(circle at 88% 82%, rgba(129, 225, 192, 0.28) 0%, transparent 46%),
+    radial-gradient(circle at 52% 45%, rgba(75, 213, 165, 0.18) 0%, transparent 55%),
+    linear-gradient(128deg, #288263 0%, #3b9a79 44%, #4aab89 74%, #328f6f 100%);
+  color: #ffffff;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Subtle architectural topographic wave lines texture */
+.ng-how-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.18;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='320' viewBox='0 0 640 320' fill='none'%3E%3Cpath d='M-40 90 C 120 20, 260 160, 420 90 C 540 38, 600 110, 680 70' stroke='%23ffffff' stroke-width='1.2' stroke-opacity='0.65'/%3E%3Cpath d='M-40 155 C 140 85, 280 225, 440 155 C 560 105, 610 175, 680 135' stroke='%23ffffff' stroke-width='1.1' stroke-opacity='0.5'/%3E%3Cpath d='M-40 225 C 150 155, 290 290, 460 220 C 570 175, 620 235, 680 200' stroke='%23ffffff' stroke-width='1' stroke-opacity='0.38'/%3E%3C/svg%3E");
+  background-size: 640px 320px;
+  pointer-events: none;
+}
+
+/* Soft luminous concentric rings accent */
+.ng-how-section::after {
+  content: "";
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  right: -190px;
+  top: -150px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    0 0 0 46px rgba(255, 255, 255, 0.045),
+    0 0 0 96px rgba(255, 255, 255, 0.025);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.ng-how-section > .main-container {
+  position: relative;
+  z-index: 3;
+}
+
+.ng-band-wave-top,
+.ng-band-wave-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  line-height: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.ng-band-wave-top {
+  top: -1px;
+}
+
+.ng-band-wave-bottom {
+  bottom: -1px;
+}
+
+.ng-band-wave-top svg,
+.ng-band-wave-bottom svg {
+  display: block;
+  width: 100%;
+  height: 54px;
+}
+
+.ng-how-grid {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.ng-how-card {
+  position: relative;
+  padding: 28px 24px;
+  border-radius: var(--ng-radius-md);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: transform 0.26s var(--ng-ease), background-color 0.22s ease, border-color 0.22s ease;
+}
+
+.ng-how-card:hover {
+  transform: translateY(-5px);
+  background: rgba(255, 255, 255, 0.13);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.ng-how-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ng-how-icon-box {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 22px rgba(11, 47, 35, 0.22);
+}
+
+.ng-how-icon-box img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+
+.ng-how-step-num {
+  font-family: var(--ng-font-num);
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.24);
+  letter-spacing: -0.02em;
+}
+
+.ng-how-title {
+  margin: 4px 0 0 !important;
+  font-family: var(--ng-font-main) !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+  line-height: 1.3 !important;
+}
+
+.ng-how-desc {
+  margin: 0 !important;
+  font-family: var(--ng-font-main);
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.65;
+  color: rgba(234, 250, 245, 0.86);
+}
+
+/* ==========================================================================
+   8. TRANSPARANSI KEUANGAN DESA / APBDes (#stats) — Sen for All Numbers!
+   ========================================================================== */
+
+.ng-apbdes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.ng-apbdes-card {
+  background: #ffffff;
+  border: 1px solid var(--ng-border);
+  border-radius: var(--ng-radius-lg);
+  padding: 28px;
+  box-shadow: var(--ng-shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  transition: transform 0.26s var(--ng-ease), box-shadow 0.26s var(--ng-ease), border-color 0.22s ease;
+}
+
+.ng-apbdes-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--ng-shadow-md);
+  border-color: rgba(74, 171, 137, 0.30);
+}
+
+.ng-apbdes-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--ng-border);
+}
+
+.ng-apbdes-tag {
+  font-family: var(--ng-font-main);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ng-ink);
+}
+
+.ng-apbdes-year {
+  font-family: var(--ng-font-num);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ng-primary);
+}
+
+.ng-apbdes-ring-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.ng-radial {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  flex-shrink: 0;
+}
+
+.ng-radial svg {
+  width: 96px;
+  height: 96px;
+  transform: rotate(-90deg);
+}
+
+.ng-radial-track {
+  fill: none;
+  stroke: var(--ng-primary-tint);
+  stroke-width: 8;
+}
+
+.ng-radial-fill {
+  fill: none;
+  stroke: var(--ng-primary);
+  stroke-width: 8;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1.2s var(--ng-ease);
+}
+
+.ng-radial-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.ng-radial-pct {
+  font-family: var(--ng-font-num);
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--ng-ink);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.ng-radial-lbl {
+  font-family: var(--ng-font-main);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--ng-ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-top: 2px;
+}
+
+.ng-apbdes-nums {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ng-apbdes-metric-label {
+  font-family: var(--ng-font-main);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ng-ink-muted);
+  margin-bottom: 2px;
+}
+
+.ng-apbdes-metric-val {
+  font-family: var(--ng-font-num);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ng-ink);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+  word-break: break-word;
+}
+
+.ng-apbdes-metric-val--accent {
+  color: var(--ng-primary-darker);
+}
+
+.ng-apbdes-bar {
+  height: 7px;
+  width: 100%;
+  border-radius: 999px;
+  background: var(--ng-primary-tint);
+  overflow: hidden;
+}
+
+.ng-apbdes-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--ng-primary) 0%, var(--ng-primary-bright) 100%);
+  transition: width 1.1s var(--ng-ease);
+}
+
+.ng-apbdes-cta-bar {
+  margin-top: 28px;
+  padding: 20px 26px;
+  border-radius: var(--ng-radius-md);
+  background: #ffffff;
+  border: 1px solid var(--ng-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.ng-apbdes-cta-text {
+  font-family: var(--ng-font-main);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ng-ink-secondary);
+  line-height: 1.55;
+  max-width: 680px;
+}
+
+.ng-apbdes-cta-text strong {
+  color: var(--ng-ink);
+}
+
+/* ==========================================================================
+   9. BERITA & INFORMASI TERBARU (#news)
+   ========================================================================== */
+
+.ng-news-bento {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.ng-news-lead {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 440px;
+  border-radius: var(--ng-radius-lg);
+  overflow: hidden;
+  text-decoration: none !important;
+  color: #ffffff !important;
+  background: var(--ng-primary-deep);
+  box-shadow: var(--ng-shadow-md);
+}
+
+.ng-news-lead-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ng-ease);
+}
+
+.ng-news-lead:hover .ng-news-lead-img {
+  transform: scale(1.04);
+}
+
+.ng-news-lead-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(16, 64, 48, 0.08) 0%, rgba(16, 64, 48, 0.48) 48%, rgba(11, 41, 31, 0.93) 100%);
+  z-index: 1;
+}
+
+.ng-news-lead-body {
+  position: relative;
+  z-index: 2;
+  padding: 32px;
+}
+
+.ng-news-cat-label {
+  display: inline-block;
+  font-family: var(--ng-font-main);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ng-primary-sky);
+  margin-bottom: 10px;
+}
+
+.ng-news-lead-title {
+  margin: 0 0 14px !important;
+  font-family: var(--ng-font-main) !important;
+  font-size: clamp(1.4rem, 2.2vw, 1.85rem) !important;
+  font-weight: 700 !important;
+  line-height: 1.32 !important;
+  color: #ffffff !important;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.ng-news-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--ng-font-main);
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(236, 249, 245, 0.86);
+}
+
+.ng-news-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ng-news-side {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.ng-news-side-card {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  background: #ffffff;
+  border: 1px solid var(--ng-border);
+  border-radius: var(--ng-radius-md);
+  overflow: hidden;
+  text-decoration: none !important;
+  color: var(--ng-ink) !important;
+  box-shadow: var(--ng-shadow-sm);
+  transition: transform 0.25s var(--ng-ease), box-shadow 0.25s var(--ng-ease), border-color 0.22s ease;
+}
+
+.ng-news-side-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--ng-shadow-md);
+  border-color: rgba(74, 171, 137, 0.30);
+}
+
+.ng-news-side-thumb {
+  position: relative;
+  overflow: hidden;
+  background: var(--ng-primary-tint);
+  min-height: 180px;
+}
+
+.ng-news-side-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s var(--ng-ease);
+}
+
+.ng-news-side-card:hover .ng-news-side-thumb img {
+  transform: scale(1.06);
+}
+
+.ng-news-side-body {
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ng-news-cat-inline {
+  display: block;
+  font-family: var(--ng-font-main);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ng-primary);
+  margin-bottom: 6px;
+}
+
+.ng-news-card-title {
+  margin: 0 !important;
+  font-family: var(--ng-font-main) !important;
+  font-size: 16.5px !important;
+  font-weight: 700 !important;
+  line-height: 1.42 !important;
+  color: var(--ng-ink) !important;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.ng-news-side-card:hover .ng-news-card-title,
+.ng-news-grid-card:hover .ng-news-card-title {
+  color: var(--ng-primary-darker) !important;
+}
+
+.ng-news-meta--dark {
+  color: var(--ng-ink-muted);
+  font-size: 12.5px;
+  gap: 10px;
+}
+
+.ng-news-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.ng-news-grid-card {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1px solid var(--ng-border);
+  border-radius: var(--ng-radius-md);
+  overflow: hidden;
+  text-decoration: none !important;
+  color: var(--ng-ink) !important;
+  box-shadow: var(--ng-shadow-sm);
+  transition: transform 0.25s var(--ng-ease), box-shadow 0.25s var(--ng-ease), border-color 0.22s ease;
+}
+
+.ng-news-grid-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--ng-shadow-md);
+  border-color: rgba(74, 171, 137, 0.30);
+}
+
+.ng-news-grid-thumb {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--ng-primary-tint);
+}
+
+.ng-news-grid-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s var(--ng-ease);
+}
+
+.ng-news-grid-card:hover .ng-news-grid-thumb img {
+  transform: scale(1.05);
+}
+
+.ng-news-grid-body {
+  padding: 20px 22px 22px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.ng-news-readmore {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--ng-font-main);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ng-primary);
+}
+
+.ng-news-empty {
+  padding: 56px 24px;
+  text-align: center;
+  background: #ffffff;
+  border-radius: var(--ng-radius-lg);
+  border: 1px dashed var(--ng-border-strong);
+}
+
+.ng-news-empty img {
+  width: 72px;
+  margin-bottom: 16px;
+}
+
+/* ==========================================================================
+   10. APARATUR DESA CAROUSEL (#ourTeam) WITH LIVE WEBSOCKET STATUS
+   ========================================================================== */
+
+.ng-team-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ng-carousel-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ng-border-strong);
+  background: #ffffff;
+  color: var(--ng-primary-darker);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s var(--ng-ease);
+}
+
+.ng-carousel-btn:hover {
+  background: var(--ng-primary);
+  border-color: var(--ng-primary);
+  color: #ffffff;
+}
+
+.ng-team-track {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: 16px 4px 20px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.ng-team-track::-webkit-scrollbar {
+  display: none;
+}
+
+/* Original Aparatur Card (.list-team / .circle-team / .team-pic) inside New Slider */
+.ng-team-track .list-team {
+  flex: 0 0 calc((100% - 60px) / 4) !important;
+  min-width: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  scroll-snap-align: start;
+}
+
+.ng-team-track .circle-team {
+  width: 220px;
+  height: 220px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.ng-team-track .list-team-name {
+  font-family: var(--ng-font-main) !important;
+}
+
+.ng-team-track .team-p {
+  font-family: var(--ng-font-main) !important;
+  width: auto !important;
+  margin-bottom: 0 !important;
+}
+
+.ng-circle-team-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 24px;
+  font-family: var(--ng-font-main);
+  font-size: 56px;
+  font-weight: 700;
+  color: var(--ng-primary-darker);
+  opacity: 0.72;
+}
+
+/* ==========================================================================
+   11. MOBILE APP (SI BERSEKA) & CITIZEN WEB CTA
+   ========================================================================== */
+
+.ng-app-showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  align-items: center;
+  gap: 56px;
+  margin-bottom: 64px;
+}
+
+.ng-app-mockup-wrap {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.ng-app-mockup {
+  position: relative;
+  z-index: 2;
+  max-width: 400px;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 22px 38px rgba(26, 105, 78, 0.16));
+}
+
+.ng-app-features {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 24px;
+  margin: 24px 0 30px;
+  padding: 20px 0;
+  border-top: 1px solid var(--ng-border);
+  border-bottom: 1px solid var(--ng-border);
+}
+
+.ng-app-feat-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--ng-font-main);
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--ng-ink);
+}
+
+.ng-app-feat-check {
+  color: var(--ng-primary);
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.ng-app-store-btn {
+  display: inline-block;
+  transition: transform 0.24s var(--ng-ease), filter 0.24s ease;
+}
+
+.ng-app-store-btn:hover {
+  transform: translateY(-2px);
+  filter: drop-shadow(0 10px 20px rgba(16, 64, 48, 0.18));
+}
+
+.ng-app-store-btn img {
+  height: 54px;
+  width: auto;
+}
+
+/* Restored Original Bottom Web App CTA (.cta-app) */
+.cta-app.ng-cta-app {
+  margin-top: 24px !important;
+  border-radius: 20px;
+}
+
+.cta-app.ng-cta-app .cta-app-heading {
+  font-family: var(--ng-font-main) !important;
+}
+
+.cta-app.ng-cta-app .section-p-2.cta-p {
+  font-family: var(--ng-font-main) !important;
+}
+
+.cta-app.ng-cta-app .btn-masuk-2,
+.cta-app.ng-cta-app .btn-reg-2 {
+  font-family: var(--ng-font-main) !important;
+  border-radius: 999px !important;
+}
+
+/* ==========================================================================
+   12. STAFF PHOTOS SECTION (StaffPhotos_Sec.php for Inner Pages)
+   ========================================================================== */
+
+.team-help-section {
+  padding: 64px 0 0 !important;
+  background: linear-gradient(180deg, #ffffff 0%, var(--ng-surface-alt) 100%) !important;
+  position: relative;
+}
+
+.team-help-section .team-help-content {
+  text-align: center;
+  padding: 12px 0 0;
+  background: transparent;
+  border: none;
+}
+
+.team-help-section .section-heading-small-2 {
+  font-family: var(--ng-font-main) !important;
+  font-size: clamp(1.7rem, 2.6vw, 2.3rem) !important;
+  font-weight: 700 !important;
+  color: var(--ng-ink) !important;
+  margin: 0 0 12px !important;
+  line-height: 1.25 !important;
+}
+
+.team-help-section .purple-color {
+  color: var(--ng-primary) !important;
+}
+
+.team-help-section .team-help-p {
+  max-width: 620px;
+  margin: 0 auto 28px !important;
+  font-family: var(--ng-font-main) !important;
+  font-size: 15.5px !important;
+  font-weight: 500 !important;
+  line-height: 1.65 !important;
+  color: var(--ng-ink-muted) !important;
+}
+
+.team-help-section .team-help-showcase {
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+}
+
+.team-help-section .team-pic-footer {
+  max-width: 980px;
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ==========================================================================
+   13. FOOTER — CERULEAN SCHEME WITH LAYERED VISUAL EFFECTS (NO Boxed Cards!)
+   Preserves ALL Footer.php & Functions.php classes!
+   ========================================================================== */
+
+.footer {
+  position: relative;
+  background:
+    radial-gradient(circle at 85% 18%, rgba(146, 229, 200, 0.28) 0%, transparent 45%),
+    radial-gradient(circle at 12% 85%, rgba(75, 213, 165, 0.22) 0%, transparent 48%),
+    linear-gradient(135deg, #26795c 0%, #359070 48%, #47a886 100%) !important;
+  border-top: 4px solid #7bc6ac !important;
+  padding: 68px 0 0 !important;
+  color: #ffffff !important;
+  font-family: var(--ng-font-main);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Subtle flowing wave contour overlay on Footer */
+.footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.14;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='720' height='360' viewBox='0 0 720 360' fill='none'%3E%3Cpath d='M-40 120 C 160 40, 320 200, 520 115 C 620 72, 680 120, 760 95' stroke='%23ffffff' stroke-width='1.3' stroke-opacity='0.7'/%3E%3Cpath d='M-40 210 C 180 135, 340 285, 540 205 C 640 165, 690 215, 760 185' stroke='%23ffffff' stroke-width='1.1' stroke-opacity='0.48'/%3E%3C/svg%3E");
+  background-size: 720px 360px;
+  pointer-events: none;
+}
+
+/* Subtle concentric architectural rings behind Sitemap */
+.footer::after {
+  content: "";
+  position: absolute;
+  width: 440px;
+  height: 440px;
+  right: -150px;
+  bottom: -110px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 0 0 42px rgba(255, 255, 255, 0.04),
+    0 0 0 88px rgba(255, 255, 255, 0.02);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.footer > .main-container,
+.footer > .footer-copyright {
+  position: relative;
+  z-index: 2;
+}
+
+.footer-content {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr) !important;
+  gap: 64px !important;
+  align-items: start !important;
+  padding-bottom: 54px;
+}
+
+.footer-about {
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.logo-footer {
+  height: 60px !important;
+  width: auto !important;
+  max-width: 320px;
+  object-fit: contain;
+  margin-bottom: 20px !important;
+  display: block;
+}
+
+.footer .section-p-5 {
+  margin: 0 0 26px !important;
+  max-width: 500px;
+  font-family: var(--ng-font-main) !important;
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  line-height: 1.75 !important;
+  color: rgba(234, 250, 245, 0.82) !important;
+}
+
+.footer .section-p-5 strong {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* Open, Clean Contact List (NO White Card Strips!) */
+.list-contact-footer {
+  margin: 0 0 28px !important;
+  padding: 0 !important;
+  list-style: none !important;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.contact-footer-list {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 13px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.contact-icon-footer {
+  width: 18px !important;
+  height: 18px !important;
+  margin-top: 3px;
+  flex-shrink: 0;
+  filter: brightness(0) invert(1);
+  opacity: 0.80;
+}
+
+.contact-footer-list svg.contact-icon-footer {
+  filter: none;
+  stroke: rgba(146, 229, 200, 0.90);
+  opacity: 1;
+}
+
+.contact-footer-text {
+  font-family: var(--ng-font-main) !important;
+  font-size: 14.5px !important;
+  font-weight: 500 !important;
+  line-height: 1.55 !important;
+  color: rgba(241, 252, 248, 0.90) !important;
+}
+
+.contact-footer-text.ng-num {
+  font-family: var(--ng-font-num) !important;
+}
+
+/* Social Media Icons */
+.social-footer {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap;
+  gap: 10px !important;
+  margin: 0 !important;
+}
+
+.social-footer a {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  transition: transform 0.22s var(--ng-ease), background-color 0.2s ease, box-shadow 0.22s ease;
+}
+
+.social-footer a:hover {
+  transform: translateY(-3px);
+  background: #ffffff;
+  box-shadow: 0 8px 20px rgba(11, 47, 35, 0.30);
+}
+
+.social-icon-footer {
+  width: 24px !important;
+  height: 24px !important;
+  margin: 0 !important;
+  display: block;
+}
+
+/* Open Footer Sitemap (Directly on Deep Cerulean Canvas — NO Clunky White Box!) */
+.footer-sitemap {
+  width: 100% !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 4px 0 0 !important;
+  box-shadow: none !important;
+}
+
+.footer-title-section {
+  position: relative;
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin-bottom: 24px !important;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.footer-title-section::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 56px;
+  height: 2px;
+  background: var(--ng-primary-sky);
+}
+
+.icon-footer-title {
+  width: 16px !important;
+  height: 16px !important;
+  margin: 0 !important;
+  filter: brightness(0) invert(1);
+  opacity: 0.85;
+}
+
+.footer-section-title {
+  font-family: var(--ng-font-main) !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.10em !important;
+  text-transform: uppercase;
+  color: #ffffff !important;
+  margin: 0 !important;
+}
+
+.footer-sitemap-content {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 14px 32px !important;
+  align-items: start !important;
+}
+
+/* Secondary Footer Menu ("LAYANAN PUBLIK LAINNYA") */
+.footer-sitemap-secondary {
+  margin-top: 38px;
+}
+
+.footer-sitemap-secondary .footer-sitemap-content {
+  display: block !important;
+}
+
+.footer-sitemap-secondary .footer-links {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 6px 32px !important;
+}
+
+.footer-sitemap-box {
+  width: 100% !important;
+  margin: 0 !important;
+}
+
+.footer-links {
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Hide empty li created by nested <li><li class="footer-link-list"> in Functions.php */
+.footer-links > li:empty {
+  display: none !important;
+}
+
+.footer-link-list {
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+  display: block !important;
+  font-size: 14.5px !important;
+  font-weight: 500 !important;
+}
+
+.footer-link-list:hover {
+  font-weight: 500 !important;
+}
+
+.footer-link-a {
+  position: relative;
+  display: inline-flex !important;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 6px 0 !important;
+  font-family: var(--ng-font-main) !important;
+  font-size: 14.5px !important;
+  font-weight: 600 !important;
+  line-height: 1.45 !important;
+  color: rgba(234, 250, 245, 0.82) !important;
+  text-decoration: none !important;
+  transition: color 0.2s ease, transform 0.2s var(--ng-ease);
+}
+
+.footer-link-a::before {
+  content: "";
+  width: 6px;
+  height: 1.5px;
+  margin-top: 10px;
+  background: var(--ng-primary-sky);
+  opacity: 0.65;
+  flex-shrink: 0;
+  transition: width 0.2s var(--ng-ease), opacity 0.2s ease;
+}
+
+.footer-link-a:hover {
+  color: #ffffff !important;
+  transform: translateX(3px);
+}
+
+.footer-link-a:hover::before {
+  width: 12px;
+  opacity: 1;
+}
+
+/* Footer Copyright Bar */
+.footer-copyright {
+  background: rgba(21, 79, 59, 0.65) !important;
+  color: rgba(236, 251, 246, 0.88) !important;
+  margin-top: 0 !important;
+  padding: 20px 0 !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.footer-copy-content {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+
+.footer-copy-text {
+  font-family: var(--ng-font-main) !important;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  line-height: 1.5 !important;
+  color: rgba(228, 246, 240, 0.78) !important;
+  margin: 0 !important;
+}
+
+.footer-link {
+  color: var(--ng-primary-sky) !important;
+  text-decoration: none !important;
+  transition: color 0.2s ease;
+}
+
+.footer-link:hover {
+  color: #ffffff !important;
+}
+
+/* ==========================================================================
+   14. SCROLL REVEAL UTILITY
+   ========================================================================== */
+
+.ng-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s var(--ng-ease), transform 0.6s var(--ng-ease);
+}
+
+.ng-reveal.ng-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ng-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .ng-typing-caret {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
+   15. RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+
+@media screen and (max-width: 1180px) {
+  #desktop-header .main-logo {
+    height: 44px !important;
+    max-width: 230px;
+  }
+
+  #desktop-header .main-nav-li-a {
+    padding: 8px 10px !important;
+    font-size: 13.5px !important;
+  }
+
+  .ng-quickstrip-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ng-quick-item:nth-child(4)::before {
+    display: none;
+  }
+
+  .ng-services-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ng-team-track .list-team {
+    flex: 0 0 calc((100% - 40px) / 3) !important;
+  }
+}
+
+@media screen and (max-width: 1024px) {
+  #desktop-header .header-content,
+  .mobile-nav .header-content {
+    min-height: 64px;
+    padding: 12px 0 !important;
+    gap: 6px;
+  }
+
+  #desktop-header .main-logo,
+  .mobile-nav .main-logo img {
+    height: 38px !important;
+    max-width: 195px;
+  }
+
+  #desktop-header .ng-header-nav-group,
+  #desktop-header .main-nav {
+    display: none !important;
+  }
+
+  #desktop-header .btn-menu-mobile {
+    display: inline-flex !important;
+  }
+
+  .ng-hero {
+    min-height: auto;
+    padding: 96px 0 116px;
+  }
+
+  .ng-hero-inner {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    text-align: center;
+  }
+
+  /* Reverse Hero order on mobile/tablet: Kepala Desa portrait above text */
+  .ng-hero-visual {
+    order: -1;
+    justify-content: center;
+  }
+
+  .ng-hero-kades-stage {
+    max-width: 310px;
+  }
+
+  .ng-hero-desc {
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  .ng-hero-actions,
+  .ng-hero-meta {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .ng-hero-wave svg {
+    height: 76px;
+  }
+
+  .ng-how-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ng-apbdes-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ng-news-bento {
+    grid-template-columns: 1fr;
+  }
+
+  .ng-news-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ng-app-showcase {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    text-align: center;
+  }
+
+  .ng-app-showcase .ng-kicker::after {
+    content: "";
+    width: 22px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--ng-primary);
+  }
+
+  .ng-app-showcase .ng-sec-desc {
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  .ng-app-features {
+    text-align: left;
+    max-width: 440px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .footer-content {
+    grid-template-columns: 1fr !important;
+    gap: 40px !important;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  :root {
+    --ng-header-height: 64px;
+  }
+
+  #desktop-header .header-content,
+  .mobile-nav .header-content {
+    min-height: 64px;
+    padding: 12px 0 !important;
+    gap: 4px;
+  }
+
+  #desktop-header .main-logo,
+  .mobile-nav .main-logo img {
+    height: 38px !important;
+    max-width: 195px;
+  }
+
+  .ng-section {
+    padding: 60px 0;
+  }
+
+  .ng-how-section {
+    padding: 84px 0 88px;
+  }
+
+  .ng-band-wave-top svg,
+  .ng-band-wave-bottom svg {
+    height: 34px;
+  }
+
+  /* Consistent centered section headers on mobile */
+  .ng-sec-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 18px;
+    margin-bottom: 30px;
+  }
+
+  .ng-sec-header .ng-kicker::after {
+    content: "";
+    width: 22px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--ng-primary);
+  }
+
+  .ng-sec-header .ng-kicker--light::after {
+    background: var(--ng-primary-sky);
+  }
+
+  .ng-sec-header .ng-sec-desc {
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  .ng-team-controls {
+    justify-content: center;
+  }
+
+  .ng-hero {
+    padding: 86px 0 96px;
+  }
+
+  .ng-hero-inner {
+    gap: 22px;
+  }
+
+  .ng-hero-kades-stage {
+    max-width: 255px;
+  }
+
+  .ng-hero-wave svg {
+    height: 56px;
+  }
+
+  .ng-hero-meta {
+    justify-content: center;
+    text-align: center;
+    gap: 14px 24px;
+  }
+
+  .ng-hero-meta-item {
+    align-items: center;
+  }
+
+  .ng-services-banner,
+  .ng-apbdes-cta-bar {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 22px 20px;
+  }
+
+  .ng-services-banner-copy {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+  }
+
+  .ng-services-banner > div:last-child {
+    justify-content: center;
+  }
+
+  .ng-quickstrip-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ng-portal-find {
+    padding: 8px 8px 8px 16px;
+    gap: 10px;
+  }
+
+  .ng-portal-find-placeholder {
+    font-size: 13.5px;
+  }
+
+  .ng-portal-find-kbd {
+    display: none;
+  }
+
+  .ng-portal-find-cta {
+    padding: 9px 18px;
+    font-size: 13px;
+  }
+
+  .ng-quick-item::before {
+    display: none !important;
+  }
+
+  .ng-quick-item {
+    padding: 16px 10px;
+    border-bottom: 1px solid var(--ng-border);
+  }
+
+  .ng-services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .ng-service-card {
+    padding: 18px 16px;
+    gap: 14px;
+  }
+
+  .ng-service-cat {
+    display: none;
+  }
+
+  .ng-how-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .ng-news-lead {
+    min-height: 350px;
+  }
+
+  .ng-news-lead-body {
+    padding: 22px;
+  }
+
+  .ng-news-side-card {
+    grid-template-columns: 1fr;
+  }
+
+  .ng-news-side-thumb {
+    aspect-ratio: 16 / 9;
+    min-height: auto;
+  }
+
+  .ng-news-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ng-team-track {
+    gap: 16px;
+    padding: 16px 0 20px;
+  }
+
+  .ng-team-track .list-team {
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    scroll-snap-align: center;
+    align-items: center !important;
+    text-align: center !important;
+  }
+
+  .ng-team-track .circle-team {
+    width: 210px;
+    height: 210px;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  .ng-app-features {
+    grid-template-columns: 1fr;
+    max-width: 260px;
+  }
+
+  /* Clean centered bottom CTA (.cta-app) on mobile */
+  .cta-app.ng-cta-app {
+    padding: 32px 22px !important;
+    text-align: center !important;
+    align-items: center !important;
+  }
+
+  .cta-app.ng-cta-app .cta-app-left {
+    margin: 0 !important;
+    padding: 0 !important;
+    text-align: center !important;
+  }
+
+  .cta-app.ng-cta-app .cta-app-heading,
+  .cta-app.ng-cta-app .section-p-2.cta-p {
+    text-align: center !important;
+  }
+
+  .cta-app.ng-cta-app .btn-masuk-2 {
+    margin: 12px 6px 0 !important;
+  }
+
+  .cta-app.ng-cta-app .btn-reg-2 {
+    margin: 12px 6px 0 !important;
+  }
+
+  /* Consistent left-aligned editorial Footer on mobile, centered copyright */
+  .footer {
+    padding-top: 52px !important;
+  }
+
+  .footer-about {
+    text-align: left !important;
+  }
+
+  .footer .section-p-5 {
+    text-align: left !important;
+  }
+
+  .social-footer {
+    justify-content: flex-start !important;
+  }
+
+  .contact-footer-list,
+  .footer-title-section {
+    justify-content: flex-start !important;
+    text-align: left !important;
+  }
+
+  .footer-sitemap-content,
+  .footer-sitemap-secondary .footer-links {
+    grid-template-columns: 1fr !important;
+    text-align: left !important;
+    align-items: start !important;
+  }
+
+  .footer-copy-content {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media screen and (max-width: 440px) {
+  .ng-services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ng-apbdes-metric-val {
+    font-size: 16px;
+  }
+
+  .ng-hero-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .ng-hero-actions .ng-btn {
+    width: 100%;
+  }
+}

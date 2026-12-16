@@ -1,57 +1,371 @@
+@import '@fontsource-variable/quicksand/index.css';
+@import '@fontsource/sen/400.css';
+@import '@fontsource/sen/500.css';
+@import '@fontsource/sen/600.css';
+@import '@fontsource/sen/700.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  /* === Token visual Desa wotgalih (referensi) === */
+  --ng-primary: #4aab89;
+  --ng-primary-hover: #3c9777;
+  --ng-primary-dark: #32765e;
+  --ng-primary-darker: #1a694e;
+  --ng-primary-deep: #104030;
+  --ng-primary-midnight: #0b2f23;
+  --ng-primary-light: #7bc6ac;
+  --ng-primary-bright: #4bd5a5;
+  --ng-primary-sky: #92e5c8;
+  --ng-primary-tint: #eff9f6;
+  --ng-primary-tint-2: #def2eb;
+  --ng-surface: #ffffff;
+  --ng-surface-alt: #f4f9f7;
+  --ng-surface-soft: #f9fdfc;
+  --ng-ink: #133529;
+  --ng-ink-secondary: #3f6055;
+  --ng-ink-muted: #67877c;
+  --ng-border: rgba(26, 105, 78, 0.11);
+  --ng-border-strong: rgba(26, 105, 78, 0.2);
+  --ng-shadow-sm: 0 4px 16px rgba(16, 64, 48, 0.05);
+  --ng-shadow-md: 0 14px 36px rgba(16, 64, 48, 0.09);
+  --ng-shadow-lg: 0 24px 56px rgba(16, 64, 48, 0.14);
+  --ng-radius-sm: 10px;
+  --ng-radius-md: 16px;
+  --ng-radius-lg: 22px;
+  --ng-font-main: 'Quicksand Variable', 'Quicksand', -apple-system,
+    BlinkMacSystemFont, sans-serif;
+  --ng-font-num: 'Sen', 'Quicksand Variable', sans-serif;
+  --ng-header-height: 76px;
+  --ng-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* === Token semantik (dipakai komponen) === */
+  --background: 0 0% 100%;
+  --foreground: 159 47% 14%;
+  --card: 0 0% 100%;
+  --card-foreground: 159 47% 14%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 159 47% 14%;
+  --primary: 159 40% 48%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 159 40% 33%;
+  --secondary-foreground: 0 0% 100%;
+  --muted: 156 29% 97%;
+  --muted-foreground: 159 13% 47%;
+  --accent: 162 45% 96%;
+  --accent-foreground: 159 47% 14%;
+  --destructive: 6 49% 48%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 159 25% 88%;
+  --input: 159 25% 88%;
+  --ring: 159 60% 26%;
+  --radius: 0.625rem;
+}
+
 @layer base {
-  body {
-    background-color: #FAF5EA;
-    color: #0F3540;
-    font-family: var(--font-plus-jakarta), sans-serif;
+  * {
+    @apply border-border;
   }
 
-  h1, h2, h3, h4, .font-serif {
-    font-family: var(--font-fraunces), Georgia, serif;
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--ng-font-main);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--ng-font-main);
+    color: var(--ng-ink);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .font-num {
+    font-family: var(--ng-font-num);
+    font-weight: 700;
+  }
+
+  .font-serif {
+    font-family: var(--ng-font-main);
+  }
+
+  .font-mono {
+    font-family: var(--ng-font-num);
   }
 }
 
-/* Custom Coastal Pattern Overlays */
+/* === Layout helpers (paritas wotgalih) === */
+.main-container {
+  width: 100%;
+  max-width: 1292px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+@media (min-width: 640px) {
+  .main-container {
+    padding-inline: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .main-container {
+    padding-inline: 32px;
+  }
+}
+
+.ng-section {
+  padding-block: 60px;
+}
+
+@media (min-width: 768px) {
+  .ng-section {
+    padding-block: 84px;
+  }
+}
+
+.ng-section--alt {
+  background: var(--ng-surface-alt);
+}
+
+.ng-section--soft {
+  background: var(--ng-surface-soft);
+}
+
+/* Kartu dasar */
+.ng-card {
+  background: var(--ng-surface);
+  border: 1px solid var(--ng-border);
+  border-radius: var(--ng-radius-md);
+  box-shadow: var(--ng-shadow-sm);
+  padding: 24px 22px;
+  transition: transform 0.25s var(--ng-ease), box-shadow 0.25s var(--ng-ease),
+    border-color 0.25s var(--ng-ease);
+}
+
+.ng-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--ng-shadow-md);
+  border-color: var(--ng-border-strong);
+}
+
+/* Tombol pill khas wotgalih */
+.ng-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 999px;
+  padding: 14px 28px;
+  font-family: var(--ng-font-main);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.25;
+  transition: background-color 0.2s var(--ng-ease),
+    color 0.2s var(--ng-ease), box-shadow 0.2s var(--ng-ease),
+    transform 0.2s var(--ng-ease);
+}
+
+.ng-btn:active {
+  transform: scale(0.98);
+}
+
+.ng-btn-primary {
+  background: var(--ng-primary-darker);
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(26, 105, 78, 0.24);
+}
+
+.ng-btn-primary:hover {
+  background: var(--ng-primary-deep);
+}
+
+.ng-btn-outline {
+  background: transparent;
+  color: var(--ng-ink);
+  border: 1px solid var(--ng-border-strong);
+}
+
+.ng-btn-outline:hover {
+  background: var(--ng-primary-tint);
+  border-color: var(--ng-primary-light);
+}
+
+.ng-btn-light {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  backdrop-filter: blur(6px);
+}
+
+.ng-btn-light:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+/* Eyebrow label */
+.ng-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--ng-font-main);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ng-primary-dark);
+}
+
+/* Input & select */
+.ng-input {
+  height: 44px;
+  width: 100%;
+  border-radius: var(--ng-radius-sm);
+  border: 1px solid var(--ng-border);
+  background: var(--ng-surface);
+  padding-inline: 12px;
+  font-family: var(--ng-font-main);
+  font-size: 14px;
+  color: var(--ng-ink);
+  transition: border-color 0.2s var(--ng-ease), box-shadow 0.2s var(--ng-ease);
+}
+
+.ng-input::placeholder {
+  color: var(--ng-ink-muted);
+}
+
+.ng-input:focus {
+  outline: none;
+  border-color: var(--ng-primary);
+  box-shadow: 0 0 0 3px rgba(74, 171, 137, 0.18);
+}
+
+/* Hero gelap + overlay */
+.ng-hero-surface {
+  background: #102e24;
+  color: #ffffff;
+}
+
+.ng-hero-overlay {
+  background: linear-gradient(
+    180deg,
+    rgba(11, 47, 35, 0.72),
+    rgba(16, 64, 48, 0.86)
+  );
+}
+
+/* Animasi masuk */
+@keyframes ngReveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ng-reveal {
+  animation: ngReveal 0.6s var(--ng-ease) both;
+}
+
+@keyframes ngCaretBlink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.ng-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 4px;
+  vertical-align: -0.12em;
+  background: var(--ng-primary-bright);
+  animation: ngCaretBlink 1s steps(1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ng-reveal,
+  .ng-caret,
+  .ng-card,
+  .ng-btn {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* Pola dekoratif */
 .bg-wave-pattern {
-  background-color: #0F3540;
-  background-image: radial-gradient(#C98A3B 0.75px, transparent 0.75px), radial-gradient(#C98A3B 0.75px, #0F3540 0.75px);
+  background-color: var(--ng-primary-midnight);
+  background-image: radial-gradient(
+      rgba(146, 229, 200, 0.16) 1px,
+      transparent 1px
+    ),
+    radial-gradient(rgba(146, 229, 200, 0.1) 1px, var(--ng-primary-midnight) 1px);
   background-size: 30px 30px;
   background-position: 0 0, 15px 15px;
 }
 
 .bg-sand-texture {
-  background-color: #F5EDD8;
-  background-image: radial-gradient(#1F6F78 0.4px, transparent 0.4px);
+  background-color: var(--ng-surface-alt);
+  background-image: radial-gradient(
+    rgba(74, 171, 137, 0.18) 0.6px,
+    transparent 0.6px
+  );
   background-size: 16px 16px;
 }
 
-/* Glassmorphism Cards */
-.glass-coastal {
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(31, 111, 120, 0.15);
-}
-
-.glass-dark {
-  background: rgba(15, 53, 64, 0.85);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(201, 138, 59, 0.3);
-}
-
-/* Hover Lift Effect */
 .hover-lift {
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.25s var(--ng-ease), box-shadow 0.25s var(--ng-ease);
 }
 
 .hover-lift:hover {
   transform: translateY(-4px);
-  box-shadow: 0 16px 32px -8px rgba(15, 53, 64, 0.15);
+  box-shadow: var(--ng-shadow-md);
 }
 
-/* Badge Glow */
 .glow-ochre {
-  box-shadow: 0 0 20px rgba(201, 138, 59, 0.25);
+  box-shadow: 0 0 20px rgba(74, 171, 137, 0.25);
+}
+
+/* Header state saat scroll */
+.ng-header-scrolled {
+  background: rgba(255, 255, 255, 0.96) !important;
+  box-shadow: var(--ng-shadow-sm);
+  backdrop-filter: blur(10px);
+}
+
+/* Print / PDF */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+  }
+
+  @page {
+    size: A4;
+    margin: 16mm;
+  }
 }

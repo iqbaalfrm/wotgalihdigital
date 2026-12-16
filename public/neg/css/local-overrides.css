@@ -1,0 +1,815 @@
+/* Local adjustments for the wotgalih clone shell */
+
+.mobile-nav .mobile-nav-menus-list.ng-open > .mobile-nav-menus {
+  display: block !important;
+}
+
+/* Mobile submenu chevron spacing */
+.mobile-nav .mobile-nav-menus-li-a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* Keep the Next.js <main> wrapper transparent to layout rules */
+.wrapper > main,
+.ng-home > main {
+  display: block;
+}
+
+/* Hide chat launcher while a native modal dialog (search) is open */
+body:has(dialog[open]) #desa-public-chat {
+  visibility: hidden;
+}
+
+/* === Brand lockup: Lambang Kabupaten Tegal + nama desa === */
+.ng-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+.ng-brand-emblem {
+  height: 46px;
+  width: auto;
+  flex-shrink: 0;
+  object-fit: contain;
+  display: block;
+}
+.ng-brand-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  line-height: 1;
+  text-align: left;
+}
+.ng-brand-title {
+  font-family: var(--ng-font-main);
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 0.01em;
+  color: var(--ng-ink);
+  white-space: nowrap;
+}
+.ng-brand-sub {
+  font-family: var(--ng-font-main);
+  font-weight: 600;
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  color: var(--ng-primary-dark);
+  white-space: nowrap;
+}
+
+/* Header transparan di atas hero beranda -> teks putih */
+body.ng-is-home #desktop-header:not(.ng-header-scrolled) .ng-brand-title {
+  color: #ffffff;
+}
+body.ng-is-home #desktop-header:not(.ng-header-scrolled) .ng-brand-sub {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+/* Drawer mobile (latar gelap) -> teks putih */
+.mobile-nav .ng-brand {
+  gap: 8px;
+}
+.mobile-nav .ng-brand-title {
+  font-size: 17px;
+  color: #ffffff;
+}
+.mobile-nav .ng-brand-sub {
+  font-size: 9px;
+  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+@media screen and (max-width: 1180px) {
+  #desktop-header .ng-brand-emblem {
+    height: 40px;
+  }
+  #desktop-header .ng-brand-title {
+    font-size: 17px;
+  }
+  #desktop-header .ng-brand-sub {
+    font-size: 9.5px;
+    letter-spacing: 0.05em;
+  }
+}
+
+/* === Hero beranda: konten terpusat tanpa foto Kepala Desa === */
+.ng-hero-inner {
+  grid-template-columns: 1fr;
+  justify-items: center;
+  gap: 0;
+  text-align: center;
+}
+.ng-hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  max-width: 880px;
+  margin-inline: auto;
+  text-align: center;
+}
+.ng-hero-title,
+.ng-hero-desc {
+  text-align: center;
+}
+.ng-hero-desc {
+  width: 100%;
+  max-width: 720px;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+.ng-hero-actions {
+  justify-content: center;
+}
+.ng-hero-meta {
+  justify-content: center;
+  text-align: center;
+}
+.ng-hero-meta-item {
+  align-items: center;
+}
+.ng-hero-overlay {
+  background:
+    radial-gradient(
+      ellipse at 50% 46%,
+      rgba(6, 24, 18, 0.62) 0%,
+      rgba(6, 24, 18, 0.34) 58%,
+      rgba(6, 24, 18, 0.46) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(6, 24, 18, 0.52) 0%,
+      rgba(6, 24, 18, 0.38) 50%,
+      rgba(6, 24, 18, 0.62) 100%
+    );
+}
+
+/* Hero background photo (Balai Desa Wotgalih) */
+.ng-hero-photo {
+  object-position: center 42%;
+  filter: brightness(0.58) contrast(1.06) saturate(1.02);
+}
+
+
+/* Kontras teks hero di atas foto Balai Desa */
+.ng-hero-title,
+.ng-hero-title-kicker,
+.ng-hero-desa-name,
+.ng-hero-desc,
+.ng-hero-meta-value,
+.ng-hero-meta-label {
+  text-shadow: 0 2px 14px rgba(1, 12, 8, 0.72);
+}
+.ng-hero-desc {
+  color: rgba(255, 255, 255, 0.96);
+  font-weight: 500;
+}
+
+/* === Halaman formulir pengajuan surat (tanpa login) === */
+.ps-page {
+  padding: 116px 0 84px;
+  background: linear-gradient(180deg, #f4f9f7 0%, #ffffff 46%);
+  min-height: 70vh;
+}
+.ps-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ng-ink-muted);
+  margin-bottom: 22px;
+}
+.ps-breadcrumb a {
+  color: var(--ng-primary-dark);
+  text-decoration: none;
+  font-weight: 600;
+}
+.ps-breadcrumb a:hover {
+  text-decoration: underline;
+}
+.ps-head {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  background: #fff;
+  border: 1px solid var(--ng-border);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: var(--ng-shadow-sm);
+  margin-bottom: 18px;
+}
+.ps-head-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  background: var(--ng-primary-tint);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 10px;
+}
+.ps-head-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.ps-eyebrow {
+  margin: 0 0 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ng-primary-dark);
+}
+.ps-head h1 {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  line-height: 1.25;
+  color: var(--ng-ink);
+  font-weight: 700;
+}
+.ps-desc {
+  margin: 8px 0 0;
+  color: var(--ng-ink-secondary);
+  font-size: 14px;
+  line-height: 1.65;
+}
+.ps-req {
+  background: #fff;
+  border: 1px solid var(--ng-border);
+  border-radius: 16px;
+  padding: 18px 22px;
+  margin-bottom: 18px;
+}
+.ps-req h2 {
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ng-ink);
+}
+.ps-req ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+.ps-req li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 13px;
+  color: var(--ng-ink-secondary);
+}
+.ps-req-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ng-primary);
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+.ps-req li div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+.ps-req li strong {
+  color: var(--ng-ink);
+  font-weight: 600;
+}
+.ps-req li em {
+  font-style: normal;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--ng-primary-dark);
+  background: var(--ng-primary-tint);
+  border-radius: 999px;
+  padding: 2px 8px;
+  white-space: nowrap;
+}
+.ps-form {
+  background: #fff;
+  border: 1px solid var(--ng-border);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: var(--ng-shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.ps-form-note {
+  background: var(--ng-primary-tint);
+  color: var(--ng-primary-darker);
+  border: 1px solid rgba(26, 105, 78, 0.16);
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.ps-alert {
+  background: #fdf2f0;
+  border: 1px solid rgba(184, 80, 58, 0.35);
+  color: #9e3e2a;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.ps-fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.ps-fieldset legend {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ng-ink);
+  margin-bottom: 14px;
+  padding: 0;
+}
+.ps-fieldset legend span {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--ng-primary);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-family: var(--ng-font-num);
+}
+.ps-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.ps-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.ps-full {
+  grid-column: 1 / -1;
+}
+.ps-field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ng-ink);
+}
+.ps-field label span {
+  color: #b8503a;
+}
+.ps-field input,
+.ps-field textarea,
+.ps-field select {
+  width: 100%;
+  border: 1px solid rgba(19, 53, 41, 0.18);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ng-ink);
+  font-family: var(--ng-font-main);
+  font-size: 14px;
+  padding: 11px 13px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.ps-field textarea {
+  resize: vertical;
+  min-height: 86px;
+}
+.ps-field input:focus,
+.ps-field textarea:focus,
+.ps-field select:focus {
+  border-color: var(--ng-primary);
+  box-shadow: 0 0 0 3px rgba(74, 171, 137, 0.18);
+}
+.ps-field [aria-invalid='true'] {
+  border-color: #b8503a;
+}
+.ps-error {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: #b8503a;
+}
+.ps-help {
+  margin: 0;
+  font-size: 11.5px;
+  color: var(--ng-ink-muted);
+}
+.ps-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 6px;
+}
+.ps-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+.ps-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+.ps-btn-primary {
+  background: var(--ng-primary);
+  color: #fff !important;
+  box-shadow: 0 10px 24px rgba(13, 45, 34, 0.16);
+}
+.ps-btn-primary:hover:not(:disabled) {
+  background: var(--ng-primary-dark);
+  transform: translateY(-1px);
+}
+.ps-btn-outline {
+  background: #fff;
+  color: var(--ng-primary-darker) !important;
+  border-color: rgba(26, 105, 78, 0.32);
+}
+.ps-btn-outline:hover {
+  background: var(--ng-primary-tint);
+}
+.ps-success {
+  max-width: 620px;
+  margin: 0 auto;
+  background: #fff;
+  border: 1px solid var(--ng-border);
+  border-radius: 22px;
+  padding: 34px 28px;
+  text-align: center;
+  box-shadow: var(--ng-shadow-md);
+}
+.ps-success-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--ng-primary-tint);
+  color: var(--ng-primary-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+  border: 1px solid rgba(26, 105, 78, 0.16);
+}
+.ps-success h1 {
+  margin: 0 0 8px;
+  font-size: 1.45rem;
+  color: var(--ng-ink);
+}
+.ps-success-desc {
+  margin: 0 auto 18px;
+  max-width: 440px;
+  color: var(--ng-ink-secondary);
+  font-size: 14px;
+  line-height: 1.65;
+}
+.ps-nomor-box {
+  border: 1px dashed rgba(26, 105, 78, 0.35);
+  background: var(--ng-primary-tint);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 14px;
+}
+.ps-nomor-box span {
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ng-primary-dark);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.ps-nomor-box div {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.ps-nomor-box strong {
+  font-family: var(--ng-font-num);
+  font-size: 1.35rem;
+  letter-spacing: 0.04em;
+  color: var(--ng-ink);
+}
+.ps-nomor-box button {
+  border: 1px solid rgba(26, 105, 78, 0.3);
+  background: #fff;
+  color: var(--ng-primary-darker);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-weight: 700;
+  font-size: 12px;
+  cursor: pointer;
+}
+.ps-success-note {
+  max-width: 430px;
+  margin: 0 auto 20px;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--ng-ink-muted);
+}
+.ps-success-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  border-top: 1px solid var(--ng-border);
+  padding-top: 18px;
+}
+@media (max-width: 720px) {
+  .ps-page {
+    padding: 98px 0 60px;
+  }
+  .ps-grid {
+    grid-template-columns: 1fr;
+  }
+  .ps-head {
+    padding: 18px;
+    gap: 12px;
+  }
+  .ps-head-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+  }
+  .ps-form {
+    padding: 18px;
+  }
+  .ps-actions .ps-btn {
+    width: 100%;
+  }
+}
+
+/* Form pengajuan langsung tampil di bawah keterangan surat */
+.surat-catalog #sc-apply,
+.surat-catalog .sc-note {
+  display: none !important;
+}
+.ps-inline-section {
+  padding: 0 0 72px;
+  background: linear-gradient(180deg, #ffffff 0%, #f4f9f7 100%);
+}
+.ps-inline-section .ps-form,
+.ps-inline-section .ps-success {
+  margin-top: 0;
+}
+.surat-catalog {
+  padding-bottom: 22px !important;
+}
+
+/* === Layout kartu surat di section Pelayanan Online (10 surat) === */
+.ng-services-grid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+}
+.ng-service-card {
+  padding: 20px 18px;
+  gap: 14px;
+}
+.ng-service-card .list-service-icon {
+  width: 48px !important;
+  height: 48px !important;
+  padding: 10px !important;
+}
+.ng-service-title {
+  margin-top: 12px !important;
+  font-size: 15px !important;
+}
+.ng-service-cat {
+  max-width: 118px;
+  font-size: 10.5px;
+}
+@media screen and (max-width: 1180px) {
+  .ng-services-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media screen and (max-width: 900px) {
+  .ng-services-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media screen and (max-width: 640px) {
+  .ng-services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .ng-service-card {
+    padding: 16px 14px;
+    gap: 12px;
+  }
+  .ng-service-title {
+    font-size: 13.5px !important;
+  }
+  .ng-service-cat {
+    display: none;
+  }
+}
+
+/* === Footer ringkas + peta lokasi === */
+.footer.ng-footer-compact {
+  padding: 30px 0 0 !important;
+  border-top-width: 3px !important;
+}
+.ng-footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: 28px;
+  align-items: start;
+  padding-bottom: 24px;
+}
+.ng-footer-logo-link {
+  display: inline-block;
+  margin-bottom: 10px;
+}
+.ng-footer-logo {
+  height: 40px;
+  width: auto;
+  max-width: 220px;
+  object-fit: contain;
+  display: block;
+}
+.ng-footer-about {
+  margin: 0 0 10px;
+  max-width: 340px;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: rgba(234, 250, 245, 0.82);
+}
+.ng-footer-about strong {
+  color: #ffffff;
+}
+.ng-footer-contact {
+  list-style: none;
+  margin: 0 0 10px;
+  padding: 0;
+  display: grid;
+  gap: 5px;
+  font-size: 12px;
+  color: rgba(234, 250, 245, 0.82);
+}
+.ng-footer-contact li {
+  display: flex;
+  gap: 7px;
+  align-items: flex-start;
+  line-height: 1.5;
+}
+.ng-footer-contact svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  margin-top: 3px;
+  opacity: 0.8;
+}
+.ng-footer-contact a {
+  color: inherit;
+  text-decoration: none;
+}
+.ng-footer-contact a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+.ng-footer-social {
+  display: flex;
+  gap: 6px;
+}
+.ng-footer-social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.ng-footer-social a:hover {
+  background: rgba(255, 255, 255, 0.26);
+  transform: translateY(-1px);
+}
+.ng-footer-social img {
+  width: 15px;
+  height: 15px;
+  display: block;
+  object-fit: contain;
+}
+.ng-footer-links h3,
+.ng-footer-map h3 {
+  margin: 0 0 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  font-family: var(--ng-font-main);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+.ng-footer-links ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 14px;
+}
+.ng-footer-links a {
+  display: block;
+  padding: 2px 0;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: rgba(234, 250, 245, 0.82);
+  text-decoration: none;
+}
+.ng-footer-links a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+.ng-footer-map iframe {
+  width: 100%;
+  height: 172px;
+  border: 0;
+  border-radius: 12px;
+  display: block;
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 20px rgba(8, 30, 23, 0.22);
+}
+.ng-footer-map > a {
+  display: inline-flex;
+  margin-top: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: rgba(234, 250, 245, 0.9);
+  text-decoration: underline;
+}
+.footer.ng-footer-compact .footer-copyright {
+  padding: 9px 0 !important;
+  margin: 0 !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(0, 0, 0, 0.08);
+}
+.ng-footer-copy-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 12px;
+  font-size: 11.5px;
+  color: rgba(234, 250, 245, 0.78);
+}
+.ng-footer-copy-inner a {
+  color: #ffffff;
+  text-decoration: underline;
+}
+@media (max-width: 1024px) {
+  .ng-footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ng-footer-map {
+    grid-column: 1 / -1;
+  }
+  .ng-footer-map iframe {
+    height: 190px;
+  }
+}
+@media (max-width: 640px) {
+  .ng-footer-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .ng-footer-map iframe {
+    height: 170px;
+  }
+}
+
+.ng-footer-logo--tegal {
+  height: 58px;
+  max-width: 90px;
+  object-fit: contain;
+}

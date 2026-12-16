@@ -1,4 +1,5 @@
 import React from 'react';
+import { cn } from '@/lib/utils';
 
 interface BadgeProps {
   status: 'diajukan' | 'diproses' | 'disetujui' | 'ditolak' | 'selesai' | string;
@@ -59,7 +60,14 @@ export const Badge: React.FC<BadgeProps> = ({ status, className = '', size = 'md
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border ${config.bg} ${config.text} ${config.border} ${sizeClasses} ${className}`}
+      className={cn(
+        'inline-flex items-center gap-1.5 rounded-full border',
+        config.bg,
+        config.text,
+        config.border,
+        sizeClasses,
+        className
+      )}
     >
       <span className={`w-1.5 h-1.5 rounded-full ${config.dot}`} />
       {config.label}

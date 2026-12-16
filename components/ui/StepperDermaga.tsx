@@ -1,5 +1,6 @@
 import React from 'react';
 import { Anchor, Search, FileCheck, CheckCircle2, XCircle } from 'lucide-react';
+import { getStatusLabel } from '@/lib/status';
 
 interface StepperDermagaProps {
   currentStatus: 'diajukan' | 'diproses' | 'disetujui' | 'ditolak' | 'selesai' | string;
@@ -61,13 +62,14 @@ export const StepperDermaga: React.FC<StepperDermagaProps> = ({ currentStatus, r
   const activeIndex = getStepStatusIndex(currentStatus);
 
   return (
-    <div className="w-full py-6 px-4 bg-white/90 rounded-2xl border border-ocean-mid/20 shadow-coastal">
+    <div className="w-full py-6 px-4 bg-white/90 rounded-xl border border-ocean-mid/20">
       <div className="flex items-center justify-between mb-4 pb-3 border-b border-ocean-mid/10">
         <div>
           <h3 className="font-serif text-lg font-bold text-ocean-dark flex items-center gap-2">
-            <span className="text-ochre">⚓</span> Pelacak Status Dermaga Wotgalih
+            <Anchor className="h-5 w-5 text-ochre" strokeWidth={1.5} aria-hidden="true" />
+            Pelacak Status Dermaga Wotgalih
           </h3>
-          <p className="text-xs text-ocean-mid/70">
+          <p className="text-xs text-ocean-mid">
             Pemantauan alur pengajuan surat administrasi secara langsung
           </p>
         </div>
@@ -94,7 +96,7 @@ export const StepperDermaga: React.FC<StepperDermagaProps> = ({ currentStatus, r
             const isCompleted = idx < activeIndex;
             const isCurrent = idx === activeIndex;
 
-            let buoyBg = 'bg-sand border-ocean-mid/30 text-ocean-mid/40';
+            let buoyBg = 'bg-sand border-ocean-mid/30 text-ocean-mid';
             let buoyRing = '';
 
             if (isCompleted) {
@@ -115,7 +117,7 @@ export const StepperDermaga: React.FC<StepperDermagaProps> = ({ currentStatus, r
                 <div
                   className={`w-12 h-12 sm:w-14 sm:h-14 rounded-full border-2 flex items-center justify-center transition-all duration-300 ${buoyBg} ${buoyRing}`}
                 >
-                  <Icon className="w-6 h-6" />
+                  <Icon className="h-6 w-6" strokeWidth={1.5} aria-hidden="true" />
                 </div>
 
                 {/* Step Text Label */}
@@ -128,12 +130,12 @@ export const StepperDermaga: React.FC<StepperDermagaProps> = ({ currentStatus, r
                           : 'text-ochre'
                         : isCompleted
                         ? 'text-sea-green font-bold'
-                        : 'text-ocean-mid/50'
+                        : 'text-ocean-mid'
                     }`}
                   >
                     {step.title}
                   </p>
-                  <p className="text-[10px] sm:text-xs text-ocean-mid/60 hidden sm:block mt-0.5 line-clamp-1">
+                  <p className="text-[10px] sm:text-xs text-ocean-mid hidden sm:block mt-0.5 line-clamp-1">
                     {step.subtitle}
                   </p>
                 </div>
@@ -146,16 +148,16 @@ export const StepperDermaga: React.FC<StepperDermagaProps> = ({ currentStatus, r
       {/* Detailed Timeline Log from RiwayatStatus */}
       {riwayat.length > 0 && (
         <div className="mt-6 pt-4 border-t border-ocean-mid/10">
-          <h4 className="text-xs font-bold text-ocean-dark uppercase tracking-wider mb-3">
+          <h3 className="mb-3 text-xs font-bold uppercase tracking-wider text-ocean-dark">
             Riwayat Pemrosesan Dokumen
-          </h4>
+          </h3>
           <div className="space-y-3">
             {riwayat.map((r, i) => (
               <div
                 key={i}
                 className="flex items-start gap-3 text-xs bg-sand-light/60 p-3 rounded-xl border border-ocean-mid/10"
               >
-                <div className="mt-0.5 font-mono text-ocean-mid/60 text-[11px] whitespace-nowrap">
+                <div className="mt-0.5 font-mono text-ocean-mid text-[11px] whitespace-nowrap">
                   {new Date(r.createdAt).toLocaleDateString('id-ID', {
                     day: 'numeric',
                     month: 'short',
@@ -166,8 +168,8 @@ export const StepperDermaga: React.FC<StepperDermagaProps> = ({ currentStatus, r
                 </div>
                 <div className="flex-1">
                   <div className="flex items-center gap-2">
-                    <span className="font-semibold text-ocean-dark capitalize">
-                      Status: {r.status}
+                    <span className="font-semibold text-ocean-dark">
+                      Status: {getStatusLabel(r.status)}
                     </span>
                     {r.diprosesOleh && (
                       <span className="text-[10px] bg-ocean-soft px-2 py-0.5 rounded text-ocean-mid">

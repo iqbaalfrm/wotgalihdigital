@@ -11,7 +11,11 @@ import {
   LogOut,
   User,
   Globe,
-  ShieldAlert,
+  Settings,
+  Newspaper,
+  CalendarDays,
+  Scale,
+  FolderOpen,
 } from 'lucide-react';
 import { Providers } from '@/components/Providers';
 
@@ -19,24 +23,33 @@ function AdminLayoutInner({ children }: { children: React.ReactNode }) {
   const { data: session } = useSession();
   const pathname = usePathname();
 
-  // If on login page, don't show admin header sidebar shell
-  if (pathname === '/admin/login') {
+  // Halaman login dan cetak surat tidak memakai shell sidebar admin.
+  if (pathname === '/admin/login' || pathname?.endsWith('/cetak')) {
     return <>{children}</>;
   }
 
   const adminNav = [
     { href: '/admin', label: 'Ringkasan Dashboard', icon: LayoutDashboard },
     { href: '/admin/pengajuan', label: 'Kelola Pengajuan Surat', icon: FileText },
+    { href: '/admin/konten/berita', label: 'Berita', icon: Newspaper },
+    { href: '/admin/konten/agenda', label: 'Agenda', icon: CalendarDays },
+    { href: '/admin/konten/produk-hukum', label: 'Produk Hukum', icon: Scale },
+    {
+      href: '/admin/konten/informasi-publik',
+      label: 'Informasi Publik',
+      icon: FolderOpen,
+    },
+    { href: '/admin/pengaturan', label: 'Pengaturan Akun', icon: Settings },
   ];
 
   return (
     <div className="min-h-screen bg-sand-light flex flex-col md:flex-row font-sans">
       {/* Sidebar Admin */}
-      <aside className="w-full md:w-64 bg-ocean-dark text-sand shrink-0 border-r border-ocean-mid/30 flex flex-col justify-between">
+      <aside className="flex w-full shrink-0 flex-col justify-between overflow-y-auto border-r border-ocean-mid/30 bg-ocean-dark text-sand md:w-64">
         <div className="p-6 space-y-8">
           {/* Brand */}
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-ochre/20 border border-ochre/40 flex items-center justify-center text-ochre">
+            <div className="w-10 h-10 rounded-xl bg-ochre-bright/15 border border-ochre-bright/40 flex items-center justify-center text-ochre-bright">
               <Anchor className="w-5 h-5" />
             </div>
             <div>
@@ -51,7 +64,10 @@ function AdminLayoutInner({ children }: { children: React.ReactNode }) {
           <nav className="space-y-1.5">
             {adminNav.map((item) => {
               const Icon = item.icon;
-              const isActive = pathname === item.href;
+              const isActive =
+                item.href === '/admin'
+                  ? pathname === '/admin'
+                  : pathname?.startsWith(item.href);
 
               return (
                 <Link
@@ -63,7 +79,7 @@ function AdminLayoutInner({ children }: { children: React.ReactNode }) {
                       : 'text-sand-dark/80 hover:text-white hover:bg-ocean-mid/40'
                   }`}
                 >
-                  <Icon className="w-4 h-4 text-ochre" />
+                  <Icon className="w-4 h-4 text-ochre-bright" />
                   {item.label}
                 </Link>
               );
@@ -74,12 +90,12 @@ function AdminLayoutInner({ children }: { children: React.ReactNode }) {
         {/* User Info & Actions */}
         <div className="p-6 border-t border-ocean-mid/20 space-y-4">
           <div className="flex items-center gap-3 bg-ocean-mid/30 p-3 rounded-xl border border-ocean-mid/40">
-            <div className="w-8 h-8 rounded-full bg-ochre/30 text-ochre flex items-center justify-center font-bold text-xs">
+            <div className="w-8 h-8 rounded-full bg-ochre-bright/15 text-ochre-bright flex items-center justify-center font-bold text-xs">
               <User className="w-4 h-4" />
             </div>
             <div className="flex-1 min-w-0">
               <p className="text-xs font-bold text-sand truncate">{session?.user?.name || 'Perangkat Desa'}</p>
-              <p className="text-[10px] text-ochre font-mono truncate">Role: Administrator</p>
+              <p className="text-[10px] text-ochre-bright font-mono truncate">Role: Administrator</p>
             </div>
           </div>
 
@@ -89,7 +105,7 @@ function AdminLayoutInner({ children }: { children: React.ReactNode }) {
               target="_blank"
               className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs text-sand-dark/80 hover:text-white hover:bg-ocean-mid/30 transition-colors"
             >
-              <Globe className="w-4 h-4 text-ochre" />
+              <Globe className="w-4 h-4 text-ochre-bright" />
               <span>Lihat Web Publik</span>
             </Link>
 
