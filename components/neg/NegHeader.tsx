@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { MAIN_NAV, MOBILE_NAV, type NegNavItem } from './nav-data';
+import { MAIN_NAV, type NegNavItem } from './nav-data';
 
 function isExternal(href?: string) {
   return Boolean(href && /^https?:\/\//.test(href));
@@ -153,8 +153,24 @@ const ChevronIcon = () => (
 export function NegHeader() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
+  const [navItems, setNavItems] = useState<NegNavItem[]>(MAIN_NAV);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openKeys, setOpenKeys] = useState<Record<string, boolean>>({});
+
+  useEffect(() => {
+    let active = true;
+    fetch('/api/public/menu', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((json) => {
+        if (active && json?.success && Array.isArray(json.items) && json.items.length > 0) {
+          setNavItems(json.items);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 36);
@@ -257,7 +273,7 @@ export function NegHeader() {
             <div id="menu-umum">
               <div className="main-mobile-nav">
                 <ul role="list" className="mobile-nav-menus">
-                  {MOBILE_NAV.map((item) => (
+                  {navItems.map((item) => (
                     <MobileItem
                       key={item.label + (item.href || '')}
                       item={item}
@@ -295,12 +311,12 @@ export function NegHeader() {
 
             <div className="ng-header-nav-group">
               <ul role="list" className="main-nav">
-                {MAIN_NAV.map((item, idx) => (
+                {navItems.map((item, idx) => (
                   <DesktopItem
                     key={item.label}
                     item={item}
                     depth={0}
-                    isLastTwo={idx >= MAIN_NAV.length - 2}
+                    isLastTwo={idx >= navItems.length - 2}
                   />
                 ))}
                 <li className="main-menu-li">

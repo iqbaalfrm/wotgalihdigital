@@ -61,7 +61,12 @@ export default async function middleware(req: NextRequest) {
 
   // Konten web: super_admin & editor
   const needsContent =
-    pathname.startsWith('/admin/konten') || pathname.startsWith('/api/admin/content');
+    pathname.startsWith('/admin/konten') ||
+    pathname.startsWith('/admin/halaman') ||
+    pathname.startsWith('/admin/menu') ||
+    pathname.startsWith('/api/admin/content') ||
+    pathname.startsWith('/api/admin/pages') ||
+    pathname.startsWith('/api/admin/menu');
   if (needsContent && !canManageKonten(role)) {
     return deny('Konten hanya dapat dikelola Administrator atau Editor Konten.');
   }

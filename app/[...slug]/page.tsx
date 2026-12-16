@@ -1,21 +1,48 @@
 import type { Metadata } from 'next';
-import NegStaticPage from '@/components/neg/NegStaticPage';
-import { NEG_PAGE_KEYS, negMetadata } from '@/lib/neg-pages';
+import { notFound } from 'next/navigation';
+import { NegPage } from '@/components/neg/NegPage';
+import { getNegPage, negMetadata } from '@/lib/neg-pages';
+import { prisma } from '@/lib/prisma';
+import { safeQuery } from '@/lib/safe-query';
+import { isEditablePageSlug } from '@/lib/page-content';
 
 type Params = { slug: string[] };
 
-export const dynamicParams = true;
+export const dynamic = 'force-dynamic';
 
-export function generateStaticParams(): { slug: string[] }[] {
-  return NEG_PAGE_KEYS.filter((key) => key !== 'home').map((key) => ({
-    slug: key.split('/'),
-  }));
+export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  const key = params.slug.join('/');
+  if (isEditablePageSlug(key)) {
+    const override = await safeQuery(
+      prisma.halamanStatis.findUnique({ where: { slug: key } }),
+      null,
+      'halaman-meta'
+    );
+    if (override && override.status === 'published') {
+      return {
+        title: { absolute: override.judul },
+        description: override.deskripsi || undefined,
+      };
+    }
+  }
+  return negMetadata(key);
 }
 
-export function generateMetadata({ params }: { params: Params }): Metadata {
-  return negMetadata(params.slug.join('/'));
-}
+export default async function CatchAllPage({ params }: { params: Params }) {
+  const key = params.slug.join('/');
+  const page = getNegPage(key);
+  if (!page) notFound();
 
-export default function CatchAllPage({ params }: { params: Params }) {
-  return <NegStaticPage slug={params.slug.join('/')} />;
+  if (isEditablePageSlug(key)) {
+    const override = await safeQuery(
+      prisma.halamanStatis.findUnique({ where: { slug: key } }),
+      null,
+      'halaman-konten'
+    );
+    if (override && override.status === 'published' && override.konten.trim()) {
+      return <NegPage html={override.konten} />;
+    }
+  }
+
+  return <NegPage html={page.content} />;
 }

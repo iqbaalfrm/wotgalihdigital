@@ -87,6 +87,8 @@ function AdminLayoutInner({ children }: { children: React.ReactNode }) {
           label: 'Informasi Publik',
           icon: FolderOpen,
         },
+        { href: '/admin/halaman', label: 'Halaman Website', icon: FileText },
+        { href: '/admin/menu', label: 'Menu Navigasi', icon: Menu },
       ],
     });
   }
