@@ -133,5 +133,12 @@ export const authOptions: NextAuthOptions = {
   session: {
     strategy: 'jwt',
   },
-  secret: process.env.NEXTAUTH_SECRET,
+  // Di Vercel + integrasi Supabase, NEXTAUTH_SECRET belum tentu ada.
+  // Gunakan SUPABASE_JWT_SECRET sebagai fallback agar sesi admin tetap jalan.
+  secret:
+    process.env.NEXTAUTH_SECRET ||
+    process.env.SUPABASE_JWT_SECRET ||
+    (process.env.NODE_ENV === 'development'
+      ? 'wotgalih-digital-dev-auth-secret-2026'
+      : undefined),
 };
