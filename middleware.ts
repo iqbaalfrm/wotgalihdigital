@@ -15,9 +15,16 @@ export default async function middleware(req: NextRequest) {
     return NextResponse.next();
   }
 
+  const authSecret =
+    process.env.NEXTAUTH_SECRET ||
+    process.env.SUPABASE_JWT_SECRET ||
+    (process.env.NODE_ENV === 'development'
+      ? 'wotgalih-digital-dev-auth-secret-2026'
+      : undefined);
+
   const token = await getToken({
     req,
-    secret: process.env.NEXTAUTH_SECRET,
+    secret: authSecret,
   });
 
   if (!token) {
