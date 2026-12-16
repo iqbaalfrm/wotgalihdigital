@@ -75,7 +75,6 @@ function AdminLayoutInner({ children }: { children: React.ReactNode }) {
         ...(canManageKonten(role)
           ? [
               { href: '/admin/perangkat-desa', label: 'Perangkat Desa', icon: Users } as NavItem,
-              { href: '/admin/menu', label: 'Menu Navigasi', icon: Menu } as NavItem,
             ]
           : []),
       ],
