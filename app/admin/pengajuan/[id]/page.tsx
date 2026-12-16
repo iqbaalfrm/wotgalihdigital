@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
+import { useSession } from 'next-auth/react';
 import {
   ArrowLeft,
   CheckCircle2,
@@ -10,6 +11,7 @@ import {
   ExternalLink,
   FileText,
   MapPin,
+  MessageCircle,
   Paperclip,
   Phone,
   Printer,
@@ -21,8 +23,41 @@ import { AdminAlert, AdminButton, AdminCard, StatusBadge } from '@/components/ad
 import { getLampiranFileName } from '@/lib/files';
 import { STATUS_LIST } from '@/lib/validations';
 import { getJenisSuratLabel } from '@/lib/surat-label';
+import { normalizeAdminRole } from '@/lib/roles';
 
 const FLOW = ['diajukan', 'diproses', 'disetujui', 'selesai'];
+
+function waNumber(noHp: string): string {
+  let d = String(noHp || '').replace(/\D/g, '');
+  if (d.startsWith('0')) d = '62' + d.slice(1);
+  else if (d.startsWith('8')) d = '62' + d;
+  return d;
+}
+
+function buildWaMessage(data: any, catatanTerakhir?: string): string {
+  const nama = data.nama || 'Bapak/Ibu';
+  const nomor = data.nomorPengajuan;
+  const jenis = getJenisSuratLabel(data.jenisSurat);
+  const status = data.status;
+  const footer = '\n\nPemerintah Desa Wotgalih, Kec. Jatinegara, Kab. Tegal';
+  if (status === 'diajukan') {
+    return `Halo ${nama}, pengajuan ${jenis} Anda dengan nomor ${nomor} sudah kami terima. Status: Diajukan. Kami akan segera memeriksa kelengkapan berkas Anda.${footer}`;
+  }
+  if (status === 'diproses') {
+    return `Halo ${nama}, pengajuan ${jenis} Anda dengan nomor ${nomor} sedang diproses oleh perangkat desa. Status: Diproses. Mohon menunggu informasi selanjutnya.${footer}`;
+  }
+  if (status === 'disetujui') {
+    return `Halo ${nama}, kabar baik! Pengajuan ${jenis} Anda dengan nomor ${nomor} telah disetujui. Status: Disetujui. Silakan lanjutkan pengambilan surat di Kantor Desa Wotgalih.${footer}`;
+  }
+  if (status === 'ditolak') {
+    const catatan = catatanTerakhir ? ` Catatan: ${catatanTerakhir}` : '';
+    return `Halo ${nama}, mohon maaf pengajuan ${jenis} Anda dengan nomor ${nomor} belum dapat disetujui. Status: Ditolak.${catatan} Silakan menghubungi atau datang ke Kantor Desa Wotgalih untuk informasi lebih lanjut.${footer}`;
+  }
+  if (status === 'selesai') {
+    return `Halo ${nama}, pengajuan ${jenis} Anda dengan nomor ${nomor} telah selesai dan surat siap diambil di Kantor Desa Wotgalih. Status: Selesai. Silakan membawa nomor pengajuan dan KTP saat pengambilan.${footer}`;
+  }
+  return `Halo ${nama}, status pengajuan ${jenis} Anda dengan nomor ${nomor} saat ini: ${status}.${footer}`;
+}
 
 function rankStatus(status: string) {
   return FLOW.indexOf(status);
@@ -31,6 +66,9 @@ function rankStatus(status: string) {
 export default function AdminPengajuanDetailPage() {
   const params = useParams();
   const id = params.id as string;
+  const { data: session } = useSession();
+  const role = normalizeAdminRole((session?.user as any)?.role);
+  const isOperator = role === 'operator';
 
   const [data, setData] = useState<any | null>(null);
   const [loading, setLoading] = useState(true);
@@ -125,6 +163,13 @@ export default function AdminPengajuanDetailPage() {
     );
   }
 
+  const statusOptions = isOperator
+    ? STATUS_LIST.filter((st) => st.id !== 'disetujui')
+    : STATUS_LIST;
+  const latestCatatan = data.riwayat?.[0]?.catatan || undefined;
+  const waHref = `https://wa.me/${waNumber(data.noHp)}?text=${encodeURIComponent(
+    buildWaMessage(data, latestCatatan)
+  )}`;
   const riwayat = [...(data.riwayat || [])].sort(
     (a: any, b: any) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()
   );
@@ -151,6 +196,16 @@ export default function AdminPengajuanDetailPage() {
             <Printer className="h-4 w-4" />
             Cetak Surat
           </Link>
+          <a
+            href={waHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-emerald-700"
+            title="Kirim notifikasi status pengajuan ke WhatsApp pemohon"
+          >
+            <MessageCircle className="h-4 w-4" />
+            Kirim Notif WA
+          </a>
           <StatusBadge status={data.status} className="px-3 py-1.5 text-xs" />
         </div>
       </div>
@@ -434,8 +489,8 @@ export default function AdminPengajuanDetailPage() {
             <label className="mb-2 block text-xs font-semibold uppercase tracking-wider text-neg-ink-secondary">
               Pilih Status Terbaru
             </label>
-            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-5">
-              {STATUS_LIST.map((st) => (
+            <div className={`grid grid-cols-2 gap-2.5 ${isOperator ? 'sm:grid-cols-4' : 'sm:grid-cols-5'}`}>
+              {statusOptions.map((st) => (
                 <button
                   key={st.id}
                   type="button"
