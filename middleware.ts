@@ -64,9 +64,11 @@ export default async function middleware(req: NextRequest) {
     pathname.startsWith('/admin/konten') ||
     pathname.startsWith('/admin/halaman') ||
     pathname.startsWith('/admin/menu') ||
+    pathname.startsWith('/admin/perangkat-desa') ||
     pathname.startsWith('/api/admin/content') ||
     pathname.startsWith('/api/admin/pages') ||
-    pathname.startsWith('/api/admin/menu');
+    pathname.startsWith('/api/admin/menu') ||
+    pathname.startsWith('/api/admin/perangkat');
   if (needsContent && !canManageKonten(role)) {
     return deny('Konten hanya dapat dikelola Administrator atau Editor Konten.');
   }

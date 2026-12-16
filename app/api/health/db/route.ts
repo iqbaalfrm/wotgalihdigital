@@ -6,7 +6,7 @@ export const dynamic = 'force-dynamic';
 
 export async function GET() {
   try {
-    const [admin, berita, agenda, produkHukum, informasiPublik, layananSurat, pengajuan] =
+    const [admin, berita, agenda, produkHukum, informasiPublik, layananSurat, pengajuan, perangkatDesa] =
       await Promise.all([
         prisma.admin.count(),
         prisma.berita.count(),
@@ -15,6 +15,7 @@ export async function GET() {
         prisma.informasiPublik.count(),
         prisma.layananSurat.count(),
         prisma.pengajuan.count(),
+        prisma.perangkatDesa.count(),
       ]);
 
     return NextResponse.json({
@@ -29,6 +30,7 @@ export async function GET() {
         informasiPublik,
         layananSurat,
         pengajuan,
+        perangkatDesa,
       },
     });
   } catch (error: any) {

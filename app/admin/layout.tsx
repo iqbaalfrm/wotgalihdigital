@@ -72,23 +72,49 @@ function AdminLayoutInner({ children }: { children: React.ReactNode }) {
               } as NavItem,
             ]
           : []),
+        ...(canManageKonten(role)
+          ? [
+              { href: '/admin/perangkat-desa', label: 'Perangkat Desa', icon: Users } as NavItem,
+              { href: '/admin/menu', label: 'Menu Navigasi', icon: Menu } as NavItem,
+            ]
+          : []),
       ],
     },
   ];
 
   if (canManageKonten(role)) {
     const pageGroups = Array.from(new Set(EDITABLE_PAGES.map((p) => p.group)));
-    groups.push({
-      label: 'Daftar Halaman',
-      subgroups: pageGroups.map((group) => ({
-        label: group,
-        items: EDITABLE_PAGES.filter((p) => p.group === group).map((p) => ({
-          href: `/admin/halaman/${p.slug}`,
-          label: p.label,
-        })),
+    const subgroups = pageGroups.map((group) => ({
+      label: group,
+      items: EDITABLE_PAGES.filter((p) => p.group === group).map((p) => ({
+        href: `/admin/halaman/${p.slug}`,
+        label: p.label,
       })),
+    }));
+    // Berita Desa & PPID mengarah ke modul konten yang sesuai
+    const withContent = subgroups.flatMap((sg) => {
+      if (sg.label === 'Pemerintah Desa') {
+        return [
+          sg,
+          {
+            label: 'Berita Desa',
+            items: [
+              { href: '/admin/konten/berita', label: 'Berita Desa' },
+              { href: '/admin/konten/agenda', label: 'Agenda' },
+            ],
+          },
+          {
+            label: 'PPID',
+            items: [
+              { href: '/admin/konten/produk-hukum', label: 'Produk Hukum' },
+              { href: '/admin/konten/informasi-publik', label: 'Informasi Publik' },
+            ],
+          },
+        ];
+      }
+      return [sg];
     });
-
+    groups.push({ label: 'Daftar Halaman', subgroups: withContent });
   }
 
   if (canManageUsers(role)) {

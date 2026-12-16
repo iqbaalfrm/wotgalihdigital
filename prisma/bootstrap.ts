@@ -1,17 +1,19 @@
 import { PrismaClient } from '@prisma/client';
 import { execSync } from 'node:child_process';
 import bcrypt from 'bcryptjs';
+import { PERANGKAT_DEFAULT } from '../lib/perangkat-default';
 
 const prisma = new PrismaClient();
 
 async function main() {
-  const [admin, berita, agenda, produk, info, pengajuan] = await Promise.all([
+  const [admin, berita, agenda, produk, info, pengajuan, perangkat] = await Promise.all([
     prisma.admin.count(),
     prisma.berita.count(),
     prisma.agenda.count(),
     prisma.produkHukum.count(),
     prisma.informasiPublik.count(),
     prisma.pengajuan.count(),
+    prisma.perangkatDesa.count(),
   ]);
 
   const totallyEmpty =
@@ -25,7 +27,15 @@ async function main() {
   if (totallyEmpty) {
     console.log('[bootstrap] Database kosong — menjalankan seed awal...');
     execSync('npx tsx prisma/seed.ts', { stdio: 'inherit', env: process.env });
+    if (perangkat === 0) {
+      await prisma.perangkatDesa.createMany({ data: PERANGKAT_DEFAULT });
+    }
     return;
+  }
+
+  if (perangkat === 0) {
+    await prisma.perangkatDesa.createMany({ data: PERANGKAT_DEFAULT });
+    console.log('[bootstrap] Data perangkat desa bawaan dibuat.');
   }
 
   if (admin === 0) {

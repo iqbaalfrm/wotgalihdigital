@@ -269,3 +269,53 @@ export function buildBeritaDetailHtml(
 }
 
 export { formatDateParts, esc as escapeHtml };
+
+export type PerangkatPublic = {
+  id: string;
+  nama: string;
+  jabatan: string;
+  fotoUrl: string | null;
+  urutan: number;
+  aktif: boolean;
+};
+
+export async function getPerangkatDesa(): Promise<PerangkatPublic[]> {
+  return safeQuery(
+    prisma.perangkatDesa.findMany({
+      where: { aktif: true },
+      orderBy: [{ urutan: 'asc' }, { createdAt: 'asc' }],
+    }) as Promise<PerangkatPublic[]>,
+    [],
+    'public-perangkat-desa'
+  );
+}
+
+export function applyPerangkatToHome(html: string, staff: PerangkatPublic[]): string {
+  if (staff.length === 0) return html;
+  const inner = staff
+    .map((person, i) => {
+      const photo =
+        (person.fotoUrl || '').trim() ||
+        `/neg/theme/avatar/aparatur-${(i % 8) + 1}.svg`;
+      return `<div class="list-team team-status-storing" data-staffID="${i + 1}">
+                    <div class="circle-team">
+                        <img
+                            src="${esc(photo)}"
+                            loading="lazy"
+                            alt="${esc(person.nama)}"
+                            class="team-pic"
+                        />
+                        <div class="team-circle-stats" id="staff-status-desktop-${i + 1}"></div>
+                    </div>
+                    <div class="list-team-name">${esc(person.nama)}</div>
+                    <p class="team-p">${esc(person.jabatan)}</p>
+                </div>`;
+    })
+    .join('\n');
+  return replaceInner(
+    html,
+    '<div class="ng-team-track ng-reveal" id="ngTeamTrack"',
+    'div',
+    inner
+  );
+}
