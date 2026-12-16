@@ -20,6 +20,7 @@ import {
   X,
 } from 'lucide-react';
 import { Providers } from '@/components/Providers';
+import { EDITABLE_PAGES } from '@/lib/page-content';
 import {
   ROLE_META,
   canManageKonten,
@@ -28,8 +29,12 @@ import {
   normalizeAdminRole,
 } from '@/lib/roles';
 
-type NavItem = { href: string; label: string; icon: React.ComponentType<{ className?: string }> };
-type NavGroup = { label: string; items: NavItem[] };
+type NavItem = { href: string; label: string; icon?: React.ComponentType<{ className?: string }> };
+type NavGroup = {
+  label: string;
+  items?: NavItem[];
+  subgroups?: { label: string; items: NavItem[] }[];
+};
 
 function initials(name?: string | null) {
   const parts = String(name || 'Admin')
@@ -76,6 +81,17 @@ function AdminLayoutInner({ children }: { children: React.ReactNode }) {
   ];
 
   if (canManageKonten(role)) {
+    const pageGroups = Array.from(new Set(EDITABLE_PAGES.map((p) => p.group)));
+    groups.push({
+      label: 'Daftar Halaman',
+      subgroups: pageGroups.map((group) => ({
+        label: group,
+        items: EDITABLE_PAGES.filter((p) => p.group === group).map((p) => ({
+          href: `/admin/halaman/${p.slug}`,
+          label: p.label,
+        })),
+      })),
+    });
     groups.push({
       label: 'Konten Website',
       items: [
@@ -87,7 +103,6 @@ function AdminLayoutInner({ children }: { children: React.ReactNode }) {
           label: 'Informasi Publik',
           icon: FolderOpen,
         },
-        { href: '/admin/halaman', label: 'Halaman Website', icon: FileText },
         { href: '/admin/menu', label: 'Menu Navigasi', icon: Menu },
       ],
     });
@@ -122,7 +137,7 @@ function AdminLayoutInner({ children }: { children: React.ReactNode }) {
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
-        <div>
+        <div className="min-h-0 flex-1 overflow-y-auto">
           <div className="flex h-16 items-center justify-between border-b border-neg-ink/[0.07] px-5">
             <Link href="/admin" className="flex items-center gap-3">
               <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-brand-100 bg-brand-50">
@@ -158,7 +173,7 @@ function AdminLayoutInner({ children }: { children: React.ReactNode }) {
                 <p className="px-3 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-neg-ink-muted/70">
                   {group.label}
                 </p>
-                {group.items.map((item) => {
+                {group.items?.map((item) => {
                   const Icon = item.icon;
                   const isActive =
                     item.href === '/admin'
@@ -174,15 +189,42 @@ function AdminLayoutInner({ children }: { children: React.ReactNode }) {
                           : 'font-medium text-neg-ink-secondary hover:bg-neg-surface-alt hover:text-neg-ink'
                       }`}
                     >
-                      <Icon
-                        className={`h-5 w-5 shrink-0 ${
-                          isActive ? 'text-brand-600' : 'text-neg-ink-muted/70'
-                        }`}
-                      />
+                      {Icon ? (
+                        <Icon
+                          className={`h-5 w-5 shrink-0 ${
+                            isActive ? 'text-brand-600' : 'text-neg-ink-muted/70'
+                          }`}
+                        />
+                      ) : null}
                       <span>{item.label}</span>
                     </Link>
                   );
                 })}
+                {group.subgroups?.map((sub) => (
+                  <div key={sub.label} className="pt-1">
+                    <p className="px-3 pb-1 pt-1.5 text-[10px] font-semibold uppercase tracking-wider text-neg-ink-muted/70">
+                      {sub.label}
+                    </p>
+                    <div className="space-y-0.5">
+                      {sub.items.map((item) => {
+                        const isActive = pathname === item.href;
+                        return (
+                          <Link
+                            key={item.href}
+                            href={item.href}
+                            className={`flex items-center rounded-xl px-3.5 py-2 pl-7 text-xs transition ${
+                              isActive
+                                ? 'bg-brand-50 font-semibold text-brand-700 shadow-sm'
+                                : 'font-medium text-neg-ink-secondary hover:bg-neg-surface-alt hover:text-neg-ink'
+                            }`}
+                          >
+                            <span className="truncate">{item.label}</span>
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ))}
               </div>
             ))}
           </nav>
