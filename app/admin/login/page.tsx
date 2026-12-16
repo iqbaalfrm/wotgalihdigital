@@ -5,21 +5,21 @@ import { signIn } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import {
-  Anchor,
-  Lock,
-  User,
-  LogIn,
   AlertCircle,
+  ArrowRight,
+  Eye,
+  EyeOff,
+  Lock,
   ShieldCheck,
-  CheckCircle2,
+  User,
 } from 'lucide-react';
-import { Button } from '@/components/ui/Button';
-import { Input } from '@/components/ui/Input';
+import { AdminButton, AdminInput } from '@/components/admin/ui';
 
 export default function AdminLoginPage() {
   const router = useRouter();
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -45,7 +45,7 @@ export default function AdminLoginPage() {
         router.push('/admin');
         router.refresh();
       }
-    } catch (err) {
+    } catch {
       setError('Terjadi kesalahan koneksi sistem auth.');
     } finally {
       setLoading(false);
@@ -53,145 +53,130 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="grid min-h-screen bg-sand-light lg:grid-cols-2">
-      <aside className="relative flex flex-col justify-between overflow-hidden bg-ocean-dark p-8 text-sand sm:p-12 lg:p-16">
-        <div className="absolute inset-0 bg-wave-pattern opacity-15" />
-        <div className="relative">
-          <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-lg border border-ochre-bright/40 bg-ochre-bright/15 text-ochre-bright">
-              <Anchor className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
-            </div>
-            <div>
-              <p className="font-serif text-lg font-semibold text-sand">
-                Desa Wotgalih
-              </p>
-              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-ochre-bright">
-                Panel Perangkat Desa
-              </p>
-            </div>
-          </div>
-        </div>
+    <div className="relative flex min-h-screen flex-col justify-center items-center overflow-hidden bg-slate-50 px-4 py-12 font-admin">
+      {/* Background grid + glow accents */}
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle,rgba(37,99,235,0.08)_1px,transparent_1px)] [background-size:32px_32px]" />
+      <div className="pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full bg-brand-500/10 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-32 -right-32 h-96 w-96 rounded-full bg-brand-600/10 blur-3xl" />
 
-        <div className="relative max-w-md py-12">
-          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-ochre-bright">
-            Sistem Persuratan Digital
-          </p>
-          <h1 className="mt-4 font-serif text-4xl font-semibold leading-tight text-sand sm:text-5xl">
-            Kelola permohonan warga dengan tenang.
-          </h1>
-          <p className="mt-4 text-sm leading-relaxed text-sand-dark/80">
-            Verifikasi berkas, perbarui status, dan cetak surat dari satu panel
-            yang sederhana.
-          </p>
-          <ul className="mt-8 space-y-3 text-xs text-sand-dark/80">
-            {[
-              'Verifikasi berkas dan riwayat status',
-              'Cetak surat siap tanda tangan',
-              'Kelola akun dan keamanan panel',
-            ].map((item) => (
-              <li key={item} className="flex items-center gap-2">
-                <CheckCircle2
-                  className="h-4 w-4 shrink-0 text-ochre-bright"
-                  strokeWidth={1.5}
-                  aria-hidden="true"
-                />
-                {item}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <p className="relative font-mono text-[10px] text-sand-dark/60">
-          Kec. Jatinegara · Kab. Tegal · Jawa Tengah
-        </p>
-      </aside>
-
-      <main className="flex items-center justify-center p-6 sm:p-12">
-        <div className="w-full max-w-md">
-          <div className="mb-6">
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-ocean-mid">
-              Akses Terbatas
-            </p>
-            <h2 className="mt-2 font-serif text-3xl font-semibold text-ocean-dark">
-              Masuk ke panel
-            </h2>
-            <p className="mt-2 text-sm text-ocean-mid">
-              Gunakan kredensial resmi perangkat desa yang terdaftar.
-            </p>
-          </div>
-
-          <div className="rounded-xl border border-ocean-mid/15 bg-white p-6 sm:p-8">
-            {error && (
-              <div className="mb-5 flex items-start gap-2 rounded-lg border border-coral/30 bg-coral-soft p-3 text-xs font-medium text-coral">
-                <AlertCircle
-                  className="mt-0.5 h-4 w-4 shrink-0"
-                  aria-hidden="true"
-                />
-                <span>{error}</span>
-              </div>
-            )}
-
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <Input
-                label="Username Admin"
-                name="username"
-                placeholder="Masukkan username"
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-                required
-                autoComplete="username"
-                leftIcon={<User className="h-4 w-4" />}
+      <div className="relative z-10 w-full max-w-md">
+        <div className="mb-8 text-center">
+          <div className="mb-3 inline-flex items-center justify-center gap-3">
+            <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-brand-100 bg-white shadow-lg shadow-brand-600/15 ring-4 ring-brand-100">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/neg/theme/logo-kab-tegal.svg"
+                alt="Lambang Kabupaten Tegal"
+                className="h-8 w-8 object-contain"
               />
+            </span>
+            <span className="text-left">
+              <span className="block text-2xl font-bold leading-none tracking-tight text-slate-900">
+                Wotgalih
+              </span>
+              <span className="mt-1 block text-xs font-semibold uppercase tracking-wider text-brand-600">
+                Web Admin Desa
+              </span>
+            </span>
+          </div>
+          <h1 className="mt-4 text-2xl font-bold tracking-tight text-slate-900">
+            Masuk ke Panel Admin
+          </h1>
+          <p className="mt-1 text-sm text-slate-500">
+            Pemerintah Desa Wotgalih &bull; Kecamatan Jatinegara, Kabupaten Tegal
+          </p>
+        </div>
 
-              <Input
-                label="Password"
+        <div className="rounded-2xl border border-slate-200/80 bg-white/90 p-8 shadow-xl shadow-slate-200/50 backdrop-blur-md sm:p-10">
+          {error ? (
+            <div
+              role="alert"
+              className="mb-6 flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700"
+            >
+              <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-red-500" aria-hidden="true" />
+              <div className="flex-1">
+                <p className="font-semibold">Gagal masuk</p>
+                <p className="mt-0.5 text-xs text-red-600">{error}</p>
+              </div>
+            </div>
+          ) : null}
+
+          <form onSubmit={handleSubmit} className="space-y-5">
+            <AdminInput
+              id="username"
+              name="username"
+              label="Username Admin"
+              placeholder="Masukkan username"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              required
+              autoComplete="username"
+              leftIcon={<User className="h-4 w-4" />}
+            />
+
+            <div className="relative">
+              <AdminInput
+                id="password"
                 name="password"
-                type="password"
-                placeholder="Masukkan password"
+                type={showPassword ? 'text' : 'password'}
+                label="Kata Sandi"
+                placeholder="••••••••"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
                 autoComplete="current-password"
                 leftIcon={<Lock className="h-4 w-4" />}
+                className="pr-11"
               />
-
-              <Button
-                type="submit"
-                size="lg"
-                variant="primary"
-                isLoading={loading}
-                leftIcon={<LogIn className="h-4 w-4" />}
-                className="w-full"
+              <button
+                type="button"
+                onClick={() => setShowPassword((v) => !v)}
+                className="absolute right-3 top-[34px] rounded-lg p-1 text-slate-400 transition hover:text-slate-600"
+                aria-label={showPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'}
+                title="Tampilkan/Sembunyikan Kata Sandi"
               >
-                Masuk ke Dashboard
-              </Button>
-            </form>
-
-            <div className="mt-5 flex items-center gap-2 border-t border-ocean-mid/10 pt-4 text-[11px] text-ocean-mid">
-              <ShieldCheck className="h-3.5 w-3.5 text-ochre" aria-hidden="true" />
-              Sesi dilindungi dan dibatasi untuk perangkat desa.
+                {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+              </button>
             </div>
 
-            {process.env.NODE_ENV !== 'production' && (
-              <div className="mt-4 rounded-lg border border-ochre/30 bg-sand p-3 text-center">
-                <p className="text-[10px] font-medium text-ocean-mid">
-                  Akun demo (seed):
-                </p>
-                <p className="mt-1 font-mono text-xs text-ocean-dark">
-                  admin / admin123
-                </p>
-              </div>
-            )}
+            <AdminButton
+              type="submit"
+              size="lg"
+              isLoading={loading}
+              rightIcon={<ArrowRight className="h-4 w-4" />}
+              className="w-full py-3.5 shadow-lg shadow-brand-600/30 hover:shadow-brand-600/40"
+            >
+              {loading ? 'Memproses...' : 'Masuk ke Dashboard'}
+            </AdminButton>
+          </form>
+
+          <div className="mt-6 flex items-center gap-2 border-t border-slate-100 pt-4 text-[11px] text-slate-500">
+            <ShieldCheck className="h-4 w-4 text-brand-600" aria-hidden="true" />
+            Sesi dilindungi. Akses hanya untuk perangkat desa yang terdaftar.
           </div>
 
+          {process.env.NODE_ENV !== 'production' ? (
+            <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-3 text-center text-xs text-slate-600">
+              Akun demo (seed):{' '}
+              <span className="font-mono font-semibold text-slate-800">admin / admin123</span>
+            </div>
+          ) : null}
+        </div>
+
+        <div className="mt-6 text-center">
           <Link
             href="/"
-            className="mt-6 inline-flex items-center gap-1 text-xs text-ocean-mid transition-colors hover:text-ochre"
+            className="text-xs text-slate-500 transition hover:text-brand-600 hover:underline"
           >
-            ← Kembali ke halaman utama desa
+            &larr; Kembali ke halaman utama desa
           </Link>
         </div>
-      </main>
+      </div>
+
+      <footer className="relative z-10 mt-8 text-center text-xs text-slate-400">
+        &copy; {new Date().getFullYear()} <strong>Desa Wotgalih</strong> &bull; Panel Admin Desa.
+        Hak Cipta Dilindungi.
+      </footer>
     </div>
   );
 }

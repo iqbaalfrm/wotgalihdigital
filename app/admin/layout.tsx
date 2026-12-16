@@ -1,22 +1,23 @@
 'use client';
 
-import React from 'react';
+import '@fontsource-variable/plus-jakarta-sans';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { signOut, useSession } from 'next-auth/react';
 import {
-  Anchor,
-  LayoutDashboard,
-  FileText,
-  LogOut,
-  User,
-  Globe,
-  Settings,
-  Newspaper,
   CalendarDays,
-  Scale,
+  ExternalLink,
+  FileText,
   FolderOpen,
+  LayoutDashboard,
+  LogOut,
+  Menu,
+  Newspaper,
+  Scale,
+  Settings,
   Users,
+  X,
 } from 'lucide-react';
 import { Providers } from '@/components/Providers';
 import {
@@ -27,9 +28,25 @@ import {
   normalizeAdminRole,
 } from '@/lib/roles';
 
+type NavItem = { href: string; label: string; icon: React.ComponentType<{ className?: string }> };
+type NavGroup = { label: string; items: NavItem[] };
+
+function initials(name?: string | null) {
+  const parts = String(name || 'Admin')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+  return (parts[0]?.[0] || 'A').toUpperCase() + (parts[1]?.[0] || '').toUpperCase();
+}
+
 function AdminLayoutInner({ children }: { children: React.ReactNode }) {
   const { data: session } = useSession();
   const pathname = usePathname();
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  useEffect(() => {
+    setSidebarOpen(false);
+  }, [pathname]);
 
   // Halaman login dan cetak surat tidak memakai shell sidebar admin.
   if (pathname === '/admin/login' || pathname?.endsWith('/cetak')) {
@@ -37,112 +54,215 @@ function AdminLayoutInner({ children }: { children: React.ReactNode }) {
   }
 
   const role = normalizeAdminRole((session?.user as any)?.role);
-  const roleLabel = ROLE_META[role].label;
+  const roleMeta = ROLE_META[role];
+  const userName = session?.user?.name || 'Perangkat Desa';
 
-  const adminNav = [
-    { href: '/admin', label: 'Ringkasan Dashboard', icon: LayoutDashboard },
-    ...(canManagePengajuan(role)
-      ? [{ href: '/admin/pengajuan', label: 'Kelola Pengajuan Surat', icon: FileText }]
-      : []),
-    ...(canManageKonten(role)
-      ? [
-          { href: '/admin/konten/berita', label: 'Berita', icon: Newspaper },
-          { href: '/admin/konten/agenda', label: 'Agenda', icon: CalendarDays },
-          { href: '/admin/konten/produk-hukum', label: 'Produk Hukum', icon: Scale },
-          {
-            href: '/admin/konten/informasi-publik',
-            label: 'Informasi Publik',
-            icon: FolderOpen,
-          },
-        ]
-      : []),
-    ...(canManageUsers(role)
-      ? [{ href: '/admin/pengguna', label: 'Pengguna & Role', icon: Users }]
-      : []),
-    { href: '/admin/pengaturan', label: 'Pengaturan Akun', icon: Settings },
+  const groups: NavGroup[] = [
+    {
+      label: 'Menu Utama',
+      items: [
+        { href: '/admin', label: 'Dashboard', icon: LayoutDashboard },
+        ...(canManagePengajuan(role)
+          ? [
+              {
+                href: '/admin/pengajuan',
+                label: 'Kelola Pengajuan Surat',
+                icon: FileText,
+              } as NavItem,
+            ]
+          : []),
+      ],
+    },
   ];
 
+  if (canManageKonten(role)) {
+    groups.push({
+      label: 'Konten Website',
+      items: [
+        { href: '/admin/konten/berita', label: 'Berita', icon: Newspaper },
+        { href: '/admin/konten/agenda', label: 'Agenda', icon: CalendarDays },
+        { href: '/admin/konten/produk-hukum', label: 'Produk Hukum', icon: Scale },
+        {
+          href: '/admin/konten/informasi-publik',
+          label: 'Informasi Publik',
+          icon: FolderOpen,
+        },
+      ],
+    });
+  }
+
+  if (canManageUsers(role)) {
+    groups.push({
+      label: 'Administrasi',
+      items: [{ href: '/admin/pengguna', label: 'Pengguna & Role', icon: Users }],
+    });
+  }
+
+  groups.push({
+    label: 'Akun',
+    items: [{ href: '/admin/pengaturan', label: 'Pengaturan Akun', icon: Settings }],
+  });
 
   return (
-    <div className="min-h-screen bg-sand-light flex flex-col md:flex-row font-sans">
-      {/* Sidebar Admin */}
-      <aside className="flex w-full shrink-0 flex-col justify-between overflow-y-auto border-r border-ocean-mid/30 bg-ocean-dark text-sand md:w-64">
-        <div className="p-6 space-y-8">
-          {/* Brand */}
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-ochre-bright/15 border border-ochre-bright/40 flex items-center justify-center text-ochre-bright">
-              <Anchor className="w-5 h-5" />
-            </div>
-            <div>
-              <h2 className="font-serif font-bold text-base text-sand tracking-tight">
-                ADMIN WOTGALIH
-              </h2>
-              <p className="text-[10px] text-sand-dark/70 font-mono">Panel Perangkat Desa</p>
-            </div>
+    <div className="flex min-h-screen bg-slate-50 font-admin text-slate-800 selection:bg-brand-500 selection:text-white">
+      {/* Mobile backdrop */}
+      {sidebarOpen ? (
+        <div
+          className="fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-[2px] lg:hidden"
+          onClick={() => setSidebarOpen(false)}
+          aria-hidden="true"
+        />
+      ) : null}
+
+      {/* Sidebar */}
+      <aside
+        className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col justify-between border-r border-slate-200 bg-white transition-transform duration-300 ease-in-out lg:translate-x-0 ${
+          sidebarOpen ? 'translate-x-0' : '-translate-x-full'
+        }`}
+      >
+        <div>
+          <div className="flex h-16 items-center justify-between border-b border-slate-100 px-5">
+            <Link href="/admin" className="flex items-center gap-3">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-brand-100 bg-brand-50">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/neg/theme/logo-kab-tegal.svg"
+                  alt="Lambang Kabupaten Tegal"
+                  className="h-7 w-7 object-contain"
+                />
+              </span>
+              <span>
+                <span className="block text-base font-bold leading-none tracking-tight text-slate-900">
+                  Wotgalih
+                </span>
+                <span className="mt-1 block text-[10px] font-semibold uppercase tracking-wider text-brand-600">
+                  Web Admin Desa
+                </span>
+              </span>
+            </Link>
+            <button
+              type="button"
+              onClick={() => setSidebarOpen(false)}
+              className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600 lg:hidden"
+              aria-label="Tutup menu"
+            >
+              <X className="h-5 w-5" />
+            </button>
           </div>
 
-          {/* Nav Links */}
-          <nav className="space-y-1.5">
-            {adminNav.map((item) => {
-              const Icon = item.icon;
-              const isActive =
-                item.href === '/admin'
-                  ? pathname === '/admin'
-                  : pathname?.startsWith(item.href);
-
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={`flex items-center gap-3 px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
-                    isActive
-                      ? 'bg-ocean-mid text-white shadow-sm'
-                      : 'text-sand-dark/80 hover:text-white hover:bg-ocean-mid/40'
-                  }`}
-                >
-                  <Icon className="w-4 h-4 text-ochre-bright" />
-                  {item.label}
-                </Link>
-              );
-            })}
+          <nav className="space-y-5 p-4">
+            {groups.map((group) => (
+              <div key={group.label} className="space-y-1">
+                <p className="px-3 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                  {group.label}
+                </p>
+                {group.items.map((item) => {
+                  const Icon = item.icon;
+                  const isActive =
+                    item.href === '/admin'
+                      ? pathname === '/admin'
+                      : pathname?.startsWith(item.href);
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm transition ${
+                        isActive
+                          ? 'border-r-4 border-brand-600 bg-brand-50 font-semibold text-brand-700 shadow-sm'
+                          : 'font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+                      }`}
+                    >
+                      <Icon
+                        className={`h-5 w-5 shrink-0 ${
+                          isActive ? 'text-brand-600' : 'text-slate-400'
+                        }`}
+                      />
+                      <span>{item.label}</span>
+                    </Link>
+                  );
+                })}
+              </div>
+            ))}
           </nav>
         </div>
 
-        {/* User Info & Actions */}
-        <div className="p-6 border-t border-ocean-mid/20 space-y-4">
-          <div className="flex items-center gap-3 bg-ocean-mid/30 p-3 rounded-xl border border-ocean-mid/40">
-            <div className="w-8 h-8 rounded-full bg-ochre-bright/15 text-ochre-bright flex items-center justify-center font-bold text-xs">
-              <User className="w-4 h-4" />
+        <div className="border-t border-slate-100 bg-slate-50/60 p-4">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex min-w-0 items-center gap-3">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-600 text-xs font-bold text-white shadow-xs">
+                {initials(userName)}
+              </span>
+              <div className="min-w-0">
+                <p className="truncate text-xs font-bold text-slate-900">{userName}</p>
+                <p className="truncate text-[10px] text-slate-500">{roleMeta.shortLabel}</p>
+              </div>
             </div>
-            <div className="flex-1 min-w-0">
-              <p className="text-xs font-bold text-sand truncate">{session?.user?.name || 'Perangkat Desa'}</p>
-              <p className="text-[10px] text-ochre-bright font-mono truncate">{roleLabel}</p>
-            </div>
-          </div>
-
-          <div className="space-y-1 pt-1">
-            <Link
-              href="/"
-              target="_blank"
-              className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs text-sand-dark/80 hover:text-white hover:bg-ocean-mid/30 transition-colors"
-            >
-              <Globe className="w-4 h-4 text-ochre-bright" />
-              <span>Lihat Web Publik</span>
-            </Link>
-
             <button
+              type="button"
               onClick={() => signOut({ callbackUrl: '/admin/login' })}
-              className="flex items-center gap-2 w-full px-3 py-2 rounded-xl text-xs text-coral hover:bg-coral-soft transition-colors font-semibold"
+              className="rounded-lg p-2 text-slate-400 transition hover:bg-red-50 hover:text-red-600"
+              aria-label="Keluar dari panel"
+              title="Keluar / Logout"
             >
-              <LogOut className="w-4 h-4" />
-              <span>Keluar (Logout)</span>
+              <LogOut className="h-4 w-4" />
             </button>
           </div>
         </div>
       </aside>
 
-      {/* Main Content Area */}
-      <main className="flex-1 p-4 sm:p-8 overflow-y-auto">{children}</main>
+      {/* Main */}
+      <div className="flex min-w-0 flex-1 flex-col lg:pl-64">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-slate-200 bg-white px-4 shadow-xs sm:px-6 lg:px-8">
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => setSidebarOpen(true)}
+              className="rounded-lg p-2 text-slate-600 hover:bg-slate-100 focus:outline-none lg:hidden"
+              aria-label="Buka menu"
+            >
+              <Menu className="h-5 w-5" />
+            </button>
+            <div className="hidden sm:block">
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                Panel Admin
+              </p>
+              <p className="text-xs font-semibold text-slate-700">Desa Wotgalih</p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2 sm:gap-3">
+            <Link
+              href="/"
+              target="_blank"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-50 hover:text-brand-700"
+            >
+              <ExternalLink className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Lihat Website</span>
+            </Link>
+            <div className="hidden h-6 w-px bg-slate-200 sm:block" />
+            <div className="flex items-center gap-2">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-100 text-xs font-bold text-brand-700">
+                {initials(userName)}
+              </span>
+              <div className="hidden md:block">
+                <p className="max-w-[150px] truncate text-xs font-semibold leading-tight text-slate-800">
+                  {userName}
+                </p>
+                <p className="text-[10px] leading-tight text-slate-500">{roleMeta.label}</p>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <main className="flex-1 space-y-6 p-4 sm:p-6 lg:p-8">
+          <div className="mx-auto w-full max-w-7xl">{children}</div>
+        </main>
+
+        <footer className="border-t border-slate-200 bg-white px-6 py-4 text-center text-xs text-slate-400">
+          &copy; {new Date().getFullYear()} <strong>Desa Wotgalih</strong> &bull; Panel
+          Admin Desa. Hak Cipta Dilindungi.
+        </footer>
+      </div>
     </div>
   );
 }

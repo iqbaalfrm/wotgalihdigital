@@ -3,27 +3,23 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
+import { ArrowLeft, Pencil, Plus, Save, Search, Trash2, X } from 'lucide-react';
 import {
-  ArrowLeft,
-  Pencil,
-  Plus,
-  Save,
-  Search,
-  Trash2,
-  X,
-} from 'lucide-react';
-import { Button } from '@/components/ui/Button';
-import { Input } from '@/components/ui/Input';
+  AdminAlert,
+  AdminButton,
+  AdminCard,
+  AdminInput,
+  AdminSelect,
+  AdminTextarea,
+  EmptyState,
+  PageHeader,
+} from '@/components/admin/ui';
 import {
   CONTENT_TYPES,
   isContentType,
   type ContentTypeConfig,
 } from '@/lib/content-config';
-import {
-  formatDateId,
-  toDateInput,
-  toDateTimeLocal,
-} from '@/lib/content';
+import { formatDateId, toDateInput, toDateTimeLocal } from '@/lib/content';
 
 type Values = Record<string, any>;
 
@@ -39,13 +35,9 @@ function editValues(config: ContentTypeConfig, item: Values): Values {
   const values: Values = {};
   for (const field of config.fields) {
     const raw = item[field.name];
-    if (field.type === 'datetime-local') {
-      values[field.name] = toDateTimeLocal(raw);
-    } else if (field.type === 'date') {
-      values[field.name] = toDateInput(raw);
-    } else {
-      values[field.name] = raw ?? '';
-    }
+    if (field.type === 'datetime-local') values[field.name] = toDateTimeLocal(raw);
+    else if (field.type === 'date') values[field.name] = toDateInput(raw);
+    else values[field.name] = raw ?? '';
   }
   return values;
 }
@@ -69,19 +61,14 @@ export default function AdminContentPage() {
     if (!config) return;
     setLoading(true);
     setError(null);
-
     try {
       const search = new URLSearchParams();
       if (query.trim()) search.set('q', query.trim());
       const res = await fetch(`${config.endpoint}?${search.toString()}`);
       const json = await res.json();
-
-      if (!res.ok || !json.success) {
-        setError(json.error || 'Gagal memuat konten.');
-      } else {
-        setData(json.data);
-      }
-    } catch (err) {
+      if (!res.ok || !json.success) setError(json.error || 'Gagal memuat konten.');
+      else setData(json.data);
+    } catch {
       setError('Terjadi gangguan koneksi.');
     } finally {
       setLoading(false);
@@ -97,6 +84,7 @@ export default function AdminContentPage() {
     setEditingId(null);
     setValues(initialValues(config));
     setMessage(null);
+    setError(null);
     setShowForm(true);
   };
 
@@ -105,6 +93,7 @@ export default function AdminContentPage() {
     setEditingId(item.id);
     setValues(editValues(config, item));
     setMessage(null);
+    setError(null);
     setShowForm(true);
   };
 
@@ -123,27 +112,23 @@ export default function AdminContentPage() {
     if (!config) return;
     setSaving(true);
     setMessage(null);
-
+    setError(null);
     try {
-      const endpoint = editingId
-        ? `${config.endpoint}/${editingId}`
-        : config.endpoint;
+      const endpoint = editingId ? `${config.endpoint}/${editingId}` : config.endpoint;
       const res = await fetch(endpoint, {
         method: editingId ? 'PATCH' : 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(values),
       });
       const json = await res.json();
-
       if (!res.ok || !json.success) {
         setError(json.error || 'Gagal menyimpan konten.');
         return;
       }
-
       closeForm();
       setMessage(json.message || 'Konten berhasil disimpan.');
       await load();
-    } catch (err) {
+    } catch {
       setError('Terjadi gangguan koneksi saat menyimpan.');
     } finally {
       setSaving(false);
@@ -152,14 +137,9 @@ export default function AdminContentPage() {
 
   const remove = async (id: string) => {
     if (!config) return;
-    if (!window.confirm('Hapus konten ini? Tindakan tidak dapat dibatalkan.')) {
-      return;
-    }
-
+    if (!window.confirm('Hapus konten ini? Tindakan tidak dapat dibatalkan.')) return;
     try {
-      const res = await fetch(`${config.endpoint}/${id}`, {
-        method: 'DELETE',
-      });
+      const res = await fetch(`${config.endpoint}/${id}`, { method: 'DELETE' });
       const json = await res.json();
       if (!res.ok || !json.success) {
         setError(json.error || 'Gagal menghapus konten.');
@@ -167,7 +147,7 @@ export default function AdminContentPage() {
       }
       setMessage('Konten berhasil dihapus.');
       await load();
-    } catch (err) {
+    } catch {
       setError('Terjadi gangguan koneksi saat menghapus.');
     }
   };
@@ -175,73 +155,58 @@ export default function AdminContentPage() {
   if (!config) {
     return (
       <div className="mx-auto max-w-xl space-y-4 py-12 text-center">
-        <p className="font-serif text-xl font-semibold text-ocean-dark">
+        <p className="font-admin text-xl font-semibold text-slate-900">
           Tipe konten tidak dikenal.
         </p>
-        <Link href="/admin">
-          <Button variant="outline" leftIcon={<ArrowLeft className="h-4 w-4" />}>
-            Kembali ke dashboard
-          </Button>
+        <Link
+          href="/admin"
+          className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          Kembali ke dashboard
         </Link>
       </div>
     );
   }
 
   const statusText = (item: Values) => {
-    if (config.statusField === 'publishedAt') {
-      return item.publishedAt ? 'Terbit' : 'Draft';
-    }
+    if (config.statusField === 'publishedAt') return item.publishedAt ? 'Terbit' : 'Draft';
     const value = config.statusField ? item[config.statusField] : null;
     return config.statusLabels?.[value] || value || '-';
   };
 
   const dateText = (item: Values) => {
     const value = config.dateField ? item[config.dateField] : null;
-    const withTime =
-      config.dateField === 'mulai' || config.dateField === 'publishedAt';
+    const withTime = config.dateField === 'mulai' || config.dateField === 'publishedAt';
     return formatDateId(value, withTime);
   };
 
   return (
-    <div className="mx-auto max-w-7xl space-y-6">
-      <header className="flex flex-col justify-between gap-4 border-b border-ocean-mid/10 pb-6 sm:flex-row sm:items-end">
-        <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-ocean-mid">
-            Konten Publik
-          </p>
-          <h1 className="mt-2 font-serif text-2xl font-semibold text-ocean-dark sm:text-3xl">
-            Kelola {config.label}
-          </h1>
-          <p className="mt-1 max-w-2xl text-xs text-ocean-mid sm:text-sm">
-            {config.description}
-          </p>
-        </div>
-        <Button onClick={openCreate} leftIcon={<Plus className="h-4 w-4" />}>
-          Tambah {config.singular}
-        </Button>
-      </header>
+    <div className="space-y-6">
+      <PageHeader
+        eyebrow="Konten Publik"
+        title={`Kelola ${config.label}`}
+        description={config.description}
+        actions={
+          <AdminButton onClick={openCreate} leftIcon={<Plus className="h-4 w-4" />}>
+            Tambah {config.singular}
+          </AdminButton>
+        }
+      />
 
-      {message && (
-        <div className="rounded-lg border border-sea-green/30 bg-sea-light p-3 text-xs font-medium text-sea-green">
-          {message}
-        </div>
-      )}
-      {error && (
-        <div className="rounded-lg border border-coral/30 bg-coral-soft p-3 text-xs font-medium text-coral">
-          {error}
-        </div>
-      )}
+      {message ? <AdminAlert type="success">{message}</AdminAlert> : null}
+      {error ? <AdminAlert type="error">{error}</AdminAlert> : null}
 
-      <div className="flex flex-col gap-3 rounded-xl border border-ocean-mid/15 bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
+      <AdminCard className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
         <form
           onSubmit={(event) => {
             event.preventDefault();
             load();
           }}
-          className="flex flex-1 gap-2"
+          className="flex flex-1 flex-col gap-2 sm:flex-row"
         >
           <div className="flex-1">
-            <Input
+            <AdminInput
               placeholder={`Cari ${config.label.toLowerCase()}...`}
               value={query}
               onChange={(event) => setQuery(event.target.value)}
@@ -249,72 +214,73 @@ export default function AdminContentPage() {
               aria-label={`Cari ${config.label}`}
             />
           </div>
-          <Button type="submit" variant="outline">
+          <AdminButton type="submit" variant="outline">
             Cari
-          </Button>
+          </AdminButton>
         </form>
-        <span className="text-xs text-ocean-mid">
-          {data.length} data ditampilkan
-        </span>
-      </div>
+        <span className="text-xs text-slate-500">{data.length} data ditampilkan</span>
+      </AdminCard>
 
-      <div className="overflow-hidden rounded-xl border border-ocean-mid/15 bg-white">
+      <AdminCard className="overflow-hidden">
         {loading ? (
-          <div className="p-6">
-            <div className="h-32 animate-pulse rounded-lg bg-sand" />
+          <div className="space-y-3 p-6">
+            <div className="h-12 animate-pulse rounded-xl bg-slate-100" />
+            <div className="h-12 animate-pulse rounded-xl bg-slate-100" />
+            <div className="h-12 animate-pulse rounded-xl bg-slate-100" />
           </div>
         ) : data.length === 0 ? (
-          <p className="p-10 text-center text-sm text-ocean-mid">
-            Belum ada {config.label.toLowerCase()}.
-          </p>
+          <EmptyState
+            title={`Belum ada ${config.label.toLowerCase()}`}
+            description={`Klik tombol "Tambah ${config.singular}" untuk membuat data baru.`}
+          />
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs sm:text-sm">
-              <thead className="border-b border-ocean-mid/10 bg-sand-light/60 font-mono text-[10px] uppercase tracking-wider text-ocean-mid">
-                <tr>
-                  <th className="px-4 py-3">Judul</th>
-                  <th className="px-4 py-3">Status</th>
-                  <th className="px-4 py-3">Tanggal</th>
-                  <th className="px-4 py-3 text-right">Aksi</th>
+            <table className="w-full border-collapse text-left">
+              <thead>
+                <tr className="border-b border-slate-100 bg-slate-50/70 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                  <th className="px-5 py-3.5 sm:px-6">Judul</th>
+                  <th className="px-5 py-3.5 sm:px-6">Status</th>
+                  <th className="px-5 py-3.5 sm:px-6">Tanggal</th>
+                  <th className="px-5 py-3.5 text-right sm:px-6">Aksi</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-ocean-mid/10">
+              <tbody className="divide-y divide-slate-100 text-xs font-medium text-slate-700">
                 {data.map((item) => (
-                  <tr key={item.id} className="hover:bg-sand-light/50">
-                    <td className="px-4 py-3">
-                      <p className="font-semibold text-ocean-dark">
+                  <tr key={item.id} className="transition hover:bg-slate-50/80">
+                    <td className="max-w-xl px-5 py-4 sm:px-6">
+                      <p className="truncate font-semibold text-slate-900">
                         {item[config.titleField]}
                       </p>
-                      <p className="mt-0.5 font-mono text-[10px] text-ocean-mid">
+                      <p className="mt-0.5 truncate font-mono text-[10px] text-slate-400">
                         {item.slug ? `/${item.slug}` : item.kategori}
                       </p>
                     </td>
-                    <td className="px-4 py-3">
-                      <span className="rounded-full border border-ocean-mid/20 bg-sand px-2 py-0.5 text-[10px] font-semibold text-ocean-dark">
+                    <td className="whitespace-nowrap px-5 py-4 sm:px-6">
+                      <span className="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-semibold text-slate-600">
                         {statusText(item)}
                       </span>
                     </td>
-                    <td className="whitespace-nowrap px-4 py-3 text-ocean-mid">
+                    <td className="whitespace-nowrap px-5 py-4 text-slate-500 sm:px-6">
                       {dateText(item)}
                     </td>
-                    <td className="px-4 py-3">
+                    <td className="whitespace-nowrap px-5 py-4 sm:px-6">
                       <div className="flex justify-end gap-2">
-                        <Button
+                        <AdminButton
                           variant="outline"
                           size="sm"
                           onClick={() => openEdit(item)}
                           leftIcon={<Pencil className="h-3.5 w-3.5" />}
                         >
                           Edit
-                        </Button>
-                        <Button
+                        </AdminButton>
+                        <AdminButton
                           variant="danger"
                           size="sm"
                           onClick={() => remove(item.id)}
                           leftIcon={<Trash2 className="h-3.5 w-3.5" />}
                         >
                           Hapus
-                        </Button>
+                        </AdminButton>
                       </div>
                     </td>
                   </tr>
@@ -323,17 +289,17 @@ export default function AdminContentPage() {
             </table>
           </div>
         )}
-      </div>
+      </AdminCard>
 
-      {showForm && (
-        <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-ocean-dark/50 p-4 backdrop-blur-sm">
-          <div className="my-8 w-full max-w-3xl rounded-xl border border-ocean-mid/20 bg-white p-6 shadow-xl">
-            <div className="mb-6 flex items-start justify-between gap-3 border-b border-ocean-mid/10 pb-4">
+      {showForm ? (
+        <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-slate-900/50 p-4 backdrop-blur-[2px]">
+          <div className="my-8 w-full max-w-3xl rounded-2xl border border-slate-200 bg-white p-6 shadow-xl sm:p-8">
+            <div className="mb-6 flex items-start justify-between gap-3 border-b border-slate-100 pb-4">
               <div>
-                <h2 className="font-serif text-xl font-semibold text-ocean-dark">
+                <h2 className="font-admin text-xl font-bold text-slate-900">
                   {editingId ? 'Edit' : 'Tambah'} {config.singular}
                 </h2>
-                <p className="text-xs text-ocean-mid">
+                <p className="mt-0.5 text-xs text-slate-500">
                   Lengkapi data di bawah, lalu simpan.
                 </p>
               </div>
@@ -341,102 +307,80 @@ export default function AdminContentPage() {
                 type="button"
                 onClick={closeForm}
                 aria-label="Tutup formulir"
-                className="rounded-md p-1.5 text-ocean-mid hover:bg-sand"
+                className="rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-600"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
-            <form onSubmit={save} className="space-y-4">
+            <form onSubmit={save} className="space-y-5">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                {config.fields.map((field) => (
-                  <div
-                    key={field.name}
-                    className={field.span === 2 ? 'sm:col-span-2' : ''}
-                  >
-                    {field.type === 'textarea' ? (
-                      <div className="space-y-1.5">
-                        <label
-                          htmlFor={`field-${field.name}`}
-                          className="block text-sm font-medium text-foreground"
-                        >
-                          {field.label}{' '}
-                          {field.required && (
-                            <span className="text-destructive">*</span>
-                          )}
-                        </label>
-                        <textarea
+                {config.fields.map((field) => {
+                  const common = {
+                    key: field.name,
+                    label: field.label + (field.required ? ' *' : ''),
+                  };
+                  return (
+                    <div key={field.name} className={field.span === 2 ? 'sm:col-span-2' : ''}>
+                      {field.type === 'textarea' ? (
+                        <AdminTextarea
                           id={`field-${field.name}`}
+                          name={field.name}
                           rows={field.name === 'konten' ? 10 : 4}
                           required={field.required}
+                          placeholder={field.placeholder}
                           value={values[field.name] || ''}
-                          onChange={(event) =>
-                            setValue(field.name, event.target.value)
-                          }
-                          className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                          onChange={(event) => setValue(field.name, event.target.value)}
+                          label={common.label}
                         />
-                      </div>
-                    ) : field.type === 'select' ? (
-                      <div className="space-y-1.5">
-                        <label
-                          htmlFor={`field-${field.name}`}
-                          className="block text-sm font-medium text-foreground"
-                        >
-                          {field.label}{' '}
-                          {field.required && (
-                            <span className="text-destructive">*</span>
-                          )}
-                        </label>
-                        <select
+                      ) : field.type === 'select' ? (
+                        <AdminSelect
                           id={`field-${field.name}`}
+                          name={field.name}
                           required={field.required}
                           value={values[field.name] || ''}
-                          onChange={(event) =>
-                            setValue(field.name, event.target.value)
-                          }
-                          className="h-11 w-full rounded-md border border-input bg-background px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                          onChange={(event) => setValue(field.name, event.target.value)}
+                          label={common.label}
                         >
                           {field.options?.map((option) => (
                             <option key={option.value} value={option.value}>
                               {option.label}
                             </option>
                           ))}
-                        </select>
-                      </div>
-                    ) : (
-                      <Input
-                        label={field.label}
-                        name={field.name}
-                        type={field.type}
-                        required={field.required}
-                        placeholder={field.placeholder}
-                        value={values[field.name] || ''}
-                        onChange={(event) =>
-                          setValue(field.name, event.target.value)
-                        }
-                      />
-                    )}
-                  </div>
-                ))}
+                        </AdminSelect>
+                      ) : (
+                        <AdminInput
+                          id={`field-${field.name}`}
+                          name={field.name}
+                          type={field.type}
+                          required={field.required}
+                          placeholder={field.placeholder}
+                          value={values[field.name] || ''}
+                          onChange={(event) => setValue(field.name, event.target.value)}
+                          label={common.label}
+                        />
+                      )}
+                    </div>
+                  );
+                })}
               </div>
 
-              <div className="flex flex-col gap-3 border-t border-ocean-mid/10 pt-4 sm:flex-row sm:justify-end">
-                <Button type="button" variant="outline" onClick={closeForm}>
+              <div className="flex flex-col justify-end gap-2 border-t border-slate-100 pt-4 sm:flex-row">
+                <AdminButton type="button" variant="outline" onClick={closeForm}>
                   Batal
-                </Button>
-                <Button
+                </AdminButton>
+                <AdminButton
                   type="submit"
                   isLoading={saving}
                   leftIcon={<Save className="h-4 w-4" />}
                 >
                   Simpan {config.singular}
-                </Button>
+                </AdminButton>
               </div>
             </form>
           </div>
         </div>
-      )}
+      ) : null}
     </div>
   );
 }
-

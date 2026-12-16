@@ -1,223 +1,434 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Inbox, TrendingUp } from 'lucide-react';
-import { Badge } from '@/components/ui/Badge';
-import { ButtonLink } from '@/components/ui/ButtonLink';
+import { useSession } from 'next-auth/react';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  CheckCircle2,
+  Clock,
+  FileText,
+  Inbox,
+  Loader2,
+  RefreshCw,
+  TrendingUp,
+  Users,
+} from 'lucide-react';
+import {
+  AdminButton,
+  AdminCard,
+  EmptyState,
+  StatusBadge,
+} from '@/components/admin/ui';
 import { getJenisSuratLabel } from '@/lib/surat-label';
+import {
+  canManageKonten,
+  canManagePengajuan,
+  normalizeAdminRole,
+} from '@/lib/roles';
+
+type Stats = {
+  total: number;
+  diajukan: number;
+  diproses: number;
+  disetujui: number;
+  ditolak: number;
+  selesai: number;
+};
+
+const EMPTY_STATS: Stats = {
+  total: 0,
+  diajukan: 0,
+  diproses: 0,
+  disetujui: 0,
+  ditolak: 0,
+  selesai: 0,
+};
 
 export default function AdminDashboardPage() {
-  const [stats, setStats] = useState({
-    total: 0,
-    diajukan: 0,
-    diproses: 0,
-    disetujui: 0,
-    ditolak: 0,
-    selesai: 0,
-  });
+  const { data: session } = useSession();
+  const role = normalizeAdminRole((session?.user as any)?.role);
+  const userName = session?.user?.name || 'Perangkat Desa';
+
+  const [stats, setStats] = useState<Stats>(EMPTY_STATS);
   const [recentList, setRecentList] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    async function loadData() {
-      try {
-        const res = await fetch('/api/admin/pengajuan?pageSize=5');
-        const json = await res.json();
-        if (json.success) {
-          setStats(json.stats);
-          setRecentList(json.data.slice(0, 5));
-        }
-      } catch (err) {
-        console.error('Failed loading admin dashboard data:', err);
-      } finally {
-        setLoading(false);
+  const loadData = useCallback(async () => {
+    setLoading(true);
+    try {
+      const res = await fetch('/api/admin/pengajuan?pageSize=5');
+      const json = await res.json();
+      if (json.success) {
+        setStats(json.stats);
+        setRecentList(json.data.slice(0, 5));
       }
+    } catch (err) {
+      console.error('Failed loading admin dashboard data:', err);
+    } finally {
+      setLoading(false);
     }
-    loadData();
   }, []);
 
-  const statusRows = [
-    { key: 'diajukan', label: 'Diajukan', count: stats.diajukan, color: 'bg-ochre' },
-    { key: 'diproses', label: 'Diproses', count: stats.diproses, color: 'bg-ocean-mid' },
-    { key: 'disetujui', label: 'Disetujui', count: stats.disetujui, color: 'bg-sea-green' },
-    { key: 'ditolak', label: 'Ditolak', count: stats.ditolak, color: 'bg-coral' },
-    { key: 'selesai', label: 'Selesai', count: stats.selesai, color: 'bg-ocean-dark' },
-  ];
+  useEffect(() => {
+    loadData();
+  }, [loadData]);
 
-  const total = Math.max(stats.total, 1);
-  const pending = stats.diajukan + stats.diproses;
   const completionRate =
     stats.total > 0
       ? Math.round(((stats.disetujui + stats.selesai) / stats.total) * 100)
       : 0;
+  const pending = stats.diajukan + stats.diproses;
+  const total = Math.max(stats.total, 1);
+
+  const statusRows = useMemo(
+    () => [
+      { label: 'Diajukan', count: stats.diajukan, bar: 'bg-amber-500' },
+      { label: 'Diproses', count: stats.diproses, bar: 'bg-blue-500' },
+      { label: 'Disetujui', count: stats.disetujui, bar: 'bg-emerald-500' },
+      { label: 'Selesai', count: stats.selesai, bar: 'bg-emerald-700' },
+      { label: 'Ditolak', count: stats.ditolak, bar: 'bg-red-500' },
+    ],
+    [stats]
+  );
+
+  const canPengajuan = canManagePengajuan(role);
+  const canKonten = canManageKonten(role);
+  const primaryHref = canPengajuan ? '/admin/pengajuan' : '/admin/konten/berita';
+  const primaryLabel = canPengajuan ? 'Kelola Pengajuan' : 'Kelola Berita';
+
+  const cards = [
+    {
+      label: 'Total Pengajuan',
+      value: stats.total,
+      suffix: 'permohonan',
+      icon: FileText,
+      tone: 'bg-blue-50 text-blue-600',
+      footer: 'Seluruh permohonan warga',
+      footTone: 'text-blue-600',
+      footIcon: TrendingUp,
+    },
+    {
+      label: 'Menunggu Verifikasi',
+      value: stats.diajukan,
+      suffix: 'diajukan',
+      icon: Inbox,
+      tone: 'bg-amber-50 text-amber-600',
+      footer: 'Perlu segera ditindaklanjuti',
+      footTone: 'text-amber-600',
+      footIcon: Clock,
+    },
+    {
+      label: 'Sedang Diproses',
+      value: stats.diproses,
+      suffix: 'berjalan',
+      icon: Loader2,
+      tone: 'bg-indigo-50 text-indigo-600',
+      footer: 'Dalam penanganan perangkat',
+      footTone: 'text-indigo-600',
+      footIcon: ArrowUpRight,
+    },
+    {
+      label: 'Selesai / Disetujui',
+      value: stats.disetujui + stats.selesai,
+      suffix: `${completionRate}% tuntas`,
+      icon: CheckCircle2,
+      tone: 'bg-emerald-50 text-emerald-600',
+      footer: 'Surat siap diambil / diunduh',
+      footTone: 'text-emerald-600',
+      footIcon: TrendingUp,
+    },
+  ];
 
   return (
-    <div className="mx-auto max-w-7xl space-y-8">
-      <header className="flex flex-col gap-4 border-b border-ocean-mid/10 pb-6 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-ocean-mid">
-            Panel Perangkat Desa
-          </p>
-          <h1 className="mt-2 font-serif text-3xl font-semibold text-ocean-dark sm:text-4xl">
-            Ringkasan Pelayanan
-          </h1>
-          <p className="mt-2 text-sm text-ocean-mid">
-            Pantau permohonan warga dan tindak lanjuti tepat waktu.
-          </p>
-        </div>
-        <ButtonLink
-          href="/admin/pengajuan"
-          variant="primary"
-          size="md"
-          rightIcon={<ArrowRight className="h-4 w-4" />}
-        >
-          Buka Tabel Pengajuan
-        </ButtonLink>
-      </header>
-
-      <div className="grid gap-6 lg:grid-cols-12">
-        <section className="rounded-xl border border-ocean-mid/15 bg-white p-6 sm:p-8 lg:col-span-8">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-            <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-ocean-mid">
-                Total Masuk
-              </p>
-              <p className="mt-2 font-serif text-5xl font-semibold text-ocean-dark">
-                {loading ? '—' : stats.total}
-              </p>
-              <p className="mt-1 text-xs text-ocean-mid">pengajuan tercatat</p>
+    <div className="space-y-6">
+      {/* Welcome banner */}
+      <section className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-brand-900 via-brand-800 to-navy-800 p-6 text-white shadow-lg sm:p-8">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle,rgba(255,255,255,0.12)_1px,transparent_1px)] [background-size:32px_32px] opacity-30" />
+        <div className="pointer-events-none absolute -bottom-12 -right-10 h-64 w-64 rounded-full bg-brand-500/25 blur-2xl" />
+        <div className="relative z-10 flex flex-col justify-between gap-4 md:flex-row md:items-center">
+          <div>
+            <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-brand-200 backdrop-blur-md">
+              <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
+              <span>Panel Admin Desa Wotgalih</span>
             </div>
-            <div className="inline-flex w-fit items-center gap-2 rounded-full bg-sea-light px-3 py-1 text-xs font-semibold text-sea-green">
-              <TrendingUp className="h-3.5 w-3.5" aria-hidden="true" />
-              {completionRate}% selesai/disetujui
-            </div>
+            <h2 className="font-admin text-xl font-bold tracking-tight sm:text-2xl">
+              Selamat Datang Kembali, {userName}
+            </h2>
+            <p className="mt-1 max-w-xl text-sm text-slate-300">
+              Pantau permohonan surat warga dan kelola konten website Desa Wotgalih.
+            </p>
           </div>
 
-          <div className="mt-8 space-y-3">
+          <div className="flex shrink-0 flex-wrap items-center gap-2 sm:gap-3">
+            <button
+              type="button"
+              onClick={loadData}
+              className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/10 px-4 py-2.5 text-xs font-semibold text-white backdrop-blur-md transition hover:bg-white/20"
+            >
+              <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
+              <span>Refresh Data</span>
+            </button>
+            <Link
+              href={primaryHref}
+              className="inline-flex items-center gap-2 rounded-xl bg-brand-500 px-4 py-2.5 text-xs font-semibold text-white shadow-md transition hover:bg-brand-600"
+            >
+              <ArrowRight className="h-4 w-4" />
+              <span>{primaryLabel}</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Stat cards */}
+      <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 sm:gap-6">
+        {cards.map((card) => {
+          const Icon = card.icon;
+          const FootIcon = card.footIcon;
+          return (
+            <AdminCard key={card.label} className="p-5 transition duration-200 hover:shadow-md">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  {card.label}
+                </span>
+                <span className={`flex h-10 w-10 items-center justify-center rounded-xl ${card.tone}`}>
+                  <Icon className="h-5 w-5" />
+                </span>
+              </div>
+              <div className="mt-3">
+                <span className="font-admin text-2xl font-bold tracking-tight text-slate-900">
+                  {loading ? '—' : card.value}
+                </span>
+                <span className="ml-1 text-xs text-slate-500">{card.suffix}</span>
+              </div>
+              <div className={`mt-3 flex items-center border-t border-slate-100 pt-3 text-xs font-medium ${card.footTone}`}>
+                <FootIcon className="mr-1 h-3.5 w-3.5" />
+                <span>{card.footer}</span>
+              </div>
+            </AdminCard>
+          );
+        })}
+      </section>
+
+      {/* Breakdown + quick panel */}
+      <section className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <AdminCard className="p-6 lg:col-span-2">
+          <div className="mb-6 flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
+            <div>
+              <h3 className="font-admin text-base font-bold text-slate-900">
+                Distribusi Status Pengajuan
+              </h3>
+              <p className="text-xs text-slate-500">
+                Ringkasan jumlah permohonan berdasarkan status terkini
+              </p>
+            </div>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-600">
+              <TrendingUp className="h-3.5 w-3.5 text-emerald-600" />
+              {completionRate}% selesai / disetujui
+            </span>
+          </div>
+
+          <div className="space-y-4">
             {statusRows.map((row) => (
-              <div
-                key={row.key}
-                className="grid grid-cols-[88px_1fr_40px] items-center gap-3 text-xs"
-              >
-                <span className="text-ocean-mid">{row.label}</span>
-                <div className="h-2 overflow-hidden rounded-full bg-sand">
+              <div key={row.label} className="space-y-1.5">
+                <div className="flex items-center justify-between text-xs">
+                  <span className="font-medium text-slate-600">{row.label}</span>
+                  <span className="font-mono font-semibold text-slate-800">
+                    {loading ? '—' : row.count}
+                  </span>
+                </div>
+                <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100">
                   <div
-                    className={`h-full rounded-full ${row.color}`}
-                    style={{ width: `${(row.count / total) * 100}%` }}
+                    className={`h-2 rounded-full transition-all duration-300 ${row.bar}`}
+                    style={{ width: `${loading ? 0 : (row.count / total) * 100}%` }}
                   />
                 </div>
-                <span className="text-right font-mono text-ocean-dark">
-                  {loading ? '—' : row.count}
-                </span>
               </div>
             ))}
           </div>
-        </section>
 
-        <section className="rounded-xl border border-ochre/30 bg-sand-light p-6 sm:p-8 lg:col-span-4">
-          <div className="flex items-center gap-2 text-ochre">
-            <Inbox className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
-            <p className="font-mono text-[10px] uppercase tracking-[0.2em]">
-              Perlu Tindakan
-            </p>
-          </div>
-          <p className="mt-4 font-serif text-5xl font-semibold text-ocean-dark">
-            {loading ? '—' : pending}
-          </p>
-          <p className="mt-1 text-xs text-ocean-mid">
-            pengajuan menunggu verifikasi
-          </p>
-
-          <div className="mt-6 space-y-2 border-t border-ocean-mid/15 pt-4 text-xs text-ocean-mid">
-            <div className="flex justify-between">
-              <span>Diajukan</span>
-              <span className="font-mono text-ocean-dark">{stats.diajukan}</span>
+          <div className="mt-6 grid grid-cols-2 gap-3 border-t border-slate-100 pt-5 sm:grid-cols-3">
+            <div className="rounded-xl bg-slate-50 p-3">
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                Total
+              </p>
+              <p className="mt-1 font-mono text-lg font-bold text-slate-900">
+                {loading ? '—' : stats.total}
+              </p>
             </div>
-            <div className="flex justify-between">
-              <span>Diproses</span>
-              <span className="font-mono text-ocean-dark">{stats.diproses}</span>
+            <div className="rounded-xl bg-amber-50/70 p-3">
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-amber-600">
+                Perlu Tindakan
+              </p>
+              <p className="mt-1 font-mono text-lg font-bold text-slate-900">
+                {loading ? '—' : pending}
+              </p>
+            </div>
+            <div className="rounded-xl bg-emerald-50/70 p-3">
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-emerald-600">
+                Selesai
+              </p>
+              <p className="mt-1 font-mono text-lg font-bold text-slate-900">
+                {loading ? '—' : stats.disetujui + stats.selesai}
+              </p>
             </div>
           </div>
+        </AdminCard>
 
-          <ButtonLink
-            href="/admin/pengajuan"
-            variant="outline"
-            size="sm"
-            className="mt-6 w-full justify-between"
-            rightIcon={<ArrowRight className="h-4 w-4" />}
-          >
-            Tindak lanjuti
-          </ButtonLink>
-        </section>
-      </div>
-
-      <section className="rounded-xl border border-ocean-mid/15 bg-white">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ocean-mid/10 px-5 py-4">
+        <AdminCard className="flex flex-col justify-between p-6">
           <div>
-            <h2 className="font-serif text-lg font-semibold text-ocean-dark">
-              Pengajuan Terbaru
-            </h2>
-            <p className="text-xs text-ocean-mid">5 permohonan terakhir</p>
+            <div className="mb-4 flex items-center justify-between">
+              <h3 className="font-admin flex items-center text-base font-bold text-slate-900">
+                <Inbox className="mr-2 h-4 w-4 text-brand-600" />
+                Tindak Lanjut
+              </h3>
+              <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-600">
+                Ringkas
+              </span>
+            </div>
+
+            <div className="space-y-3">
+              <div className="rounded-xl border border-slate-100 bg-slate-50 p-3.5">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold text-slate-800">Pengajuan Diajukan</span>
+                  <span className="font-mono text-xs text-amber-600">{stats.diajukan}</span>
+                </div>
+                <p className="mt-1 text-xs leading-relaxed text-slate-500">
+                  Menunggu verifikasi kelengkapan berkas oleh perangkat desa.
+                </p>
+              </div>
+              <div className="rounded-xl border border-slate-100 bg-slate-50 p-3.5">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold text-slate-800">Sedang Diproses</span>
+                  <span className="font-mono text-xs text-blue-600">{stats.diproses}</span>
+                </div>
+                <p className="mt-1 text-xs leading-relaxed text-slate-500">
+                  Permohonan sedang ditinjau dan disiapkan suratnya.
+                </p>
+              </div>
+            </div>
           </div>
-          <Link
-            href="/admin/pengajuan"
-            className="inline-flex items-center gap-1 text-xs font-semibold text-ochre hover:underline"
-          >
-            Lihat semua
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </Link>
+
+          <div className="mt-6 border-t border-slate-100 pt-4">
+            <p className="mb-2 text-xs font-bold text-slate-700">Akses Cepat:</p>
+            <div className="grid grid-cols-2 gap-2">
+              {canPengajuan ? (
+                <Link
+                  href="/admin/pengajuan"
+                  className="rounded-lg border border-slate-200 bg-slate-50 p-2.5 text-xs font-medium text-slate-700 transition hover:border-brand-200 hover:bg-brand-50 hover:text-brand-700"
+                >
+                  Kelola Pengajuan
+                </Link>
+              ) : null}
+              {canKonten ? (
+                <Link
+                  href="/admin/konten/berita"
+                  className="rounded-lg border border-slate-200 bg-slate-50 p-2.5 text-xs font-medium text-slate-700 transition hover:border-brand-200 hover:bg-brand-50 hover:text-brand-700"
+                >
+                  Kelola Berita
+                </Link>
+              ) : null}
+              <Link
+                href="/admin/pengaturan"
+                className="rounded-lg border border-slate-200 bg-slate-50 p-2.5 text-xs font-medium text-slate-700 transition hover:border-brand-200 hover:bg-brand-50 hover:text-brand-700"
+              >
+                Pengaturan Akun
+              </Link>
+              <Link
+                href="/"
+                target="_blank"
+                className="rounded-lg border border-slate-200 bg-slate-50 p-2.5 text-xs font-medium text-slate-700 transition hover:border-brand-200 hover:bg-brand-50 hover:text-brand-700"
+              >
+                Lihat Website
+              </Link>
+            </div>
+          </div>
+        </AdminCard>
+      </section>
+
+      {/* Recent table */}
+      <AdminCard className="overflow-hidden">
+        <div className="flex flex-col justify-between gap-3 border-b border-slate-100 p-5 sm:flex-row sm:items-center sm:p-6">
+          <div>
+            <h3 className="font-admin text-base font-bold text-slate-900">Pengajuan Terbaru</h3>
+            <p className="text-xs text-slate-500">5 permohonan terakhir yang masuk</p>
+          </div>
+          {canPengajuan ? (
+            <Link
+              href="/admin/pengajuan"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-brand-50 px-3 py-1.5 text-xs font-semibold text-brand-700 transition hover:bg-brand-100"
+            >
+              Lihat Semua
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          ) : null}
         </div>
 
         {loading ? (
-          <div className="p-5">
-            <div className="h-24 animate-pulse rounded-lg bg-sand" />
+          <div className="space-y-3 p-6">
+            <div className="h-10 animate-pulse rounded-xl bg-slate-100" />
+            <div className="h-10 animate-pulse rounded-xl bg-slate-100" />
+            <div className="h-10 animate-pulse rounded-xl bg-slate-100" />
           </div>
         ) : recentList.length === 0 ? (
-          <p className="p-8 text-center text-xs text-ocean-mid">
-            Belum ada pengajuan masuk.
-          </p>
+          <EmptyState
+            icon={<Users className="h-5 w-5" />}
+            title="Belum ada pengajuan masuk"
+            description="Pengajuan surat dari warga akan muncul di sini."
+          />
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs sm:text-sm">
-              <thead className="border-b border-ocean-mid/10 bg-sand-light/60 font-mono text-[10px] uppercase tracking-wider text-ocean-mid">
-                <tr>
-                  <th className="px-5 py-3">Nomor</th>
-                  <th className="px-5 py-3">Pemohon</th>
-                  <th className="px-5 py-3">Jenis</th>
-                  <th className="px-5 py-3">Status</th>
-                  <th className="px-5 py-3 text-right">Aksi</th>
+            <table className="w-full border-collapse text-left">
+              <thead>
+                <tr className="border-b border-slate-100 bg-slate-50/70 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                  <th className="px-5 py-3.5 sm:px-6">Nomor</th>
+                  <th className="px-5 py-3.5 sm:px-6">Pemohon</th>
+                  <th className="px-5 py-3.5 sm:px-6">Jenis Surat</th>
+                  <th className="px-5 py-3.5 sm:px-6">Status</th>
+                  <th className="px-5 py-3.5 text-right sm:px-6">Aksi</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-ocean-mid/10">
+              <tbody className="divide-y divide-slate-100 text-xs font-medium text-slate-700">
                 {recentList.map((item) => (
-                  <tr
-                    key={item.id}
-                    className="transition-colors hover:bg-sand-light/60"
-                  >
-                    <td className="px-5 py-3 font-mono font-semibold text-ocean-dark">
+                  <tr key={item.id} className="transition hover:bg-slate-50/80">
+                    <td className="whitespace-nowrap px-5 py-4 font-mono font-semibold text-slate-900 sm:px-6">
                       {item.nomorPengajuan}
                     </td>
-                    <td className="px-5 py-3">
-                      <p className="font-medium text-ocean-dark">{item.nama}</p>
-                      <p className="font-mono text-[10px] text-ocean-mid">
-                        {item.nik}
-                      </p>
+                    <td className="px-5 py-4 sm:px-6">
+                      <div className="flex items-center gap-3">
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-100 text-xs font-bold text-slate-600">
+                          {String(item.nama || 'W')
+                            .split(' ')
+                            .slice(0, 2)
+                            .map((x: string) => x[0])
+                            .join('')
+                            .toUpperCase()}
+                        </span>
+                        <div>
+                          <p className="font-semibold text-slate-900">{item.nama}</p>
+                          <p className="font-mono text-[10px] text-slate-500">{item.nik}</p>
+                        </div>
+                      </div>
                     </td>
-                    <td className="px-5 py-3 capitalize text-ocean-mid">
+                    <td className="px-5 py-4 text-slate-600 sm:px-6">
                       {getJenisSuratLabel(item.jenisSurat)}
                     </td>
-                    <td className="px-5 py-3">
-                      <Badge status={item.status} size="sm" />
+                    <td className="px-5 py-4 sm:px-6">
+                      <StatusBadge status={item.status} />
                     </td>
-                    <td className="px-5 py-3 text-right">
-                      <Link
-                        href={`/admin/pengajuan/${item.id}`}
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-ochre hover:underline"
-                      >
-                        Detail
-                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                      </Link>
+                    <td className="px-5 py-4 text-right sm:px-6">
+                      {canPengajuan ? (
+                        <Link
+                          href={`/admin/pengajuan/${item.id}`}
+                          className="inline-flex items-center gap-1 text-xs font-semibold text-brand-600 hover:text-brand-700 hover:underline"
+                        >
+                          Detail
+                          <ArrowRight className="h-3.5 w-3.5" />
+                        </Link>
+                      ) : (
+                        <span className="text-[11px] text-slate-400">—</span>
+                      )}
                     </td>
                   </tr>
                 ))}
@@ -225,7 +436,7 @@ export default function AdminDashboardPage() {
             </table>
           </div>
         )}
-      </section>
+      </AdminCard>
     </div>
   );
 }

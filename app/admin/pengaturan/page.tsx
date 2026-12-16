@@ -2,9 +2,15 @@
 
 import React, { useState } from 'react';
 import { useSession } from 'next-auth/react';
-import { AlertCircle, CheckCircle2, KeyRound, ShieldCheck } from 'lucide-react';
-import { Button } from '@/components/ui/Button';
-import { Input } from '@/components/ui/Input';
+import { KeyRound, ShieldCheck, UserRound } from 'lucide-react';
+import {
+  AdminAlert,
+  AdminButton,
+  AdminCard,
+  AdminInput,
+  PageHeader,
+} from '@/components/admin/ui';
+import { ROLE_META, normalizeAdminRole } from '@/lib/roles';
 
 type Message = { type: 'success' | 'error'; text: string } | null;
 
@@ -16,11 +22,14 @@ export default function AdminPengaturanPage() {
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState<Message>(null);
 
+  const username = (session?.user as any)?.username as string | undefined;
+  const role = normalizeAdminRole((session?.user as any)?.role);
+  const roleMeta = ROLE_META[role];
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setMessage(null);
     setLoading(true);
-
     try {
       const res = await fetch('/api/admin/password', {
         method: 'PATCH',
@@ -28,126 +37,133 @@ export default function AdminPengaturanPage() {
         body: JSON.stringify({ currentPassword, newPassword, confirmPassword }),
       });
       const json = await res.json();
-
       if (!res.ok || !json.success) {
-        setMessage({
-          type: 'error',
-          text: json.error || 'Gagal memperbarui password.',
-        });
+        setMessage({ type: 'error', text: json.error || 'Gagal memperbarui password.' });
         return;
       }
-
-      setMessage({
-        type: 'success',
-        text: json.message || 'Password berhasil diperbarui.',
-      });
+      setMessage({ type: 'success', text: json.message || 'Password berhasil diperbarui.' });
       setCurrentPassword('');
       setNewPassword('');
       setConfirmPassword('');
-    } catch (err) {
-      setMessage({
-        type: 'error',
-        text: 'Terjadi gangguan koneksi. Silakan coba lagi.',
-      });
+    } catch {
+      setMessage({ type: 'error', text: 'Terjadi gangguan koneksi. Silakan coba lagi.' });
     } finally {
       setLoading(false);
     }
   };
 
-  const username = (session?.user as any)?.username;
-
   return (
-    <div className="mx-auto max-w-3xl space-y-8">
-      <div>
-        <h1 className="font-serif text-2xl font-bold text-ocean-dark sm:text-3xl">
-          Pengaturan Akun
-        </h1>
-        <p className="text-xs text-ocean-mid sm:text-sm">
-          Kelola keamanan akun perangkat desa yang sedang digunakan.
-        </p>
-      </div>
+    <div className="space-y-6">
+      <PageHeader
+        eyebrow="Akun"
+        title="Pengaturan Akun"
+        description="Kelola informasi akun dan keamanan password perangkat desa yang sedang digunakan."
+      />
 
-      <div className="space-y-6 rounded-xl border border-ocean-mid/15 bg-white p-6 sm:p-8">
-        <div className="flex items-start gap-3 border-b border-ocean-mid/10 pb-4">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sand text-ochre">
-            <KeyRound className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <AdminCard className="h-fit p-5 sm:p-6">
+          <div className="flex items-center gap-3">
+            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-600 text-base font-bold text-white shadow-sm">
+              {String(session?.user?.name || 'P')
+                .split(' ')
+                .slice(0, 2)
+                .map((x) => x[0])
+                .join('')
+                .toUpperCase()}
+            </span>
+            <div className="min-w-0">
+              <p className="truncate text-base font-bold text-slate-900">
+                {session?.user?.name || 'Perangkat Desa'}
+              </p>
+              <p className="truncate font-mono text-xs text-slate-500">
+                {username ? `@${username}` : '-'}
+              </p>
+            </div>
           </div>
-          <div>
-            <h2 className="font-serif text-lg font-bold text-ocean-dark">
-              Ganti Password
-            </h2>
-            <p className="text-xs text-ocean-mid">
-              {session?.user?.name || 'Perangkat Desa'}
-              {username ? ` • @${username}` : ''}
-            </p>
-          </div>
-        </div>
 
-        {message && (
-          <div
-            className={`flex items-center gap-2 rounded-xl border p-3 text-xs font-medium ${
-              message.type === 'success'
-                ? 'border-sea-green/30 bg-sea-light text-sea-green'
-                : 'border-coral/30 bg-coral-soft text-coral'
-            }`}
-          >
-            {message.type === 'success' ? (
-              <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
-            ) : (
-              <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-            )}
-            <span>{message.text}</span>
+          <div className="mt-5 space-y-3 border-t border-slate-100 pt-4 text-xs">
+            <div>
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                Role
+              </p>
+              <p className="mt-1 font-semibold text-brand-700">{roleMeta.label}</p>
+              <p className="mt-0.5 leading-relaxed text-slate-500">{roleMeta.description}</p>
+            </div>
+            <div className="flex items-center gap-2 rounded-xl bg-slate-50 p-3 text-slate-600">
+              <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-600" />
+              <span>Sesi login aktif dan dilindungi.</span>
+            </div>
           </div>
-        )}
+        </AdminCard>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <Input
-            label="Password Saat Ini"
-            name="currentPassword"
-            type="password"
-            value={currentPassword}
-            onChange={(e) => setCurrentPassword(e.target.value)}
-            autoComplete="current-password"
-            leftIcon={<KeyRound className="h-4 w-4" />}
-            required
-          />
-          <Input
-            label="Password Baru"
-            name="newPassword"
-            type="password"
-            value={newPassword}
-            onChange={(e) => setNewPassword(e.target.value)}
-            autoComplete="new-password"
-            helperText="Minimal 8 karakter. Gunakan kombinasi huruf, angka, dan simbol."
-            required
-          />
-          <Input
-            label="Konfirmasi Password Baru"
-            name="confirmPassword"
-            type="password"
-            value={confirmPassword}
-            onChange={(e) => setConfirmPassword(e.target.value)}
-            autoComplete="new-password"
-            required
-          />
-
-          <div className="flex flex-col gap-3 border-t border-ocean-mid/10 pt-4 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-[11px] text-ocean-mid">
-              Password disimpan dalam bentuk hash bcrypt. Tidak ada password yang
-              ditampilkan kembali.
-            </p>
-            <Button
-              type="submit"
-              size="md"
-              variant="primary"
-              isLoading={loading}
-              leftIcon={<ShieldCheck className="h-4 w-4" />}
-              className="shrink-0"
-            >
-              Simpan Password Baru
-            </Button>
+        <AdminCard className="p-5 sm:p-6 lg:col-span-2">
+          <div className="flex items-start gap-3 border-b border-slate-100 pb-4">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
+              <KeyRound className="h-5 w-5" />
+            </span>
+            <div>
+              <h2 className="font-admin text-base font-bold text-slate-900">Ganti Password</h2>
+              <p className="mt-0.5 text-xs text-slate-500">
+                Gunakan minimal 8 karakter dengan kombinasi huruf, angka, dan simbol.
+              </p>
+            </div>
           </div>
-        </form>
+
+          {message ? (
+            <AdminAlert type={message.type} className="mt-4">
+              {message.text}
+            </AdminAlert>
+          ) : null}
+
+          <form onSubmit={handleSubmit} className="mt-5 space-y-4">
+            <AdminInput
+              label="Password Saat Ini"
+              name="currentPassword"
+              type="password"
+              value={currentPassword}
+              onChange={(e) => setCurrentPassword(e.target.value)}
+              autoComplete="current-password"
+              leftIcon={<KeyRound className="h-4 w-4" />}
+              required
+            />
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <AdminInput
+                label="Password Baru"
+                name="newPassword"
+                type="password"
+                value={newPassword}
+                onChange={(e) => setNewPassword(e.target.value)}
+                autoComplete="new-password"
+                hint="Minimal 8 karakter."
+                required
+              />
+              <AdminInput
+                label="Konfirmasi Password Baru"
+                name="confirmPassword"
+                type="password"
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                autoComplete="new-password"
+                required
+              />
+            </div>
+
+            <div className="flex flex-col justify-between gap-3 border-t border-slate-100 pt-4 sm:flex-row sm:items-center">
+              <p className="flex items-center gap-1.5 text-[11px] text-slate-400">
+                <UserRound className="h-3.5 w-3.5" />
+                Password disimpan sebagai hash bcrypt.
+              </p>
+              <AdminButton
+                type="submit"
+                isLoading={loading}
+                leftIcon={<ShieldCheck className="h-4 w-4" />}
+                className="shrink-0"
+              >
+                Simpan Password Baru
+              </AdminButton>
+            </div>
+          </form>
+        </AdminCard>
       </div>
     </div>
   );

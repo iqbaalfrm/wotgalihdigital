@@ -37,6 +37,23 @@ const config: Config = {
           light: '#EAF3ED',
         },
         /* === Palet Desa wotgalih (referensi visual) === */
+        brand: {
+          50: '#eff6ff',
+          100: '#dbeafe',
+          200: '#bfdbfe',
+          300: '#93c5fd',
+          400: '#60a5fa',
+          500: '#3b82f6',
+          600: '#2563eb',
+          700: '#1d4ed8',
+          800: '#1e40af',
+          900: '#1e3a8a',
+          950: '#172554',
+        },
+        navy: {
+          800: '#0f172a',
+          900: '#090d16',
+        },
         neg: {
           primary: '#4aab89',
           'primary-hover': '#3c9777',
@@ -102,6 +119,13 @@ const config: Config = {
         ],
         num: ['Sen', 'Quicksand Variable', 'sans-serif'],
         mono: ['Sen', 'Quicksand Variable', 'monospace'],
+        admin: [
+          '"Plus Jakarta Sans"',
+          'Inter',
+          'ui-sans-serif',
+          'system-ui',
+          'sans-serif',
+        ],
       },
       boxShadow: {
         coastal: '0 10px 30px -10px rgba(18, 61, 46, 0.12)',

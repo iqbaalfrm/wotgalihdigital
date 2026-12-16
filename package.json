@@ -19,6 +19,7 @@
     "seed": "tsx prisma/seed.ts"
   },
   "dependencies": {
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
     "@fontsource-variable/quicksand": "^5.3.1",
     "@fontsource/sen": "^5.3.1",
     "@hookform/resolvers": "^3.9.0",

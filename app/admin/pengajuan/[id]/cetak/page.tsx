@@ -29,7 +29,6 @@ export default async function CetakSuratPage({
   }
 
   const jenisLabel = getJenisSuratLabel(pengajuan.jenisSurat);
-
   const isFinal = ['disetujui', 'selesai'].includes(pengajuan.status);
   const tanggalCetak = new Date().toLocaleDateString('id-ID', {
     day: 'numeric',
@@ -38,12 +37,12 @@ export default async function CetakSuratPage({
   });
 
   return (
-    <div className="min-h-screen bg-sand-light py-6 print:bg-white print:py-0">
+    <div className="min-h-screen bg-slate-100 py-6 font-admin print:bg-white print:py-0">
       <div className="mx-auto max-w-[210mm] px-4 sm:px-6 print:px-0">
         <div className="no-print mb-4 flex items-center justify-between gap-3">
           <Link
             href={`/admin/pengajuan/${pengajuan.id}`}
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-ocean-mid transition-colors hover:text-ocean-dark"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-600 transition hover:bg-slate-50 hover:text-slate-900"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             Kembali ke detail
@@ -51,54 +50,53 @@ export default async function CetakSuratPage({
           <PrintButton />
         </div>
 
-        {!isFinal && (
-          <div className="mb-4 rounded-xl border border-ochre/40 bg-ochre-light p-3 text-xs text-ocean-dark">
+        {!isFinal ? (
+          <div className="mb-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800">
             Status pengajuan masih <strong>{pengajuan.status}</strong>. Dokumen ini
             adalah draft dan belum disetujui.
           </div>
-        )}
+        ) : null}
 
-        <article className="relative overflow-hidden rounded-xl border border-ocean-mid/20 bg-white p-8 shadow-sm print:rounded-none print:border-0 print:p-0 print:shadow-none sm:p-12">
-          {!isFinal && (
+        <article className="relative overflow-hidden rounded-xl border border-slate-200 bg-white p-8 shadow-sm print:rounded-none print:border-0 print:p-0 print:shadow-none sm:p-12">
+          {!isFinal ? (
             <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-              <span className="select-none font-serif text-[120px] font-bold uppercase tracking-widest text-coral/10 -rotate-[28deg]">
+              <span className="-rotate-[28deg] select-none font-admin text-[120px] font-bold uppercase tracking-widest text-slate-900/10">
                 Draft
               </span>
             </div>
-          )}
+          ) : null}
 
           <div className="relative z-10">
-            <header className="border-b-4 border-double border-ocean-dark pb-4 text-center">
-              <p className="font-serif text-lg font-bold uppercase leading-tight text-ocean-dark">
+            <header className="border-b-4 border-double border-slate-900 pb-4 text-center">
+              <p className="font-admin text-lg font-bold uppercase leading-tight text-slate-900">
                 Pemerintah Kabupaten Tegal
               </p>
-              <p className="font-serif text-base font-semibold uppercase text-ocean-dark">
+              <p className="font-admin text-base font-semibold uppercase text-slate-900">
                 Kecamatan Jatinegara
               </p>
-              <p className="font-serif text-xl font-bold uppercase text-ocean-dark">
+              <p className="font-admin text-xl font-bold uppercase text-slate-900">
                 Desa Wotgalih
               </p>
-              <p className="mt-1 text-[11px] text-ocean-mid">
-                Jl. Raya Desa Wotgalih, Kec. Jatinegara, Kab. Tegal, Jawa Tengah
-                52472
+              <p className="mt-1 text-[11px] text-slate-600">
+                Jl. Raya Desa Wotgalih, Kec. Jatinegara, Kab. Tegal, Jawa Tengah 52473
               </p>
             </header>
 
             <div className="mt-8 text-center">
-              <h1 className="font-serif text-lg font-bold uppercase underline text-ocean-dark">
+              <h1 className="font-admin text-lg font-bold uppercase underline text-slate-900">
                 {jenisLabel}
               </h1>
-              <p className="mt-1 font-mono text-xs text-ocean-mid">
+              <p className="mt-1 font-mono text-xs text-slate-600">
                 Nomor: {pengajuan.nomorPengajuan}
               </p>
             </div>
 
-            <p className="mt-8 text-sm leading-7 text-ocean-dark">
+            <p className="mt-8 text-sm leading-7 text-slate-900">
               Yang bertanda tangan di bawah ini, Kepala Desa Wotgalih, Kecamatan
               Jatinegara, Kabupaten Tegal, menerangkan dengan sebenarnya bahwa:
             </p>
 
-            <table className="mt-4 w-full text-sm text-ocean-dark">
+            <table className="mt-4 w-full text-sm text-slate-900">
               <tbody>
                 <tr>
                   <td className="w-32 py-1 align-top">Nama</td>
@@ -123,23 +121,23 @@ export default async function CetakSuratPage({
               </tbody>
             </table>
 
-            <p className="mt-6 text-sm leading-7 text-ocean-dark">
+            <p className="mt-6 text-sm leading-7 text-slate-900">
               Adalah benar warga Desa Wotgalih yang saat ini berdomisili di alamat
               tersebut. Yang bersangkutan mengajukan permohonan{' '}
               <strong>{jenisLabel.toLowerCase()}</strong> dengan keperluan:
             </p>
 
-            <p className="mt-3 border-l-4 border-ochre bg-sand-light/60 px-4 py-3 text-sm italic leading-7 text-ocean-dark">
+            <p className="mt-3 border-l-4 border-brand-600 bg-slate-50 px-4 py-3 text-sm italic leading-7 text-slate-900">
               <span className="whitespace-pre-line">&ldquo;{pengajuan.keperluan}&rdquo;</span>
             </p>
 
-            <p className="mt-6 text-sm leading-7 text-ocean-dark">
+            <p className="mt-6 text-sm leading-7 text-slate-900">
               Demikian surat keterangan ini dibuat dengan sebenarnya untuk dapat
               dipergunakan sebagaimana mestinya.
             </p>
 
             <div className="mt-14 flex justify-end">
-              <div className="text-center text-sm text-ocean-dark">
+              <div className="text-center text-sm text-slate-900">
                 <p>Wotgalih, {tanggalCetak}</p>
                 <p>Kepala Desa Wotgalih</p>
                 <div className="h-20" />
@@ -149,7 +147,7 @@ export default async function CetakSuratPage({
           </div>
         </article>
 
-        <p className="no-print mt-4 text-center text-[11px] text-ocean-mid">
+        <p className="no-print mt-4 text-center text-[11px] text-slate-500">
           Gunakan tombol Cetak lalu pilih &ldquo;Save as PDF&rdquo; untuk mengunduh
           dokumen.
         </p>
