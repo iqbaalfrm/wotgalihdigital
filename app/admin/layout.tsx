@@ -6,15 +6,11 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { signOut, useSession } from 'next-auth/react';
 import {
-  CalendarDays,
   ExternalLink,
   FileText,
-  FolderOpen,
   LayoutDashboard,
   LogOut,
   Menu,
-  Newspaper,
-  Scale,
   Settings,
   Users,
   X,
@@ -92,20 +88,7 @@ function AdminLayoutInner({ children }: { children: React.ReactNode }) {
         })),
       })),
     });
-    groups.push({
-      label: 'Konten Website',
-      items: [
-        { href: '/admin/konten/berita', label: 'Berita', icon: Newspaper },
-        { href: '/admin/konten/agenda', label: 'Agenda', icon: CalendarDays },
-        { href: '/admin/konten/produk-hukum', label: 'Produk Hukum', icon: Scale },
-        {
-          href: '/admin/konten/informasi-publik',
-          label: 'Informasi Publik',
-          icon: FolderOpen,
-        },
-        { href: '/admin/menu', label: 'Menu Navigasi', icon: Menu },
-      ],
-    });
+
   }
 
   if (canManageUsers(role)) {
