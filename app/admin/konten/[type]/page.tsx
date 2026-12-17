@@ -70,7 +70,7 @@ export default function AdminContentPage() {
       if (!res.ok || !json.success) {
         throw new Error(json.error || 'Gagal mengunggah gambar.');
       }
-      setForm((prev) => ({ ...prev, [fieldName]: json.url }));
+      setValues((prev) => ({ ...prev, [fieldName]: json.url }));
     } catch (err) {
       setMessage({
         type: 'error',
@@ -352,17 +352,17 @@ export default function AdminContentPage() {
                           <label className="block text-xs font-semibold text-neg-ink">
                             {common.label}
                           </label>
-                          {form[field.name] ? (
+                          {values[field.name] ? (
                             <div className="flex items-center gap-3">
                               {/* eslint-disable-next-line @next/next/no-img-element */}
                               <img
-                                src={form[field.name]}
+                                src={values[field.name]}
                                 alt={field.label}
                                 className="h-24 w-36 rounded-xl border border-neg-ink/10 object-cover"
                               />
                               <button
                                 type="button"
-                                onClick={() => setForm((prev) => ({ ...prev, [field.name]: '' }))}
+                                onClick={() => setValues((prev) => ({ ...prev, [field.name]: '' }))}
                                 className="text-xs font-medium text-red-600 hover:underline"
                               >
                                 Hapus Gambar
