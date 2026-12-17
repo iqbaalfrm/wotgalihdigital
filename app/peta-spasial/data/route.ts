@@ -5,8 +5,8 @@ export const dynamic = 'force-dynamic';
 export async function GET() {
   const payload = {
     pengaturan: {
-      center_lat: -7.0184,
-      center_lng: 109.2469,
+      center_lat: -6.9997,
+      center_lng: 109.2581,
       zoom: 14,
       nama_desa: 'Desa Wotgalih',
       tahun: 2026,
