@@ -56,6 +56,30 @@ export default function AdminContentPage() {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [values, setValues] = useState<Values>({});
   const [saving, setSaving] = useState(false);
+  const [uploadingField, setUploadingField] = useState<string | null>(null);
+
+  const handleImageUpload = async (fieldName: string, file: File | null) => {
+    if (!file) return;
+    setUploadingField(fieldName);
+    setMessage(null);
+    try {
+      const fd = new FormData();
+      fd.append('file', file);
+      const res = await fetch('/api/admin/upload', { method: 'POST', body: fd });
+      const json = await res.json();
+      if (!res.ok || !json.success) {
+        throw new Error(json.error || 'Gagal mengunggah gambar.');
+      }
+      setForm((prev) => ({ ...prev, [fieldName]: json.url }));
+    } catch (err) {
+      setMessage({
+        type: 'error',
+        text: err instanceof Error ? err.message : 'Gagal mengunggah gambar.',
+      });
+    } finally {
+      setUploadingField(null);
+    }
+  };
   const [message, setMessage] = useState<string | null>(null);
 
   const load = useCallback(async () => {
@@ -323,7 +347,49 @@ export default function AdminContentPage() {
                   };
                   return (
                     <div key={field.name} className={field.span === 2 ? 'sm:col-span-2' : ''}>
-                      {field.type === 'textarea' ? (
+                      {field.name === 'gambarUrl' || field.name === 'fotoUrl' ? (
+                        <div className="space-y-2">
+                          <label className="block text-xs font-semibold text-neg-ink">
+                            {common.label}
+                          </label>
+                          {form[field.name] ? (
+                            <div className="flex items-center gap-3">
+                              {/* eslint-disable-next-line @next/next/no-img-element */}
+                              <img
+                                src={form[field.name]}
+                                alt={field.label}
+                                className="h-24 w-36 rounded-xl border border-neg-ink/10 object-cover"
+                              />
+                              <button
+                                type="button"
+                                onClick={() => setForm((prev) => ({ ...prev, [field.name]: '' }))}
+                                className="text-xs font-medium text-red-600 hover:underline"
+                              >
+                                Hapus Gambar
+                              </button>
+                            </div>
+                          ) : null}
+                          <div className="flex items-center gap-3">
+                            <input
+                              type="file"
+                              accept="image/png,image/jpeg,image/webp,image/svg+xml"
+                              disabled={uploadingField === field.name}
+                              onChange={(e) =>
+                                handleImageUpload(field.name, e.target.files?.[0] || null)
+                              }
+                              className="block w-full text-xs text-neg-ink-secondary file:mr-3 file:rounded-lg file:border-0 file:bg-neg-primary/10 file:px-3 file:py-2 file:text-xs file:font-semibold file:text-neg-primary hover:file:bg-neg-primary/20"
+                            />
+                            {uploadingField === field.name ? (
+                              <span className="shrink-0 text-xs text-neg-ink-muted">
+                                Mengunggah...
+                              </span>
+                            ) : null}
+                          </div>
+                          <p className="text-[11px] text-neg-ink-muted">
+                            Unggah gambar (JPG, PNG, WebP, SVG; maks 2 MB).
+                          </p>
+                        </div>
+                      ) : field.type === 'textarea' ? (
                         <AdminTextarea
                           id={`field-${field.name}`}
                           name={field.name}
