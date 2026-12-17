@@ -126,7 +126,7 @@ export const CONTENT_TYPES: Record<ContentType, ContentTypeConfig> = {
       },
       {
         name: 'publishedAt',
-        label: 'Tanggal Terbit',
+        label: 'Tanggal & Jam Terbit (WIB)',
         type: 'datetime-local',
       },
     ],

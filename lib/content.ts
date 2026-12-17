@@ -10,7 +10,20 @@ export function slugify(value: string): string {
 
 export function parseDate(value?: string | null): Date | null {
   if (!value) return null;
-  const date = new Date(value);
+  let normalized = value.trim();
+  if (!normalized) return null;
+
+  // Input datetime-local/date dari browser tidak membawa zona waktu.
+  // Perlakukan sebagai waktu WIB (Asia/Jakarta, +07:00), bukan waktu server.
+  const local = /^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2})(?::(\d{2}))?)?$/.exec(
+    normalized
+  );
+  if (local) {
+    const [, year, month, day, hour = '00', minute = '00', second = '00'] = local;
+    normalized = `${year}-${month}-${day}T${hour}:${minute}:${second}+07:00`;
+  }
+
+  const date = new Date(normalized);
   return Number.isNaN(date.getTime()) ? null : date;
 }
 
@@ -27,13 +40,15 @@ export function formatDateId(
   const date = value instanceof Date ? value : new Date(value);
   if (Number.isNaN(date.getTime())) return '-';
 
-  return new Intl.DateTimeFormat('id-ID', {
+  const formatted = new Intl.DateTimeFormat('id-ID', {
     timeZone: 'Asia/Jakarta',
     day: 'numeric',
     month: 'long',
     year: 'numeric',
     ...(withTime ? { hour: '2-digit', minute: '2-digit' } : {}),
   }).format(date);
+
+  return withTime ? `${formatted.replace(/\./g, ':')} WIB` : formatted;
 }
 
 function jakartaParts(value: string | Date) {

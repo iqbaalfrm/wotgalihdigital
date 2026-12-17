@@ -75,8 +75,12 @@ function formatDateParts(date: Date | null, fallback: Date) {
     day: 'numeric',
     month: 'long',
     year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
     timeZone: 'Asia/Jakarta',
-  }).format(d);
+  })
+    .format(d)
+    .replace(/\./g, ':') + ' WIB';
   return { long, short };
 }
 

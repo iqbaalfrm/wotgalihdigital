@@ -34,6 +34,12 @@ describe('parseDate dan emptyToNull', () => {
     expect(date).toBeInstanceOf(Date);
     expect(date?.getTime()).not.toBeNaN();
   });
+
+  it('menganggap input datetime-local tanpa zona waktu sebagai WIB', () => {
+    expect(parseDate('2026-12-20T08:00')?.toISOString()).toBe('2026-12-20T01:00:00.000Z');
+    expect(parseDate('2026-12-20T08:30:15')?.toISOString()).toBe('2026-12-20T01:30:15.000Z');
+    expect(parseDate('2026-12-20')?.toISOString()).toBe('2026-12-19T17:00:00.000Z');
+  });
 });
 
 describe('format tanggal untuk form dan tampilan', () => {

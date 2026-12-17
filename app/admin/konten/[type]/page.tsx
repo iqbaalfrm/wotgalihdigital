@@ -28,6 +28,9 @@ function initialValues(config: ContentTypeConfig): Values {
   const values: Values = {};
   for (const field of config.fields) {
     values[field.name] = field.options?.[0]?.value ?? '';
+    if (config.type === 'berita' && field.name === 'publishedAt') {
+      values[field.name] = toDateTimeLocal(new Date());
+    }
   }
   return values;
 }
