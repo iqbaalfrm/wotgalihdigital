@@ -90,19 +90,12 @@ function AdminLayoutInner({ children }: { children: React.ReactNode }) {
         label: p.label,
       })),
     }));
-    // Tampilkan Berita Desa, PPID & Statistik di sidebar
+    // Tampilkan Berita Desa & Statistik di sidebar
     const allowedSubgroups = subgroups.filter((sg) => sg.label === 'Statistik');
     const withContent = [
       {
         label: 'Berita Desa',
         items: [{ href: '/admin/konten/berita', label: 'Berita Desa' }],
-      },
-      {
-        label: 'PPID',
-        items: [
-          { href: '/admin/konten/produk-hukum', label: 'Produk Hukum' },
-          { href: '/admin/konten/informasi-publik', label: 'Informasi Publik' },
-        ],
       },
       ...allowedSubgroups,
     ];

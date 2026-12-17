@@ -53,6 +53,21 @@ const SKIP_SRC_PATTERN =
 
 type ExtractedScript = { src?: string; code?: string; skip?: boolean; type?: string };
 
+// Inline HTML handlers (onclick="fn(...)") resolve functions on window. Scripts run through
+// `new Function` keep their declarations local, so expose them on window afterward.
+function collectExposedNames(code: string): string[] {
+  const names = new Set<string>();
+  const patterns = [
+    /\bfunction\s+([A-Za-z_$][\w$]*)\s*\(/g,
+    /(?:^|[;{}\n])\s*var\s+([A-Za-z_$][\w$]*)/g,
+  ];
+  for (const re of patterns) {
+    let m: RegExpExecArray | null;
+    while ((m = re.exec(code))) names.add(m[1]);
+  }
+  return Array.from(names);
+}
+
 function extractScripts(html: string): { cleanHtml: string; scripts: ExtractedScript[] } {
   const scripts: ExtractedScript[] = [];
   const cleanHtml = html.replace(
@@ -97,8 +112,15 @@ export function NegPage({ html }: { html: string }) {
           if (cancelled) return;
         } else if (script.code) {
           try {
+            const names = collectExposedNames(script.code);
+            const expose = names
+              .map(
+                (name) =>
+                  `try{if(typeof ${name}!=="undefined")window[${JSON.stringify(name)}]=${name};}catch(e){}`
+              )
+              .join(';');
             // eslint-disable-next-line no-new-func
-            new Function(script.code)();
+            new Function(script.code + (expose ? '\n;' + expose : ''))();
           } catch (err) {
             console.warn('[NegPage script]', err);
           }
