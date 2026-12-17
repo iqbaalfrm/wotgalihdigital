@@ -100,19 +100,6 @@ export async function PATCH(
       );
     }
 
-    if (
-      normalizeAdminRole((session.user as any)?.role) === 'operator' &&
-      newStatus === 'disetujui'
-    ) {
-      return NextResponse.json(
-        {
-          success: false,
-          error: 'Status "Disetujui" hanya dapat diatur oleh Administrator atau Kepala Desa.',
-        },
-        { status: 403 }
-      );
-    }
-
     if (newStatus === existing.status) {
       return NextResponse.json(
         {
