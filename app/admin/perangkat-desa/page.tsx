@@ -50,6 +50,30 @@ export default function AdminPerangkatDesaPage() {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [form, setForm] = useState<FormState>(EMPTY_FORM);
   const [saving, setSaving] = useState(false);
+  const [uploadingFoto, setUploadingFoto] = useState(false);
+
+  const handleFotoUpload = async (file: File | null) => {
+    if (!file) return;
+    setUploadingFoto(true);
+    setMessage(null);
+    try {
+      const fd = new FormData();
+      fd.append('file', file);
+      const res = await fetch('/api/admin/upload', { method: 'POST', body: fd });
+      const json = await res.json();
+      if (!res.ok || !json.success) {
+        throw new Error(json.error || 'Gagal mengunggah foto.');
+      }
+      setForm((prev) => ({ ...prev, fotoUrl: json.url }));
+    } catch (err) {
+      setMessage({
+        type: 'error',
+        text: err instanceof Error ? err.message : 'Gagal mengunggah foto.',
+      });
+    } finally {
+      setUploadingFoto(false);
+    }
+  };
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -312,14 +336,42 @@ export default function AdminPerangkatDesaPage() {
                   onChange={(e) => setForm({ ...form, urutan: e.target.value })}
                   min={0}
                 />
-                <div className="sm:col-span-2">
-                  <AdminInput
-                    label="URL Foto / Avatar"
-                    value={form.fotoUrl}
-                    onChange={(e) => setForm({ ...form, fotoUrl: e.target.value })}
-                    placeholder="/neg/theme/avatar/aparatur-1.svg atau URL foto"
-                    hint="Kosongkan untuk memakai avatar bawaan."
-                  />
+                <div className="sm:col-span-2 space-y-2">
+                  <label className="block text-xs font-semibold text-neg-ink">
+                    Foto Perangkat Desa
+                  </label>
+                  {form.fotoUrl ? (
+                    <div className="flex items-center gap-3">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={form.fotoUrl}
+                        alt={form.nama || 'Foto perangkat'}
+                        className="h-16 w-16 rounded-full border border-neg-ink/10 object-cover"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setForm((prev) => ({ ...prev, fotoUrl: '' }))}
+                        className="text-xs font-medium text-red-600 hover:underline"
+                      >
+                        Hapus Foto
+                      </button>
+                    </div>
+                  ) : null}
+                  <div className="flex items-center gap-3">
+                    <input
+                      type="file"
+                      accept="image/png,image/jpeg,image/webp,image/svg+xml"
+                      disabled={uploadingFoto}
+                      onChange={(e) => handleFotoUpload(e.target.files?.[0] || null)}
+                      className="block w-full text-xs text-neg-ink-secondary file:mr-3 file:rounded-lg file:border-0 file:bg-neg-primary/10 file:px-3 file:py-2 file:text-xs file:font-semibold file:text-neg-primary hover:file:bg-neg-primary/20"
+                    />
+                    {uploadingFoto ? (
+                      <span className="shrink-0 text-xs text-neg-ink-muted">Mengunggah...</span>
+                    ) : null}
+                  </div>
+                  <p className="text-[11px] text-neg-ink-muted">
+                    Unggah foto (JPG, PNG, WebP, SVG; maks 5 MB). Kosongkan untuk memakai avatar bawaan.
+                  </p>
                 </div>
                 <AdminSelect
                   label="Status Tampil"

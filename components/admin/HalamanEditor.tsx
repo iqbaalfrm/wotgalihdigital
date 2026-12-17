@@ -74,6 +74,15 @@ export function HalamanEditor({ initialSlug = "" }: { initialSlug?: string }) {
   const [saving, setSaving] = useState(false);
   const [resetting, setResetting] = useState(false);
   const [uploadingKey, setUploadingKey] = useState<string | null>(null);
+  const [apbdesa, setApbdesa] = useState<{
+    tahun: string;
+    total_pendapatan: string;
+    realisasi_pendapatan: string;
+    total_belanja: string;
+    realisasi_belanja: string;
+    total_pembiayaan: string;
+    realisasi_pembiayaan: string;
+  } | null>(null);
   const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(
     null
   );
@@ -141,6 +150,24 @@ export function HalamanEditor({ initialSlug = "" }: { initialSlug?: string }) {
       });
       setFields(d.fields || {});
       setFieldDefs(d.fieldDefs || []);
+      if (slug === 'statistik-keuangan') {
+        const apbRes = await fetch('/api/admin/statistik-keuangan?tahun=2026');
+        const apbJson = await apbRes.json();
+        if (apbRes.ok && apbJson.success && apbJson.apbdesa) {
+          const a = apbJson.apbdesa;
+          setApbdesa({
+            tahun: String(a.tahun || '2026'),
+            total_pendapatan: String(a.total_pendapatan ?? 0),
+            realisasi_pendapatan: String(a.realisasi_pendapatan ?? 0),
+            total_belanja: String(a.total_belanja ?? 0),
+            realisasi_belanja: String(a.realisasi_belanja ?? 0),
+            total_pembiayaan: String(a.total_pembiayaan ?? 0),
+            realisasi_pembiayaan: String(a.realisasi_pembiayaan ?? 0),
+          });
+        }
+      } else {
+        setApbdesa(null);
+      }
     } catch {
       setMessage({ type: 'error', text: 'Terjadi gangguan koneksi.' });
     } finally {
@@ -177,6 +204,21 @@ export function HalamanEditor({ initialSlug = "" }: { initialSlug?: string }) {
           text: [json.error || 'Gagal menyimpan halaman.', details].filter(Boolean).join(' '),
         });
         return;
+      }
+      if (selectedSlug === 'statistik-keuangan' && apbdesa) {
+        const apbRes = await fetch('/api/admin/statistik-keuangan', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(apbdesa),
+        });
+        const apbJson = await apbRes.json();
+        if (!apbRes.ok || !apbJson.success) {
+          setMessage({
+            type: 'error',
+            text: apbJson.error || 'Gagal menyimpan angka APBDesa.',
+          });
+          return;
+        }
       }
       setMessage({ type: 'success', text: json.message || 'Halaman berhasil disimpan.' });
       await Promise.all([loadList(), loadDetail(selectedSlug)]);
@@ -373,6 +415,69 @@ export function HalamanEditor({ initialSlug = "" }: { initialSlug?: string }) {
                   onChange={(e) => setForm({ ...form, konten: e.target.value })}
                 />
               )}
+
+              {selectedSlug === 'statistik-keuangan' && apbdesa ? (
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between border-b border-neg-ink/[0.07] pb-2">
+                    <p className="text-xs font-bold uppercase tracking-wider text-neg-ink-secondary">
+                      Angka Ringkasan APBDesa (Tahun {apbdesa.tahun})
+                    </p>
+                    <span className="text-[11px] text-neg-ink-muted">
+                      Nominal dalam Rupiah (Rp)
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <AdminInput
+                      label="Total Pendapatan (Rp)"
+                      type="number"
+                      value={apbdesa.total_pendapatan}
+                      onChange={(e) =>
+                        setApbdesa({ ...apbdesa, total_pendapatan: e.target.value })
+                      }
+                    />
+                    <AdminInput
+                      label="Realisasi Pendapatan (Rp)"
+                      type="number"
+                      value={apbdesa.realisasi_pendapatan}
+                      onChange={(e) =>
+                        setApbdesa({ ...apbdesa, realisasi_pendapatan: e.target.value })
+                      }
+                    />
+                    <AdminInput
+                      label="Total Belanja (Rp)"
+                      type="number"
+                      value={apbdesa.total_belanja}
+                      onChange={(e) =>
+                        setApbdesa({ ...apbdesa, total_belanja: e.target.value })
+                      }
+                    />
+                    <AdminInput
+                      label="Realisasi Belanja (Rp)"
+                      type="number"
+                      value={apbdesa.realisasi_belanja}
+                      onChange={(e) =>
+                        setApbdesa({ ...apbdesa, realisasi_belanja: e.target.value })
+                      }
+                    />
+                    <AdminInput
+                      label="Total Pembiayaan (Rp)"
+                      type="number"
+                      value={apbdesa.total_pembiayaan}
+                      onChange={(e) =>
+                        setApbdesa({ ...apbdesa, total_pembiayaan: e.target.value })
+                      }
+                    />
+                    <AdminInput
+                      label="Realisasi Pembiayaan (Rp)"
+                      type="number"
+                      value={apbdesa.realisasi_pembiayaan}
+                      onChange={(e) =>
+                        setApbdesa({ ...apbdesa, realisasi_pembiayaan: e.target.value })
+                      }
+                    />
+                  </div>
+                </div>
+              ) : null}
 
               {detail.updatedAt ? (
                 <p className="text-[11px] text-neg-ink-muted">
