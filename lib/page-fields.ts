@@ -1,4 +1,4 @@
-export type PageFieldType = 'text' | 'textarea';
+export type PageFieldType = 'text' | 'textarea' | 'image';
 
 export type PageFieldDef = {
   key: string;
@@ -87,6 +87,41 @@ const MISI_SEJAHTERA_RE = /<ol><li>Meningkatkan[\s\S]*?<\/ol>/;
 const MISI_AMAN_RE = /<p>Mewujudkan Kondisi[\s\S]*?<\/p>/;
 
 export const PAGE_FIELDS: Record<string, PageFieldDef[]> = {
+  home: [
+    field(
+      'hero_kicker',
+      'Teks Pembuka Hero',
+      /<span class="ng-hero-title-kicker">[\s\S]*?<\/span>/,
+      'text'
+    ),
+    field(
+      'hero_title',
+      'Judul Utama Desa',
+      /<span class="ng-hero-desa-name">[\s\S]*?<\/span>/,
+      'text'
+    ),
+    field(
+      'hero_desc',
+      'Deskripsi Hero',
+      /<p class="ng-hero-desc">[\s\S]*?<\/p>/,
+      'textarea'
+    ),
+    fieldCustom(
+      'hero_image',
+      'Foto Latar Hero',
+      'image',
+      (html) => {
+        const m = html.match(/<img\s+src="([^"]+)"[^>]*class="ng-hero-video ng-hero-photo"/);
+        return m ? m[1] : '';
+      },
+      (html, value) =>
+        html.replace(
+          /(<img\s+src=")[^"]+("[^>]*class="ng-hero-video ng-hero-photo")/,
+          `$1${escapeHtml(value)}$2`
+        )
+    ),
+  ],
+
   'visi-misi-kepala-desa': [
     field(
       'judul_halaman',

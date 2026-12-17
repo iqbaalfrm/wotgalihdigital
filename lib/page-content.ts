@@ -7,6 +7,12 @@ export type EditablePageDef = {
 
 export const EDITABLE_PAGES: EditablePageDef[] = [
   {
+    slug: 'home',
+    label: 'Beranda (Landing Page)',
+    group: 'Beranda',
+    description: 'Halaman utama (landing page) Desa Wotgalih.',
+  },
+  {
     slug: 'visi-misi-kepala-desa',
     label: 'Visi & Misi',
     group: 'Pemerintah Desa',

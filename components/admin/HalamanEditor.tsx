@@ -36,7 +36,7 @@ type PageListItem = {
 type PageFieldDef = {
   key: string;
   label: string;
-  type: 'text' | 'textarea';
+  type: 'text' | 'textarea' | 'image';
   help?: string;
   placeholder?: string;
 };
@@ -73,9 +73,34 @@ export function HalamanEditor({ initialSlug = "" }: { initialSlug?: string }) {
   const [fieldDefs, setFieldDefs] = useState<PageFieldDef[]>([]);
   const [saving, setSaving] = useState(false);
   const [resetting, setResetting] = useState(false);
+  const [uploadingKey, setUploadingKey] = useState<string | null>(null);
   const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(
     null
   );
+
+  const handleImageUpload = async (fieldKey: string, file: File | null) => {
+    if (!file) return;
+    setUploadingKey(fieldKey);
+    setMessage(null);
+    try {
+      const fd = new FormData();
+      fd.append('file', file);
+      const res = await fetch('/api/admin/upload', { method: 'POST', body: fd });
+      const json = await res.json();
+      if (!res.ok || !json.success) {
+        throw new Error(json.error || 'Gagal mengunggah gambar.');
+      }
+      setFields((prev) => ({ ...prev, [fieldKey]: json.url }));
+      setMessage({ type: 'success', text: 'Gambar berhasil diunggah. Jangan lupa klik Simpan.' });
+    } catch (err) {
+      setMessage({
+        type: 'error',
+        text: err instanceof Error ? err.message : 'Gagal mengunggah gambar.',
+      });
+    } finally {
+      setUploadingKey(null);
+    }
+  };
 
   const loadList = useCallback(async () => {
     setListLoading(true);
@@ -279,7 +304,42 @@ export function HalamanEditor({ initialSlug = "" }: { initialSlug?: string }) {
                     </span>
                   </div>
                   {fieldDefs.map((field) =>
-                    field.type === 'textarea' ? (
+                    field.type === 'image' ? (
+                      <div key={field.key} className="space-y-2">
+                        <label className="block text-xs font-semibold text-neg-ink">
+                          {field.label}
+                        </label>
+                        {fields[field.key] ? (
+                          <div className="overflow-hidden rounded-xl border border-neg-ink/10 bg-neg-surface-soft">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                              src={fields[field.key]}
+                              alt={field.label}
+                              className="h-44 w-full object-cover"
+                            />
+                          </div>
+                        ) : null}
+                        <div className="flex items-center gap-3">
+                          <input
+                            type="file"
+                            accept="image/png,image/jpeg,image/webp,image/svg+xml"
+                            disabled={uploadingKey === field.key}
+                            onChange={(e) =>
+                              handleImageUpload(field.key, e.target.files?.[0] || null)
+                            }
+                            className="block w-full text-xs text-neg-ink-secondary file:mr-3 file:rounded-lg file:border-0 file:bg-neg-primary/10 file:px-3 file:py-2 file:text-xs file:font-semibold file:text-neg-primary hover:file:bg-neg-primary/20"
+                          />
+                          {uploadingKey === field.key ? (
+                            <span className="shrink-0 text-xs text-neg-ink-muted">
+                              Mengunggah...
+                            </span>
+                          ) : null}
+                        </div>
+                        {field.help ? (
+                          <p className="text-[11px] text-neg-ink-muted">{field.help}</p>
+                        ) : null}
+                      </div>
+                    ) : field.type === 'textarea' ? (
                       <AdminTextarea
                         key={field.key}
                         label={field.label}
