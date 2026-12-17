@@ -1,8 +1,6 @@
 import React from 'react';
 import { prisma } from '@/lib/prisma';
 import { safeQuery } from '@/lib/safe-query';
-import { NegHeader } from '@/components/neg/NegHeader';
-import { NegFooter } from '@/components/neg/NegFooter';
 
 export const dynamic = 'force-dynamic';
 
@@ -79,8 +77,7 @@ export default async function StrukturOrganisasiPage() {
   const staf = perangkat.filter((p) => !usedIds.has(p.id));
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
-      <NegHeader />
+    <div className="bg-slate-50 text-slate-900">
       <main className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="mb-10 text-center">
           <span className="inline-block rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-emerald-800">
@@ -159,7 +156,6 @@ export default async function StrukturOrganisasiPage() {
           </div>
         )}
       </main>
-      <NegFooter />
     </div>
   );
 }

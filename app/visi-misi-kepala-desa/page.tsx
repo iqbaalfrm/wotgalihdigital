@@ -1,6 +1,4 @@
 import React from 'react';
-import { NegHeader } from '@/components/neg/NegHeader';
-import { NegFooter } from '@/components/neg/NegFooter';
 
 export const dynamic = 'force-dynamic';
 
@@ -19,8 +17,7 @@ const MISI_LIST = [
 
 export default function VisiMisiPage() {
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
-      <NegHeader />
+    <div className="bg-slate-50 text-slate-900">
       <main className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="mb-10 text-center">
           <span className="inline-block rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-emerald-800">
@@ -66,7 +63,6 @@ export default function VisiMisiPage() {
           </ol>
         </section>
       </main>
-      <NegFooter />
     </div>
   );
 }
