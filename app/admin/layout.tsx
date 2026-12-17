@@ -90,30 +90,23 @@ function AdminLayoutInner({ children }: { children: React.ReactNode }) {
         label: p.label,
       })),
     }));
-    // Berita Desa & PPID mengarah ke modul konten yang sesuai
-    const withContent = subgroups.flatMap((sg) => {
-      if (sg.label === 'Pemerintah Desa') {
-        return [
-          sg,
-          {
-            label: 'Berita Desa',
-            items: [
-              { href: '/admin/konten/berita', label: 'Berita Desa' },
-              { href: '/admin/konten/agenda', label: 'Agenda' },
-            ],
-          },
-          {
-            label: 'PPID',
-            items: [
-              { href: '/admin/konten/produk-hukum', label: 'Produk Hukum' },
-              { href: '/admin/konten/informasi-publik', label: 'Informasi Publik' },
-            ],
-          },
-        ];
-      }
-      return [sg];
-    });
-    groups.push({ label: 'Daftar Halaman', subgroups: withContent });
+    // Tampilkan Berita Desa, PPID & Statistik di sidebar
+    const allowedSubgroups = subgroups.filter((sg) => sg.label === 'Statistik');
+    const withContent = [
+      {
+        label: 'Berita Desa',
+        items: [{ href: '/admin/konten/berita', label: 'Berita Desa' }],
+      },
+      {
+        label: 'PPID',
+        items: [
+          { href: '/admin/konten/produk-hukum', label: 'Produk Hukum' },
+          { href: '/admin/konten/informasi-publik', label: 'Informasi Publik' },
+        ],
+      },
+      ...allowedSubgroups,
+    ];
+    groups.push({ label: 'Konten & Statistik', subgroups: withContent });
   }
 
   if (canManageUsers(role)) {
