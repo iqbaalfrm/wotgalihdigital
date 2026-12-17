@@ -74,6 +74,12 @@ export default async function CetakSuratPage({
                 size: A4;
                 margin: 4cm 3cm 3cm 3cm;
               }
+              article,
+              article * {
+                font-family: "Times New Roman", Times, serif !important;
+                font-size: 12pt !important;
+                line-height: 1.5 !important;
+              }
               @media print {
                 body {
                   background: #ffffff !important;
