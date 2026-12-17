@@ -36,6 +36,16 @@ export default async function CetakSuratPage({
     year: 'numeric',
   });
 
+  const kades = await prisma.perangkatDesa.findFirst({
+    where: {
+      aktif: true,
+      jabatan: { contains: 'Kepala Desa', mode: 'insensitive' },
+    },
+    orderBy: { urutan: 'asc' },
+    select: { nama: true },
+  });
+  const namaKades = kades?.nama || 'Kepala Desa Wotgalih';
+
   return (
     <div className="min-h-screen bg-neg-tint-2 py-6 font-admin print:bg-white print:py-0">
       <div className="mx-auto max-w-[210mm] px-4 sm:px-6 print:px-0">
@@ -150,7 +160,7 @@ export default async function CetakSuratPage({
                 <p>Wotgalih, {tanggalCetak}</p>
                 <p>Kepala Desa Wotgalih</p>
                 <div className="h-20" />
-                <p className="font-bold underline">H. Moh. Slamet, S.Pd</p>
+                <p className="font-bold underline">{namaKades}</p>
               </div>
             </div>
           </div>
