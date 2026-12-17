@@ -67,19 +67,28 @@ export default async function CetakSuratPage({
           ) : null}
 
           <div className="relative z-10">
-            <header className="border-b-4 border-double border-slate-900 pb-4 text-center">
-              <p className="font-admin text-lg font-bold uppercase leading-tight text-neg-ink">
-                Pemerintah Kabupaten Tegal
-              </p>
-              <p className="font-admin text-base font-semibold uppercase text-neg-ink">
-                Kecamatan Jatinegara
-              </p>
-              <p className="font-admin text-xl font-bold uppercase text-neg-ink">
-                Desa Wotgalih
-              </p>
-              <p className="mt-1 text-[11px] text-neg-ink-secondary">
-                Jl. Raya Desa Wotgalih, Kec. Jatinegara, Kab. Tegal, Jawa Tengah 52473
-              </p>
+            <header className="flex items-center gap-4 border-b-4 border-double border-slate-900 pb-4">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/neg/theme/logo-kab-tegal.svg"
+                alt="Lambang Kabupaten Tegal"
+                className="h-20 w-20 shrink-0 object-contain"
+              />
+              <div className="flex-1 text-center">
+                <p className="font-admin text-lg font-bold uppercase leading-tight text-neg-ink">
+                  Pemerintah Kabupaten Tegal
+                </p>
+                <p className="font-admin text-base font-semibold uppercase text-neg-ink">
+                  Kecamatan Jatinegara
+                </p>
+                <p className="font-admin text-xl font-bold uppercase text-neg-ink">
+                  Desa Wotgalih
+                </p>
+                <p className="mt-1 text-[11px] text-neg-ink-secondary">
+                  Jl. Raya Desa Wotgalih, Kec. Jatinegara, Kab. Tegal, Jawa Tengah 52473
+                </p>
+              </div>
+              <div className="hidden w-20 shrink-0 sm:block" aria-hidden="true" />
             </header>
 
             <div className="mt-8 text-center">
