@@ -68,13 +68,6 @@ export default async function CetakSuratPage({
         ) : null}
 
         <article className="relative overflow-hidden rounded-xl border border-neg-ink/10 bg-white p-8 shadow-sm print:rounded-none print:border-0 print:p-0 print:shadow-none sm:p-12">
-          {!isFinal ? (
-            <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-              <span className="-rotate-[28deg] select-none font-admin text-[120px] font-bold uppercase tracking-widest text-neg-ink/10">
-                Draft
-              </span>
-            </div>
-          ) : null}
 
           <div className="relative z-10">
             <header className="flex items-center gap-4 border-b-4 border-double border-slate-900 pb-4">
