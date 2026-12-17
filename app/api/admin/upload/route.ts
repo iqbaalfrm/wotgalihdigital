@@ -1,6 +1,4 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { mkdir, writeFile } from 'fs/promises';
-import path from 'path';
 import { getAdminSession } from '@/lib/admin-auth';
 import { canManageKonten } from '@/lib/roles';
 
@@ -14,7 +12,7 @@ const ALLOWED_TYPES = new Set([
   'image/svg+xml',
 ]);
 
-const MAX_BYTES = 5 * 1024 * 1024; // 5 MB
+const MAX_BYTES = 2 * 1024 * 1024; // 2 MB
 
 export async function POST(req: NextRequest) {
   const auth = await getAdminSession();
@@ -48,24 +46,17 @@ export async function POST(req: NextRequest) {
 
     if (file.size > MAX_BYTES) {
       return NextResponse.json(
-        { success: false, error: 'Ukuran gambar maksimal 5 MB.' },
+        { success: false, error: 'Ukuran gambar maksimal 2 MB.' },
         { status: 400 }
       );
     }
 
-    const ext = path.extname(file.name).toLowerCase() || '.webp';
-    const safeExt = ['.jpg', '.jpeg', '.png', '.webp', '.svg'].includes(ext) ? ext : '.webp';
-    const filename = `page-${Date.now()}-${Math.random().toString(36).slice(2, 8)}${safeExt}`;
-
-    const uploadDir = path.join(process.cwd(), 'public', 'uploads', 'pages');
-    await mkdir(uploadDir, { recursive: true });
-
     const buffer = Buffer.from(await file.arrayBuffer());
-    await writeFile(path.join(uploadDir, filename), buffer);
+    const dataUrl = `data:${file.type};base64,${buffer.toString('base64')}`;
 
     return NextResponse.json({
       success: true,
-      url: `/uploads/pages/${filename}`,
+      url: dataUrl,
     });
   } catch (err) {
     console.error('Upload error:', err);
