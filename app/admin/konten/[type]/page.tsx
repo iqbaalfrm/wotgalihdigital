@@ -61,7 +61,7 @@ export default function AdminContentPage() {
   const handleImageUpload = async (fieldName: string, file: File | null) => {
     if (!file) return;
     setUploadingField(fieldName);
-    setMessage(null);
+    setError(null);
     try {
       const fd = new FormData();
       fd.append('file', file);
@@ -72,10 +72,7 @@ export default function AdminContentPage() {
       }
       setValues((prev) => ({ ...prev, [fieldName]: json.url }));
     } catch (err) {
-      setMessage({
-        type: 'error',
-        text: err instanceof Error ? err.message : 'Gagal mengunggah gambar.',
-      });
+      setError(err instanceof Error ? err.message : 'Gagal mengunggah gambar.');
     } finally {
       setUploadingField(null);
     }
