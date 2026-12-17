@@ -26,20 +26,33 @@ export function PublicWrapper({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const isAdmin = pathname?.startsWith('/admin');
   const isHome = pathname === '/';
+  const isEmbed = pathname === '/peta-embed';
 
   useEffect(() => {
     const body = document.body;
-    if (isAdmin) {
+    if (isAdmin || isEmbed) {
       body.classList.remove('ng-is-home', 'ng-inner-page', 'ng-mobile-nav-open');
       return;
     }
     body.classList.toggle('ng-is-home', isHome);
     body.classList.toggle('ng-inner-page', !isHome);
     body.classList.remove('neg-admin');
-  }, [isAdmin, isHome]);
+  }, [isAdmin, isHome, isEmbed]);
 
   if (isAdmin) {
     return <>{children}</>;
+  }
+
+  if (isEmbed) {
+    return (
+      <>
+        {NEG_CSS.map((href) => (
+          // eslint-disable-next-line @next/next/no-page-custom-font
+          <link key={href} rel="stylesheet" href={href} />
+        ))}
+        {children}
+      </>
+    );
   }
 
   return (

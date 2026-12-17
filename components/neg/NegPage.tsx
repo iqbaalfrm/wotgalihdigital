@@ -68,6 +68,49 @@ function collectExposedNames(code: string): string[] {
   return Array.from(names);
 }
 
+// Script Elementor sengaja tidak dijalankan (lihat SKIP_SRC_PATTERN), padahal HTML hasil
+// scraping mengandalkan Elementor untuk menghapus class .elementor-invisible dan mengisi
+// counter/progress bar. Tanpa ini isi halaman (mis. Wilayah Desa) tampil kosong.
+function hydrateElementor(html: string): string {
+  // 1) Tampilkan elemen yang menunggu animasi Elementor.
+  let out = html.replace(/class="([^"]*)"/g, (match, cls: string) => {
+    if (!/\belementor-invisible\b/.test(cls)) return match;
+    const cleaned = cls
+      .replace(/\s*\belementor-invisible\b\s*/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    return `class="${cleaned}"`;
+  });
+
+  // 2) Isi angka counter dengan nilai akhirnya.
+  out = out.replace(
+    /<span([^>]*\belementor-counter-number\b[^>]*)>([\s\S]*?)<\/span>/g,
+    (match, attrs: string) => {
+      const to = attrs.match(/data-to-value="([^"]*)"/);
+      if (!to) return match;
+      const delimiter = attrs.match(/data-delimiter="([^"]*)"/)?.[1] ?? '';
+      const raw = to[1].trim();
+      const [intPart, decPart] = raw.split('.');
+      const formatted = delimiter && intPart
+        ? intPart.replace(/\B(?=(\d{3})+(?!\d))/g, delimiter) + (decPart ? `.${decPart}` : '')
+        : raw;
+      return `<span${attrs}>${formatted}</span>`;
+    }
+  );
+
+  // 3) Set lebar progress bar sesuai data-max.
+  out = out.replace(
+    /<div([^>]*\belementor-progress-bar\b[^>]*)>/g,
+    (match, attrs: string) => {
+      const max = attrs.match(/data-max="([^"]*)"/);
+      if (!max || /\bstyle="/.test(attrs)) return match;
+      return `<div${attrs} style="width:${max[1]}%">`;
+    }
+  );
+
+  return out;
+}
+
 function extractScripts(html: string): { cleanHtml: string; scripts: ExtractedScript[] } {
   const scripts: ExtractedScript[] = [];
   const cleanHtml = html.replace(
@@ -94,7 +137,10 @@ function extractScripts(html: string): { cleanHtml: string; scripts: ExtractedSc
 
 export function NegPage({ html }: { html: string }) {
   const ref = useRef<HTMLDivElement>(null);
-  const { cleanHtml, scripts } = useMemo(() => extractScripts(html), [html]);
+  const { cleanHtml, scripts } = useMemo(() => {
+    const { cleanHtml, scripts } = extractScripts(html);
+    return { cleanHtml: hydrateElementor(cleanHtml), scripts };
+  }, [html]);
 
   useEffect(() => {
     const root = ref.current;

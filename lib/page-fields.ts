@@ -204,10 +204,10 @@ export const PAGE_FIELDS: Record<string, PageFieldDef[]> = {
       'letak_geografis',
       'Letak Geografis',
       'textarea',
-      (html) => getByRegex(html, /<p>Secara geografis Desa wotgalih[\s\S]*?<\/p>/),
+      (html) => getByRegex(html, /<p>Secara geografis Desa [Ww]otgalih[\s\S]*?<\/p>/),
       (html, value) =>
         html.replace(
-          /<p>Secara geografis Desa wotgalih[\s\S]*?<\/p>/,
+          /<p>Secara geografis Desa [Ww]otgalih[\s\S]*?<\/p>/,
           `<p>${escapeHtml(value)}</p>`
         )
     ),
@@ -267,10 +267,10 @@ export const PAGE_FIELDS: Record<string, PageFieldDef[]> = {
           `<p>Sebelah Barat &nbsp; : ${escapeHtml(value)}</p>`
         )
     ),
-    ...['Cipariuk', 'Cilengkong', 'Warung Buah', 'Cikapundung'].flatMap((name, idx) => {
+    ...['Wanarata', 'Krajan', 'Karangsari', 'Luadi'].flatMap((name, idx) => {
       const n = idx + 1;
       const nameRe = new RegExp(
-        `<h3 class="elementor-icon-box-title">\\s*<span\\s*>\\s*Dusun ${name}\\s*<\\/span>\\s*<\\/h3>`
+        `<h3 class="elementor-icon-box-title">\\s*<span\\s*>\\s*Dukuh ${name}\\s*<\\/span>\\s*<\\/h3>`
       );
       return [
         field(
