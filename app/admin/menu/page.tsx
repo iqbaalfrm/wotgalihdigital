@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useCallback, useEffect, useState } from 'react';
+import { confirmAction } from '@/lib/swal';
 import {
   ArrowDown,
   ArrowUp,
@@ -202,8 +203,8 @@ export default function AdminMenuPage() {
     setMenu([...menu, { label: 'Menu Baru', href: '#' }]);
   };
 
-  const useDefaultMenu = () => {
-    if (!window.confirm('Muat ulang struktur menu bawaan? Klik Simpan untuk menerapkannya.')) return;
+  const useDefaultMenu = async () => {
+    if (!(await confirmAction({ title: 'Reset Menu?', text: 'Muat ulang struktur menu bawaan? Klik Simpan untuk menerapkannya.', confirmButtonText: 'Ya, Muat Ulang', danger: false }))) return;
     setMenu(defaultItems);
     setMessage({
       type: 'info',

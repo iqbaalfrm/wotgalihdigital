@@ -405,6 +405,87 @@ export const PAGE_FIELDS: Record<string, PageFieldDef[]> = {
       (html, value) =>
         html.replace(/(<span><span class="material-symbols-outlined">database<\/span>\s*)Sumber: [^<]+/, `$1Sumber: ${escapeHtml(value)}`)
     ),
+    fieldCustom(
+      'total_penduduk',
+      'Total Penduduk Aktif (Jiwa)',
+      'text',
+      (html) => {
+        const m = html.match(/<div class="sp-total-number">([^<]+)<\/div>/);
+        return m ? decodeText(m[1]).replace(/\./g, '') : '';
+      },
+      (html, value) => {
+        const num = Number(String(value).replace(/\D/g, '')) || 0;
+        const formatted = num.toLocaleString('id-ID');
+        return html
+          .replace(/(<div class="sp-total-number">)[^<]+(<\/div>)/, `$1${formatted}$2`)
+          .replace(/(<div class="sp-gender-native-center"><strong>)[^<]+(<\/strong>)/, `$1${formatted}$2`)
+          .replace(/("population":)\d+/, `$1${num}`);
+      }
+    ),
+    fieldCustom(
+      'jumlah_kk',
+      'Jumlah Kepala Keluarga (KK)',
+      'text',
+      (html) => {
+        const m = html.match(/Kepala keluarga<\/div><div class="sp-kpi-number">([^<]+)<\/div>/);
+        return m ? decodeText(m[1]).replace(/\./g, '') : '';
+      },
+      (html, value) => {
+        const num = Number(String(value).replace(/\D/g, '')) || 0;
+        const formatted = num.toLocaleString('id-ID');
+        return html
+          .replace(/(Kepala keluarga<\/div><div class="sp-kpi-number">)[^<]+(<\/div>)/, `$1${formatted}$2`)
+          .replace(/("households":)\d+/, `$1${num}`);
+      }
+    ),
+    fieldCustom(
+      'laki_laki',
+      'Jumlah Laki-laki (Jiwa)',
+      'text',
+      (html) => {
+        const m = html.match(/Laki-laki<\/div><div class="sp-kpi-number">([^<]+)<\/div>/);
+        return m ? decodeText(m[1]).replace(/\./g, '') : '';
+      },
+      (html, value) => {
+        const num = Number(String(value).replace(/\D/g, '')) || 0;
+        const formatted = num.toLocaleString('id-ID');
+        return html
+          .replace(/(Laki-laki<\/div><div class="sp-kpi-number">)[^<]+(<\/div>)/, `$1${formatted}$2`)
+          .replace(/("male":)\d+/, `$1${num}`);
+      }
+    ),
+    fieldCustom(
+      'perempuan',
+      'Jumlah Perempuan (Jiwa)',
+      'text',
+      (html) => {
+        const m = html.match(/Perempuan<\/div><div class="sp-kpi-number">([^<]+)<\/div>/);
+        return m ? decodeText(m[1]).replace(/\./g, '') : '';
+      },
+      (html, value) => {
+        const num = Number(String(value).replace(/\D/g, '')) || 0;
+        const formatted = num.toLocaleString('id-ID');
+        return html
+          .replace(/(Perempuan<\/div><div class="sp-kpi-number">)[^<]+(<\/div>)/, `$1${formatted}$2`)
+          .replace(/("female":)\d+/, `$1${num}`);
+      }
+    ),
+    fieldCustom(
+      'wajib_pilih',
+      'Jumlah Wajib Pilih >17 Tahun (Jiwa)',
+      'text',
+      (html) => {
+        const m = html.match(/Wajib pilih<\/div><div class="sp-kpi-number">([^<]+)<\/div>/);
+        return m ? decodeText(m[1]).replace(/\./g, '') : '';
+      },
+      (html, value) => {
+        const num = Number(String(value).replace(/\D/g, '')) || 0;
+        const formatted = num.toLocaleString('id-ID');
+        return html
+          .replace(/(Wajib pilih<\/div><div class="sp-kpi-number">)[^<]+(<\/div>)/, `$1${formatted}$2`)
+          .replace(/("eligible_voters":)\d+/, `$1${num}`);
+      }
+    ),
   ],
 };
 

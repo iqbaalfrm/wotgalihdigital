@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useCallback, useEffect, useState } from 'react';
+import { confirmAction } from '@/lib/swal';
 import { Pencil, Plus, RefreshCw, Save, Trash2, UserRound, X } from 'lucide-react';
 import {
   AdminAlert,
@@ -162,7 +163,7 @@ export default function AdminPerangkatDesaPage() {
   };
 
   const remove = async (p: Perangkat) => {
-    if (!window.confirm(`Hapus "${p.nama}" (${p.jabatan}) dari daftar perangkat desa?`)) return;
+    if (!(await confirmAction({ title: 'Hapus Perangkat?', text: `Hapus "${p.nama}" (${p.jabatan}) dari daftar perangkat desa?`, confirmButtonText: 'Ya, Hapus' }))) return;
     try {
       const res = await fetch(`/api/admin/perangkat/${p.id}`, { method: 'DELETE' });
       const json = await res.json();

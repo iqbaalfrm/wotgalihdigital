@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useCallback, useEffect, useState } from 'react';
+import { confirmAction } from '@/lib/swal';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { ArrowLeft, Pencil, Plus, Save, Search, Trash2, X } from 'lucide-react';
@@ -137,7 +138,7 @@ export default function AdminContentPage() {
 
   const remove = async (id: string) => {
     if (!config) return;
-    if (!window.confirm('Hapus konten ini? Tindakan tidak dapat dibatalkan.')) return;
+    if (!(await confirmAction({ title: 'Hapus Konten?', text: 'Hapus konten ini? Tindakan tidak dapat dibatalkan.', confirmButtonText: 'Ya, Hapus' }))) return;
     try {
       const res = await fetch(`${config.endpoint}/${id}`, { method: 'DELETE' });
       const json = await res.json();

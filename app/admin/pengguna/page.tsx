@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useCallback, useEffect, useState } from 'react';
+import { confirmAction } from '@/lib/swal';
 import { useSession } from 'next-auth/react';
 import { RefreshCw, Save, ShieldCheck, Trash2, UserPlus } from 'lucide-react';
 import {
@@ -140,7 +141,7 @@ export default function AdminPenggunaPage() {
   };
 
   const handleDelete = async (user: AdminUser) => {
-    if (!window.confirm(`Hapus pengguna "${user.nama}" (${user.username})?`)) return;
+    if (!(await confirmAction({ title: 'Hapus Pengguna?', text: `Hapus pengguna "${user.nama}" (${user.username})?`, confirmButtonText: 'Ya, Hapus' }))) return;
     setMessage(null);
     try {
       const res = await fetch(`/api/admin/users/${user.id}`, { method: 'DELETE' });

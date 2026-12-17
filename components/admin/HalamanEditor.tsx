@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useCallback, useEffect, useState } from 'react';
+import { confirmAction } from '@/lib/swal';
 import Link from 'next/link';
 import {
   CheckCircle2,
@@ -231,7 +232,7 @@ export function HalamanEditor({ initialSlug = "" }: { initialSlug?: string }) {
 
   const resetDefault = async () => {
     if (!selectedSlug) return;
-    if (!window.confirm('Kembalikan halaman ini ke konten bawaan? Perubahan tersimpan akan dihapus.')) {
+    if (!(await confirmAction({ title: 'Reset Halaman?', text: 'Kembalikan halaman ini ke konten bawaan? Perubahan tersimpan akan dihapus.', confirmButtonText: 'Ya, Kembalikan', danger: false }))) {
       return;
     }
     setResetting(true);
