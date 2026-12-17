@@ -67,7 +67,25 @@ export default async function CetakSuratPage({
           </div>
         ) : null}
 
-        <article className="relative overflow-hidden rounded-xl border border-neg-ink/10 bg-white p-8 shadow-sm print:rounded-none print:border-0 print:p-0 print:shadow-none sm:p-12">
+        <style
+          dangerouslySetInnerHTML={{
+            __html: `
+              @page {
+                size: A4;
+                margin: 4cm 3cm 3cm 3cm;
+              }
+              @media print {
+                body {
+                  background: #ffffff !important;
+                }
+              }
+            `,
+          }}
+        />
+        <article
+          style={{ fontFamily: '"Times New Roman", Times, serif', fontSize: '12pt' }}
+          className="relative mx-auto w-full max-w-[210mm] overflow-hidden rounded-xl border border-neg-ink/10 bg-white pt-[4cm] pr-[3cm] pb-[3cm] pl-[3cm] text-black shadow-sm print:max-w-none print:rounded-none print:border-0 print:p-0 print:shadow-none"
+        >
 
           <div className="relative z-10">
             <header className="flex items-center gap-4 border-b-4 border-double border-slate-900 pb-4">
@@ -139,8 +157,8 @@ export default async function CetakSuratPage({
               <strong>{jenisLabel.toLowerCase()}</strong> dengan keperluan:
             </p>
 
-            <p className="mt-3 border-l-4 border-brand-600 bg-neg-surface-alt px-4 py-3 text-sm italic leading-7 text-neg-ink">
-              <span className="whitespace-pre-line">&ldquo;{pengajuan.keperluan}&rdquo;</span>
+            <p className="mt-3 whitespace-pre-line text-justify leading-relaxed text-black">
+              {pengajuan.keperluan}
             </p>
 
             <p className="mt-6 text-sm leading-7 text-neg-ink">
