@@ -25,7 +25,7 @@ import { STATUS_LIST } from '@/lib/validations';
 import { getJenisSuratLabel } from '@/lib/surat-label';
 import { normalizeAdminRole } from '@/lib/roles';
 
-const FLOW = ['diajukan', 'diproses', 'disetujui', 'selesai'];
+const FLOW = ['diajukan', 'diproses', 'selesai'];
 
 function waNumber(noHp: string): string {
   let d = String(noHp || '').replace(/\D/g, '');
@@ -163,9 +163,7 @@ export default function AdminPengajuanDetailPage() {
     );
   }
 
-  const statusOptions = isOperator
-    ? STATUS_LIST.filter((st) => st.id !== 'disetujui')
-    : STATUS_LIST;
+  const statusOptions = STATUS_LIST;
   const latestCatatan = data.riwayat?.[0]?.catatan || undefined;
   const waHref = `https://wa.me/${waNumber(data.noHp)}?text=${encodeURIComponent(
     buildWaMessage(data, latestCatatan)

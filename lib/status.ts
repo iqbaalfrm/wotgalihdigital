@@ -6,8 +6,7 @@ import { STATUS_LIST } from '@/lib/validations';
  */
 export const STATUS_TRANSITIONS: Record<string, readonly string[]> = {
   diajukan: ['diproses', 'ditolak'],
-  diproses: ['disetujui', 'selesai', 'ditolak'],
-  disetujui: ['selesai'],
+  diproses: ['selesai', 'ditolak'],
   ditolak: ['diproses'],
   selesai: [],
 };

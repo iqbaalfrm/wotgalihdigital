@@ -18,7 +18,6 @@ export const JENIS_SURAT_OPTIONS = [
 export const STATUS_LIST = [
   { id: 'diajukan', label: 'Diajukan', desc: 'Permohonan telah diterima sistem' },
   { id: 'diproses', label: 'Diproses', desc: 'Sedang ditinjau perangkat desa' },
-  { id: 'disetujui', label: 'Disetujui', desc: 'Surat disetujui dan dibuatkan' },
   { id: 'ditolak', label: 'Ditolak', desc: 'Pengajuan tidak memenuhi syarat' },
   { id: 'selesai', label: 'Selesai', desc: 'Surat siap diambil / selesai' },
 ] as const;
@@ -61,7 +60,7 @@ export const pengajuanSchema = z.object({
 export type PengajuanInput = z.infer<typeof pengajuanSchema>;
 
 export const updateStatusSchema = z.object({
-  status: z.enum(['diajukan', 'diproses', 'disetujui', 'ditolak', 'selesai'], {
+  status: z.enum(['diajukan', 'diproses', 'ditolak', 'selesai'], {
     required_error: 'Status wajib dipilih',
   }),
   catatan: z.string().optional(),
